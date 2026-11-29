@@ -95,7 +95,7 @@
   </header>
   <main class="doc">
     <h1>miyagi privacy policy</h1>
-    <p class="meta"><span class="beta">beta</span><span>last updated Nov 21, 2026</span></p>
+    <p class="meta"><span class="beta">beta</span><span>last updated Nov 29, 2026</span></p>
     <p>This policy covers the beta of miyagi. It may change before our public launch, and when it does, the date above will change too.</p>
     <h2 id="who-we-are">Who we are</h2>
     <p>miyagi is made by the miyagi team. Write to us at <a href="mailto:support@miyagi.study">support@miyagi.study</a> about anything in this policy.</p>
@@ -103,10 +103,11 @@
     <ul>
       <li>miyagi is a Mac app that follows along while you learn from a coding tutorial.</li>
       <li>During a lesson, miyagi sends screenshots of your screen, text on your screen, your code and your questions to Anthropic, the company that makes Claude, so it can check your work and help. Anything visible on your screen can be in a screenshot.</li>
-      <li>Anthropic is the only AI company miyagi sends your data to. These calls go through our server, which passes them on and keeps counts, not your work. If you add your own Anthropic key, they go straight to Anthropic.</li>
+      <li>Anthropic is the only AI company miyagi sends your data to. These calls always go through our server, which passes them on and keeps counts, not your work.</li>
       <li>Videos play in YouTube's own player, so YouTube sees what you watch.</li>
-      <li>Signing in is optional. If you sign in with Google, our server links this Mac's install to your account ID.</li>
+      <li>Signing in is optional. If you sign in with Google, our server links this Mac's install to your account ID. Your lesson history and skills stay on this Mac, not in your account.</li>
       <li>Crash reports and usage counts are off unless you turn them on.</li>
+      <li>You can delete your account and everything miyagi keeps from Settings.</li>
       <li>We don't sell your data, we don't use it for ads, and we don't train AI on it.</li>
     </ul>
     <h2 id="what-miyagi-sees-and-where-it-goes">What miyagi sees and where it goes</h2>
@@ -118,13 +119,12 @@
         <tr><td data-label="What">Your code</td><td data-label="What happens">The step's code, when miyagi checks your work or helps.</td><td data-label="Where it goes">To Anthropic</td></tr>
         <tr><td data-label="What">Your editor</td><td data-label="What happens">miyagi reads VS Code here to follow your step.</td><td data-label="Where it goes">Read on this Mac, then sent as your code</td></tr>
         <tr><td data-label="What">Your questions</td><td data-label="What happens">What you type to miyagi, and code you pick for Explain this.</td><td data-label="Where it goes">To Anthropic</td></tr>
-        <tr><td data-label="What">Your searches</td><td data-label="What happens">What you ask to learn goes to YouTube search and the AI.</td><td data-label="Where it goes">To YouTube and Anthropic</td></tr>
-        <tr><td data-label="What">Lesson videos</td><td data-label="What happens">The video's captions and what you want to learn, to Anthropic.</td><td data-label="Where it goes">To Anthropic</td></tr>
+        <tr><td data-label="What">Your searches</td><td data-label="What happens">What you ask to learn goes to search sites and the AI.</td><td data-label="Where it goes">To search sites and Anthropic</td></tr>
+        <tr><td data-label="What">Lesson videos</td><td data-label="What happens">The video's text and what you want to learn, to Anthropic.</td><td data-label="Where it goes">To Anthropic</td></tr>
         <tr><td data-label="What">Video player</td><td data-label="What happens">Videos play in YouTube's player, which sees what you watch.</td><td data-label="Where it goes">To YouTube</td></tr>
         <tr><td data-label="What">Your sign-in</td><td data-label="What happens">Google sign-in through Supabase. The session stays encrypted here.</td><td data-label="Where it goes">To Supabase</td></tr>
         <tr><td data-label="What">Account link</td><td data-label="What happens">When you sign in, miyagi's server ties this Mac to your account.</td><td data-label="Where it goes">To miyagi</td></tr>
         <tr><td data-label="What">miyagi's server</td><td data-label="What happens">Passes AI calls on. Keeps counts and cost, never your work.</td><td data-label="Where it goes">To miyagi</td></tr>
-        <tr><td data-label="What">Your API key</td><td data-label="What happens">Locked by your Keychain, sent only to Anthropic.</td><td data-label="Where it goes">On this Mac</td></tr>
         <tr><td data-label="What">Lesson progress</td><td data-label="What happens">Lesson folders and progress, kept in ~/miyagi on this Mac.</td><td data-label="Where it goes">On this Mac</td></tr>
         <tr><td data-label="What">Crash reports</td><td data-label="What happens">Only the kind of error, never its text. Off unless you share.</td><td data-label="Where it goes">To miyagi, if on</td></tr>
         <tr><td data-label="What">Usage counts</td><td data-label="What happens">Lesson and step counts. Never your code or screen.</td><td data-label="Where it goes">To miyagi, if on</td></tr>
@@ -157,7 +157,7 @@
       <li><strong>Without a video</strong> ("Just teach me"). miyagi sends what you want to learn to Anthropic, which may search the web to research the lesson.</li>
     </ul>
     <h3>Finding tutorials</h3>
-    <p>When you ask miyagi to find something to learn, the words you type go to YouTube's search, straight from your Mac, and to Anthropic, which may use its web search to find and rank videos.</p>
+    <p>When you ask miyagi to find something to learn, the words you type go straight from your Mac to search sites (YouTube, DuckDuckGo, GitHub and arXiv), and to Anthropic, which may use its web search to find and rank what comes back.</p>
     <h3>Videos and YouTube</h3>
     <p>miyagi plays tutorials in YouTube's embedded player. YouTube, which is part of Google, gets your IP address, the videos you watch and how you play them, and can keep its own cookies in the miyagi app.</p>
     <p>miyagi uses YouTube API Services. Google's Privacy Policy applies to what YouTube collects: <a href="https://policies.google.com/privacy">policies.google.com/privacy</a>. Watching YouTube in miyagi is also covered by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>.</p>
@@ -168,9 +168,10 @@
       <li>On first launch, the app gets an install token from our server. It sends the app version, the macOS version and the chip type. The token is stored encrypted on this Mac.</li>
       <li><strong>If you sign in, our server links this install to your account.</strong> The app sends your install token and your sign-in token. Our server checks the sign-in and keeps your account ID (not your name or email) next to this install. Signing out does not undo the link. If someone else signs in on this Mac, the link moves to their account.</li>
       <li>Our server passes your screenshots, code and questions to Anthropic and returns the answer. <strong>It does not store them.</strong></li>
-      <li>It stores, for each install: a fingerprint of the install token (not the token), the app version, the platform and the day it started; daily counts of requests, with their size and cost, by AI model and kind of request; and the account link, if you signed in. If you turn on crash reports and usage counts, it also keeps daily counts of those.</li>
-      <li>Its request logs show the time, the kind of request, the AI model, sizes, a short install ID and, if you signed in, your account ID.</li>
-      <li>It sees your IP address, and uses it only in memory to limit how often new installs are made. It doesn't store it.</li>
+      <li>It stores, for each install: a fingerprint of the install token (not the token), the app version, the platform and the day it started; daily counts of requests, with their size and cost, by AI model and kind of request; and the account link, if you signed in. If you turn on crash reports and usage counts, it also keeps daily counts of those. Daily counts tied to an install are kept for 35 days, then merged into totals that aren't tied to anyone.</li>
+      <li>While you're signed in, it also keeps a fingerprint of your sign-in email (a keyed one-way hash, never the address), so that a block or a daily limit can't be reset by making a new account.</li>
+      <li>Its request logs show the time, the kind of request, the AI model, sizes, a short install ID and whether the install is signed in. They never hold your account ID, your IP address or what you sent.</li>
+      <li>It never stores your IP address. To limit how many installs and how much free use one network gets, it keeps a keyed fingerprint of your network that can't be turned back into the address.</li>
       <li>Our server runs on Render.</li>
     </ul>
     <h3>Crash reports and usage counts</h3>
@@ -178,7 +179,8 @@
     <ul>
       <li>that the app was installed (with the app version, the system and the chip type) and that setup finished;</li>
       <li>lesson counts: a lesson was built (how many steps, how it was built), a step passed or failed its check, a hint was used, a lesson was finished (steps passed and skipped, minutes) or left (a one-word reason);</li>
-      <li>for each crash, only what kind of error it was and the app version. The error text stays on this Mac.</li>
+      <li>for each crash, only what kind of error it was and the app version. The error text stays on this Mac;</li>
+      <li>if you're signed in, the first time each of these happened: the first launch, signing in, granting the permissions, the first lesson started, the first step passed and the first lesson finished.</li>
     </ul>
     <p>They never include your code, files, screen text, file paths or anything you typed. They go to our server with your install token, so they're tied to this install, and to your account if you signed in. Turning the switch off stops sending right away and drops anything not yet sent.</p>
     <h3>Other connections</h3>
@@ -188,21 +190,22 @@
       <li><strong>Starter files.</strong> If a tutorial links starter files (on GitHub or Google Drive, for example), miyagi may download them into your lesson folder.</li>
     </ul>
     <h3>What stays on this Mac</h3>
-    <p>Your API key, your sign-in session and your install token, which are encrypted. Your settings. Your lesson folders and progress in ~/miyagi. Cached searches, lessons and video captions. Logs, the local error log and crash reports. We don't receive any of these. If you turn on crash sharing, we get only the kind of each error.</p>
+    <p>Your sign-in session and your install token, which are encrypted. Your settings and your age step's result. Your lesson folders, lesson history, progress and skills in ~/miyagi. Cached searches, lessons and video captions. Logs, the local error log and crash reports. We don't receive any of these. If you turn on crash sharing, we get only the kind of each error.</p>
     <h2 id="who-receives-your-data">Who receives your data</h2>
     <table>
       <thead><tr><th scope="col">Who</th><th scope="col">What they get</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
       <tbody>
         <tr><td data-label="Who">Anthropic</td><td data-label="What they get">Screenshots, screen text, code, files, questions, video captions and what you want to learn, through our server</td><td data-label="Why">To check your work, coach you, and build and find lessons</td><td data-label="How long">Under Anthropic's commercial terms, which don't let it train its models on this data</td></tr>
-        <tr><td data-label="Who">Supabase</td><td data-label="What they get">Your Google name, email address and basic profile, and a record of your sign-ins</td><td data-label="Why">Sign-in</td><td data-label="How long">Until you ask us to delete your account</td></tr>
+        <tr><td data-label="Who">Supabase</td><td data-label="What they get">Your Google name, email address and basic profile, and a record of your sign-ins</td><td data-label="Why">Sign-in</td><td data-label="How long">Until you delete your account</td></tr>
         <tr><td data-label="Who">Render</td><td data-label="What they get">What passes through our server, while it passes, and our server's stored counts and logs</td><td data-label="Why">Hosts our server</td><td data-label="How long">Stored data until it's deleted; logs under Render's log retention</td></tr>
+        <tr><td data-label="Who">Loops</td><td data-label="What they get">Your email address and the page you joined from, if you join the waitlist on this website</td><td data-label="Why">Our mailing list</td><td data-label="How long">Until you ask us to delete it</td></tr>
         <tr><td data-label="Who">YouTube (Google)</td><td data-label="What they get">Your IP address, your searches and the videos you watch</td><td data-label="Why">Plays videos and finds tutorials</td><td data-label="How long">Under Google's Privacy Policy</td></tr>
-        <tr><td data-label="Who">GitHub</td><td data-label="What they get">Your IP address</td><td data-label="Why">Update checks and downloads</td><td data-label="How long">Under GitHub's Privacy Statement</td></tr>
+        <tr><td data-label="Who">GitHub</td><td data-label="What they get">Your IP address, and your searches when miyagi looks for tutorials</td><td data-label="Why">Update checks, downloads and finding tutorials</td><td data-label="How long">Under GitHub's Privacy Statement</td></tr>
+        <tr><td data-label="Who">DuckDuckGo and arXiv</td><td data-label="What they get">Your IP address and your searches</td><td data-label="Why">Finding tutorials</td><td data-label="How long">Under their own privacy policies</td></tr>
         <tr><td data-label="Who">Microsoft</td><td data-label="What they get">Your IP address</td><td data-label="Why">VS Code extensions during setup</td><td data-label="How long">Under Microsoft's privacy terms</td></tr>
       </tbody>
     </table>
-    <p>Anthropic, Supabase and Render handle this data to run miyagi for us. YouTube, GitHub and Microsoft act on their own.</p>
-    <p><strong>If you add your own Anthropic API key,</strong> calls go straight from your Mac to Anthropic, not through our server, under your own agreement with Anthropic.</p>
+    <p>Anthropic, Supabase, Render and Loops handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.</p>
     <h2 id="what-we-don-t-do">What we don't do</h2>
     <ul>
       <li>We don't sell your data or share it for advertising. Nothing in miyagi tracks you across other sites or apps. Because we don't track you, we don't change anything when your browser or system sends a Do Not Track or Global Privacy Control signal.</li>
@@ -214,24 +217,33 @@
       <thead><tr><th scope="col">Where</th><th scope="col">What</th><th scope="col">How long</th></tr></thead>
       <tbody>
         <tr><td data-label="Where">Your Mac</td><td data-label="What">Everything in "What stays on this Mac"</td><td data-label="How long">Until you delete it (see below)</td></tr>
-        <tr><td data-label="Where">Our server</td><td data-label="What">Install record, daily counts, account link</td><td data-label="How long">Until you ask us to delete it. We don't delete it automatically yet.</td></tr>
+        <tr><td data-label="Where">Our server</td><td data-label="What">Install record, account link, email fingerprint</td><td data-label="How long">Until you delete your account and data</td></tr>
+        <tr><td data-label="Where">Our server</td><td data-label="What">Daily counts tied to your install</td><td data-label="How long">35 days, then merged into totals not tied to anyone</td></tr>
         <tr><td data-label="Where">Our server's logs, at Render</td><td data-label="What">Request log lines</td><td data-label="How long">As long as Render keeps logs for our plan</td></tr>
-        <tr><td data-label="Where">Supabase</td><td data-label="What">Your account</td><td data-label="How long">Until you ask us to delete it</td></tr>
+        <tr><td data-label="Where">Supabase</td><td data-label="What">Your account</td><td data-label="How long">Until you delete your account</td></tr>
+        <tr><td data-label="Where">Loops</td><td data-label="What">Your waitlist email address</td><td data-label="How long">Until you ask us to delete it</td></tr>
         <tr><td data-label="Where">Anthropic</td><td data-label="What">What the AI calls carried</td><td data-label="How long">Under Anthropic's terms</td></tr>
       </tbody>
     </table>
     <h2 id="deleting-your-data">Deleting your data</h2>
-    <p>In Settings › Privacy, Delete my data says:</p>
-    <blockquote><p>Erases keys, settings and sign-in on this Mac. Cannot be undone.</p></blockquote>
+    <p>In Settings › Privacy, Delete account and data says:</p>
+    <blockquote><p>Deletes your account and everything miyagi keeps. Cannot be undone.</p></blockquote>
     <p>It asks once more before it deletes:</p>
-    <blockquote><p>Signs you out. Lesson folders in ~/miyagi stay. Cannot be undone.</p></blockquote>
-    <p>It erases your API key, resets your settings, removes your sign-in on this Mac and signs you out. It also removes the note of your account link on this Mac.</p>
-    <p>It does not remove your install token, your lesson folders and progress in ~/miyagi, cached searches, lessons and captions, logs and crash reports, YouTube's cookies in the app, or the VS Code extensions. It does not delete anything on our server or at Supabase.</p>
-    <p>To remove everything from your Mac: quit miyagi, move the app to the Trash, delete the <code>miyagi</code> folder in your home folder (~/miyagi), delete ~/Library/Application Support/miyagi, and uninstall the miyagi companion extension in VS Code.</p>
-    <p><strong>To delete your account and what our server keeps,</strong> email <a href="mailto:support@miyagi.study">support@miyagi.study</a>. There's no way to do this in the app yet. We'll confirm when it's done. If you never signed in, our server doesn't know who you are: it only holds counts tied to an install token.</p>
+    <blockquote><p>Deletes your account, what our server keeps, and this Mac's data. Cannot be undone.</p></blockquote>
+    <p>with a box, unticked each time, that says "Also delete my lesson folders in ~/miyagi".</p>
+    <ul>
+      <li><strong>Our server goes first.</strong> miyagi asks our server to delete this install and, if you're signed in, your account, every install linked to it and your account at Supabase. If our server can't be reached, nothing is deleted, and you can try again.</li>
+      <li><strong>Then this Mac.</strong> miyagi erases everything it keeps here: your sign-in, the install token, your settings, the age step's result (unless it says you're under 13: that stays), your lesson history, progress and skills, cached searches, lessons and captions, logs, the error log and crash reports, and YouTube's cookies in the app. Your lesson folders in ~/miyagi go only if you ticked the box. Then miyagi starts again from its first screen.</li>
+      <li><strong>What stays.</strong> VS Code and its extensions, including miyagi's companion extension, and a small file that says which engine miyagi runs. If Supabase can't delete your account right away, the app says your account goes within 30 days, and we finish it.</li>
+    </ul>
+    <p>A few things on our server aren't tied to you after a delete. Today's usage counts move into that day's total. If you were signed in, today's usage stays counted against your email fingerprint for up to two days, so a new account can't reset the day's limit. If we blocked an account for abuse, its email fingerprint stays on the block list.</p>
+    <p>You can also email <a href="mailto:support@miyagi.study">support@miyagi.study</a> to delete your account. We'll confirm when it's done. If you never signed in, our server doesn't know who you are: it only holds counts tied to an install token.</p>
+    <p>To remove the rest from your Mac after a delete: move the app to the Trash and uninstall the miyagi companion extension in VS Code.</p>
     <h2 id="children-and-teens">Children and teens</h2>
+    <!-- OPEN (MIC-96): the age rule waits on Michael's decision. This text matches the app on main today (13+, a parent or guardian step for 13 to 17). Change it here, in terms section 1 and section 14 if the decision differs. -->
     <ul>
       <li>miyagi is for people 13 and older. If you're under 13, please don't use miyagi. We don't knowingly collect personal information from children under 13.</li>
+      <li><strong>The age step.</strong> Before you sign in or go on without an account, miyagi asks for your birthday. If you're under 13, miyagi stops there. If you're 13 to 17, a parent or guardian has to tick a box to agree. miyagi keeps only your age group and the day you answered, on this Mac, never your birthday, and doesn't send it anywhere. If you're under 13, it keeps only the date you can come back.</li>
       <li><strong>Parents:</strong> if you believe a child under 13 used miyagi, email <a href="mailto:support@miyagi.study">support@miyagi.study</a> and we'll delete what we hold about them.</li>
       <li>If you're under 18, a parent or guardian needs to agree to our <a href="/terms/">terms</a> for you. Parents and guardians can ask us to see or delete their teen's data.</li>
       <li>Everyone gets the same privacy defaults: crash and usage sharing off, no public profile, no ads.</li>
@@ -241,9 +253,10 @@
     <p>Anyone can ask us what we hold about them, ask us to correct it, or ask us to delete it. Email <a href="mailto:support@miyagi.study">support@miyagi.study</a>. We answer within 30 days.</p>
     <p>We offer miyagi in the United States for now. Our providers may process data in the United States and other countries.</p>
     <h2 id="security">Security</h2>
-    <p>Secrets on your Mac (your API key, your sign-in session and your install token) are encrypted with macOS's secure storage. The app talks to our server over HTTPS. Our server stores only a fingerprint of your install token, not the token itself, and it doesn't store your screenshots, code or answers. No system is perfectly secure. If a breach affects your personal information, we'll tell you as the law requires.</p>
+    <p>Secrets on your Mac (your sign-in session and your install token) are encrypted with macOS's secure storage. The app talks to our server over HTTPS. Our server stores only a fingerprint of your install token, not the token itself, and it doesn't store your screenshots, code or answers. No system is perfectly secure. If a breach affects your personal information, we'll tell you as the law requires.</p>
     <h2 id="the-miyagi-study-website">The miyagi.study website</h2>
-    <p>The website sets no cookies and has no analytics, ads or trackers. If you enter a download code, your browser remembers it for this site until you clear the site's data. The early access form opens your own email app; the site doesn't send it anywhere.</p>
+    <p>The website sets no cookies and has no analytics, ads or trackers. If you enter a download code, your browser remembers it for this site until you clear the site's data.</p>
+    <p><strong>The waitlist.</strong> If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email <a href="mailto:support@miyagi.study">support@miyagi.study</a>.</p>
     <p>The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. This page and the terms page load nothing from other servers.</p>
     <h2 id="changes">Changes</h2>
     <p>If this policy changes, we'll update the date at the top. If a change would let us use your data in a new way, we'll ask you first, and it won't apply to data we collected before.</p>
