@@ -714,7 +714,9 @@
     .mw .fname.on .fprog { display: block; position: absolute; left: 0; top: 7px; bottom: 11px; width: 2px; border-radius: 1px; background: rgba(20, 20, 20, .08); overflow: hidden; }
     .mw .fprog i { display: block; width: 100%; height: 100%; background: var(--ink); transform: scaleY(0); transform-origin: 0 0; }
     /* the stage: a 600 x 400 screen, scaled to its tile */
-    .mw .fstage { min-width: 0; background: #fff; border-radius: 20px; padding: 10px; box-shadow: 0 1px 0 #fff inset, 0 20px 44px -30px rgba(20, 16, 10, .4), 0 0 0 1px rgba(20, 20, 20, .05); }
+    /* the stage is a MacBook's screen: a black bezel the notch is cut out of, the screen's own rounded corners */
+    .mw .fstage { min-width: 0; background: #0c0c0c; border-radius: 22px; padding: 7px; box-shadow: inset 0 0 0 1px #2a2a2a, 0 20px 44px -30px rgba(20, 16, 10, .5); }
+    .mw .fstage .vg { border-radius: 10px 10px 4px 4px; }
     .mw .ftile { position: relative; cursor: pointer; height: 400px; border-radius: 13px; background: #efede8; overflow: hidden; }
     .mw .fview { position: absolute; left: 0; top: 0; width: 600px; height: 400px; transform-origin: 0 0; }
     .mw .fcard { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .35s, visibility 0s .35s; }
@@ -723,7 +725,7 @@
     .mw .vg svg { display: block; }
     @media (max-width: 900px) {
       .mw .bento { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-      .mw .fstage { order: -1; position: sticky; top: 66px; z-index: 2; padding: 6px; border-radius: 16px; }
+      .mw .fstage { order: -1; position: sticky; top: 66px; z-index: 2; padding: 5px; border-radius: 16px; }
       .mw .flist { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: start; }
       .mw .fname { font-size: 18px; }
     }
@@ -1151,7 +1153,11 @@
     .mw .my-isl > .shp, .mw .my-nc > .shp { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: #000; z-index: 0; overflow: visible; }
     .mw .my-isl > span, .mw .my-nc > .nci { z-index: 1; }
     .mw .my-isl.hid { visibility: hidden; }
-    .mw .my-isl .ear { position: absolute; top: 0; height: 22px; width: 22.32px; display: grid; place-items: center; transition: opacity .2s; }
+    /* the app's own shadows (core/islandRest.ts NOTCH_SHADOW at rest, theme.ts notchDrop open): the island floats over what is under it */
+    .mw .fs-isl.my-isl { filter: drop-shadow(0 3.72px 7.44px rgba(0, 0, 0, .36)); } .mw .fs-isl.my-isl.drop, .mw .my-nc { filter: drop-shadow(0 6.2px 11.16px rgba(0, 0, 0, .4)); }
+    /* a double click on the stage selects nothing: it is a screen, not text */
+    .mw .fstage { -webkit-user-select: none; user-select: none; }
+    .mw .my-isl .ear { position: absolute; top: 0; height: 26px; width: 22.32px; display: grid; place-items: center; transition: opacity .2s; }
     .mw .my-isl .ear.l { left: calc(50% - 84.32px); } .mw .my-isl .ear.r { left: calc(50% + 62px); }
     .mw .my-isl .ear.l svg, .mw .my-isl .mk svg { width: 9.92px; height: 9.92px; }
     .mw .my-isl.drop .ear { opacity: 0; }
@@ -1160,7 +1166,7 @@
     .mw .my-isl .sp, .mw .my-nc .sp { width: 8.68px; height: 8.68px; animation: my-spin .9s linear infinite; }
     .mw .my-isl .ear.r > svg:not(.sp):not(.gl) { width: 7.44px; height: 7.44px; }
     @keyframes my-spin { to { transform: rotate(360deg); } }
-    .mw .my-isl .row { position: absolute; left: 14.88px; top: 22px; height: 21.08px; display: flex; align-items: center; padding: 0 6.2px 0 8.06px; box-sizing: border-box; opacity: 0; transition: opacity .2s; }
+    .mw .my-isl .row { position: absolute; left: 14.88px; top: 26px; height: 21.08px; display: flex; align-items: center; padding: 0 6.2px 0 8.06px; box-sizing: border-box; opacity: 0; transition: opacity .2s; }
     .mw .my-isl.drop .row { opacity: 1; transition: opacity .25s .12s; }
     .mw .my-isl .row .mk { flex: none; display: grid; }
     .mw .my-isl .row .it { flex: 1 1 auto; margin: 0 8.68px 0 4.96px; font-size: 8.06px; font-weight: 500; line-height: 11.16px; color: #F4F4F5; }
@@ -1174,7 +1180,7 @@
     /* a card grown out of the notch: plain notch black (bon's gradient is only on calm panels, never on Not yet or a warning) */
     .mw .my-nc { position: absolute; left: 50%; top: 0; transform: translateX(-50%); background: transparent; color: #F4F4F5; z-index: 31; visibility: hidden; overflow: hidden; }
     .mw .my-nc.on { visibility: visible; }
-    .mw .my-nc .nci { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding-top: 22px; box-sizing: border-box; font-size: 8.06px; line-height: 11.16px; }
+    .mw .my-nc .nci { position: absolute; left: 50%; top: 0; transform: translateX(-50%); padding-top: 26px; box-sizing: border-box; font-size: 8.06px; line-height: 11.16px; }
     .mw .my-nc h3 { margin: 0; font-size: 10.54px; font-weight: 600; line-height: 13.64px; letter-spacing: -.01em; color: #F4F4F5; }
     .mw .my-nc p { margin: 0; }
     .mw .my-nc .xb { position: absolute; display: grid; place-items: center; width: 14.88px; height: 14.88px; border-radius: 50%; background: rgba(255, 255, 255, .1); color: rgba(255, 255, 255, .6); } .mw .my-nc .xb svg { width: 7.44px; height: 7.44px; }
@@ -3942,8 +3948,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
            app retired the bottom bar on Nov 21: it draws the drawer's chip row now), lessonList. */
       var MS = .62;
       function mpx(n) { return Math.round(n * MS * 100) / 100; }
-      // the notch is 200 x 32 on a MacBook; on this screen it is as tall as the menu bar
-      var NH = 22, NW = mpx(200), EAR = mpx(36);
+      // the notch is 200 x 32 on a MacBook; on this screen it is as tall as the menu bar (frame.css .fs-mb, 26)
+      var NH = 26, NW = mpx(200), EAR = mpx(36);
       // core/notchGeometry.ts NOTCH_RADII (real px)
       var NR = { closed: [6, 14, 0], open: [19, 24, 18], peek: [10, 18, 5] };
       // core/notchGeometry.ts notchPath: ears flare out of the top edge, the sides lean in by `taper`, round bottom corners
