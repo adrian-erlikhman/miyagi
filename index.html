@@ -3942,7 +3942,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
            myDrawer(id, o)            the steps drawer: { title, i, n, steps:[{ t, st:'ok'|'cur'|'', sub, checks:[[state, text, note]] }], chips }
            myBon(id, look)            bon (sand skin, level 1 sprout), look -1 left / 1 right
            myPoint(id)                bon + the loop it draws + a label; myPointAt(el, r, o, p): r = [x, y, w, h] on the stage,
-                                      o = { label, key, side:'l'|'r', note:'Start here', btn:'Got it' }, p 0..1 (fly in, draw, label)
+                                      o = { label, key, side:'l'|'r', note:'Start here', btn:'Got it', out:0..1 (label fades back out) }, p 0..1 (fly in, draw, label)
            myToast(id) / myToastAt(el, x, y, text, p)   bon with a line beside it ("bon grew to level 4: Sapling.")
            myLauncher(id, o)          the ⌥Space launcher: { q, ph, head, rows:[..], foot }
            Old names kept so the round-3 scenes still run: IST, ringAt, callAt, callout, setCall, BAR_TILES, fsBar (the real
@@ -4155,7 +4155,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var k = r.join(',') + side; if (lp._k !== k) { lp._k = k; var hx = bx + BON * (side === 'l' ? .92 : .08), hy = by + BON * .62, d = 'M' + hx.toFixed(1) + ' ' + hy.toFixed(1) + myLoopPath2(r, side).replace(/^M/, ' L'); $$('path', lp).forEach(function (pp) { pp.setAttribute('d', d); pp.setAttribute('pathLength', '1'); }); }
         var dr = clamp((p - .3) / .45); $$('path', lp).forEach(function (pp) { pp.style.strokeDasharray = '1 1'; pp.style.strokeDashoffset = (1 - fsEase(dr)).toFixed(4); });
         lp.style.opacity = dr > 0 ? 1 : 0;
-        var t = clamp((p - .75) / .25);
+        // o.out 0..1 fades the label (and note) back out while bon and its loop stay, e.g. once the spot is clicked
+        var t = clamp((p - .75) / .25) * (1 - clamp(o.out || 0));
         if (o.note) {
           on(tip, false); on(note, true); sT($('b', note), o.note); sT($('.gi', note), o.btn || 'Got it');
           sS(note, 'left:' + (side === 'l' ? r[0] + r[2] + mpx(10) : bx + BON + mpx(5)).toFixed(1) + 'px;top:' + (cy - mpx(9)).toFixed(1) + 'px;opacity:' + t.toFixed(3));
@@ -4811,7 +4812,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         fsApp(fzP, a[2]); isl(fzP, 'app:' + a[0], a[1]);
         // bon flies in beside the spot, loops it and says what to do; it leaves before the next app
         var r = PT[k], pp = v < .15 ? 0 : v > 1.9 ? Math.max(0, 1 - (v - 1.9) / .3) : clamp((v - .15) / .7);
-        if (r) myPointAt($('#pPt'), r, { label: P_TIP[k][0], key: P_TIP[k][1], side: r[0] + r[2] / 2 > 300 ? 'r' : 'l' }, pp);
+        // its label goes once the cursor clicks the spot (.95): in Blender the Add Modifier menu opens right where the label sat
+        if (r) myPointAt($('#pPt'), r, { label: P_TIP[k][0], key: P_TIP[k][1], side: r[0] + r[2] / 2 > 300 ? 'r' : 'l', out: clamp((v - .93) / .12) }, pp);
         pnBlenderAt(k, v); pnOfficeAt(k, v);
         cur(fzP, fzP.K, u);
       }
