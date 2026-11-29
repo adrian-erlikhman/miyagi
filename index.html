@@ -165,9 +165,10 @@
     #gl.drag { cursor: grabbing; }
     html.gl #gl { display: block; }
 
-    /* The page is one frame. With 3D on, it gets a scroll track: scrolling grows the tree. */
+    /* The page is one frame. With 3D on, it gets a scroll track: scrolling grows the tree (220vh of story, the STORY
+       share in the 3D script), then the hero holds for about a screen (90vh) before the page moves on. */
     .track { position: relative; }
-    html.gl .track { height: 210vh; height: 210svh; }
+    html.gl .track { height: 410vh; height: 410svh; }
     .frame {
       position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column;
       align-items: center; justify-content: center; text-align: center; padding: 28px 16px 24px;
@@ -1109,6 +1110,206 @@
     .mw .fs-sk .rr > span { display: flex; flex-direction: column; line-height: 1.2; } .mw .fs-sk .rr > span em { font-style: normal; font-size: 9.5px; color: #8f8c84; }
     .mw .fs-sk .qz .op { font: 11px var(--font); }
     .mw .fs-vite .rl path { fill: #61dafb !important; }
+    /* ---------- bon:start (meet bon: site-mock/notion/bon, apply with patch_bon.py) */
+    .mw .bn { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, .9fr); gap: clamp(24px, 3.4vw, 48px); align-items: center; max-width: 1180px; margin: 44px auto 0; }
+    .mw .bn-stage { min-width: 0; background: #fff; border-radius: 20px; padding: 10px; box-shadow: 0 1px 0 #fff inset, 0 20px 44px -30px rgba(20, 16, 10, .4), 0 0 0 1px rgba(20, 20, 20, .05); }
+    .mw .bn-tile { position: relative; border-radius: 13px; background: #efede8; padding: 50px clamp(12px, 3vw, 34px) clamp(14px, 3vw, 30px); overflow: hidden; }
+    .mw .bn-isl { position: absolute; left: 50%; top: 0; z-index: 7; display: flex; align-items: center; justify-content: center; gap: 7px; height: 32px; min-width: 150px; padding: 0 16px; border-radius: 0 0 16px 16px; background: #000; color: #f6f6f3; font-size: 12.5px; white-space: nowrap; transform: translateX(-50%); cursor: pointer; transition: opacity .18s; }
+    .mw .bn-isl:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+    .mw .bn-isl.open { opacity: 0; }
+    /* the logo in the island is alive (LivingMark): it sways while miyagi thinks, swells on a pass */
+    .mw .bn-ear { flex: none; width: 15px; height: 15px; transform-origin: 50% 86%; }
+    .mw .bn-ear.think { animation: bnSway 1.3s ease-in-out infinite; }
+    .mw .bn-ear.bloom { animation: bnBloom .7s var(--spring); }
+    /* the island opened: the notch home panel, black into a pastel of bon's color (Michael, Nov 26: theme.notchGradient) */
+    .mw .bn-home { position: absolute; left: 50%; top: 0; z-index: 8; width: min(380px, calc(100% - 24px)); height: 124px; transform-origin: 50% 0; transform: translateX(-50%) scale(.42, .26); opacity: 0; pointer-events: none; transition: transform .42s var(--spring), opacity .2s; }
+    .mw .bn-home.on { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
+    .mw .bn-home-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+    .mw .bn-home-bg .k { fill: #000; }
+    .mw .bn-home-in { position: relative; display: flex; gap: 14px; height: 100%; padding: 14px 30px 16px; color: #f6f6f3; }
+    .mw .bn-home-l { flex: 1.25; min-width: 0; display: flex; flex-direction: column; }
+    .mw .bn-home-l em { font-style: normal; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: rgba(255, 255, 255, .74); }
+    .mw .bn-home-l b { margin-top: 3px; font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mw .bn-home-l span { margin-top: 2px; font-size: 12px; color: rgba(255, 255, 255, .74); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .mw .bn-segs { display: flex; gap: 3px; margin-top: auto; }
+    .mw .bn-segs i { flex: 1; height: 3px; border-radius: 2px; background: rgba(255, 255, 255, .2); }
+    .mw .bn-segs i.on { background: #f6f6f3; }
+    .mw .bn-segs i.half { background: linear-gradient(90deg, #f6f6f3 50%, rgba(255, 255, 255, .2) 50%); }
+    .mw .bn-home-r { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding-left: 14px; border-left: 1px solid rgba(255, 255, 255, .14); font-size: 12.5px; }
+    .mw .bn-ask { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+    .mw .bn-ask svg { width: 13px; height: 13px; flex: none; }
+    .mw .bn-ask kbd, .mw .bn-coach kbd { font: 500 10.5px/1 var(--mono); padding: 3px 5px; border-radius: 5px; background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .86); }
+    .mw .bn-ask kbd { margin-left: auto; }
+    .mw .bn-lib { display: flex; align-items: center; justify-content: space-between; color: rgba(255, 255, 255, .74); }
+    .mw .bn .bn-mini { width: 34px; height: 34px; margin: -6px -4px -6px 0; padding: 0; line-height: 0; border-radius: 50%; }
+    .mw .bn-mini svg { width: 100%; height: 100%; overflow: visible; }
+    .mw .bn-isl b { display: none; }
+    .mw .bn-isl b.on { display: inline-flex; align-items: center; color: inherit; }
+    .mw .bn-isl b.pass { display: block; width: 8px; height: 8px; border-radius: 50%; background: #30D158; }
+    .mw .bn-win { position: relative; background: #1e1e1e; border-radius: 10px; box-shadow: 0 18px 34px -22px rgba(0, 0, 0, .55); }
+    .mw .bn-bar { display: flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-bottom: 1px solid rgba(255, 255, 255, .07); }
+    .mw .bn-bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a3a; }
+    .mw .bn-bar span { margin-left: 8px; font: 12px/1 var(--mono); color: #9a9a94; }
+    .mw .bn-code { padding: 10px 0 8px; }
+    .mw .bn-win.app .bn-code, .mw .bn-win.app .bn-term { display: none; }
+    .mw .bn-vp { display: none; }
+    .mw .bn-win.app .bn-vp { display: block; }
+    .mw .bn-vph { display: flex; gap: 2px; height: 30px; align-items: center; padding: 0 8px; background: #262626; border-bottom: 1px solid rgba(255, 255, 255, .06); font-size: 12.5px; color: #c9c9c4; }
+    .mw .bn-vph span { padding: 3px 9px; border-radius: 5px; }
+    .mw .bn-vph span.press { background: #4772b3; color: #fff; }
+    .mw .bn-vpb { position: relative; height: 289px; background: #393939; overflow: hidden; border-radius: 0 0 10px 10px; }
+    .mw .bn-grid { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .mw .bn-grid line { stroke: #4a4a4a; stroke-width: 1; }
+    .mw .bn-torus { position: absolute; left: 50%; top: 56%; width: 46%; max-width: 240px; transform: translate(-50%, -50%) scale(0); opacity: 0; }
+    .mw .bn-torus.on { transform: translate(-50%, -50%); opacity: 1; transition: transform .5s var(--spring), opacity .2s; }
+    .mw .bn-menu { position: absolute; top: 2px; display: none; flex-direction: column; min-width: 128px; padding: 5px; border-radius: 8px; background: #1d1d1d; box-shadow: 0 10px 24px -10px rgba(0, 0, 0, .7), 0 0 0 1px rgba(255, 255, 255, .08); font-size: 12.5px; color: #d6d6d0; z-index: 1; }
+    .mw .bn-menu.on { display: flex; }
+    .mw .bn-menu em { padding: 3px 8px 4px; font-style: normal; font-size: 11px; color: #8a8a85; text-transform: uppercase; letter-spacing: .06em; }
+    .mw .bn-menu span { padding: 4px 8px; border-radius: 5px; }
+    .mw .bn-menu span.press { background: #4772b3; color: #fff; }
+    /* the on-screen coach: the step's words and its keys beside the loop, bon on its left (Michael's app-onscreen-coach) */
+    .mw .bn-coach { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 11px; border-radius: 9px; background: #000; border: 1px solid rgba(255, 255, 255, .16); color: #f6f6f3; font-size: 12.5px; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--settle); pointer-events: none; }
+    .mw .bn-coach.on { opacity: 1; transform: none; }
+    .mw .bn-coach kbd:empty { display: none; }
+    .mw .bn .bn-ln { display: flex; align-items: center; width: 100%; height: 27px; text-align: left; font: 13px/27px var(--mono); color: #d4d4d4; white-space: pre; border-radius: 0; }
+    .mw .bn .bn-ln:hover { background: rgba(255, 255, 255, .05); }
+    .mw .bn .bn-ln:focus-visible { outline: 2px solid #f6f6f3; outline-offset: -2px; }
+    .mw .bn .bn-ln[disabled] { cursor: default; background: none; }
+    .mw .bn-ln em { flex: none; width: 34px; padding-right: 12px; text-align: right; font-style: normal; color: #6a6a66; }
+    .mw .bn-ln .k { color: #c586c0; } .mw .bn-ln .f { color: #dcdcaa; } .mw .bn-ln .n { color: #b5cea8; }
+    .mw .bn-ln .tx.typing::after, .mw .bn-tl span.typing::after { content: ""; display: inline-block; width: 2px; height: 1.1em; margin-left: 1px; vertical-align: -.2em; background: #f6f6f3; }
+    .mw .bn-term { padding: 8px 0 10px; border-top: 1px solid rgba(255, 255, 255, .07); font: 12.5px/22px var(--mono); color: #9a9a94; }
+    .mw .bn-tl { display: flex; height: 22px; padding-left: 46px; white-space: pre; }
+    .mw .bn-tl s { text-decoration: none; color: #6a6a66; margin-right: 8px; }
+    .mw .bn-tl span { color: #d4d4d4; }
+    .mw .bn-tl + .bn-tl span { color: #9a9a94; }
+    .mw .bn-loop { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; z-index: 2; }
+    .mw .bn-loop path { fill: none; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .mw .bn-loop .k { stroke: #141414; stroke-width: 5.5; opacity: .7; }
+    .mw .bn-loop .s { stroke-width: 2.6; }
+    .mw .bn-loop.on path { stroke-dashoffset: 0; transition: stroke-dashoffset .5s var(--settle); }
+    .mw .bn-nums { position: absolute; inset: 0; pointer-events: none; z-index: 2; }
+    .mw .bn-num { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #141414; font-size: 10.5px; font-weight: 600; line-height: 15px; text-align: center; color: #141414; }
+    .mw .bn-cur { position: absolute; left: 0; top: 0; width: 16px; height: 22px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .2s; }
+    .mw .bn-cur.on { opacity: 1; }
+    .mw .bn-char { position: absolute; left: 0; top: 0; z-index: 4; width: 60px; height: 60px; pointer-events: none; will-change: transform; }
+    .mw .bn-hop { width: 100%; height: 100%; }
+    .mw .bn-tr { display: block; width: 100%; height: 100%; transform-origin: 50% 92%; }
+    .mw .bn-char .bn-tr { pointer-events: auto; cursor: pointer; }
+    .mw .bn-tr[data-trick="hop"] { animation: bnTHop .72s cubic-bezier(.23, 1, .32, 1) both; }
+    .mw .bn-tr[data-trick="wiggle"] { animation: bnTWiggle .72s ease-in-out both; }
+    .mw .bn-tr[data-trick="twirl"] { animation: bnTTwirl .72s cubic-bezier(.23, 1, .32, 1) both; }
+    .mw .bn-hop.hop { animation: bnHop .5s var(--settle); }
+    .mw .bn-char svg { display: block; width: 100%; height: 100%; overflow: visible; animation: bnBob 3.2s ease-in-out infinite; }
+    .mw .bn-char.fly svg { animation: none; }
+    .mw .bn-char.fly .bn-lf { animation: bnFlap .16s ease-in-out infinite alternate; }
+    .mw .bn-lf { transform-box: view-box; }
+    .mw .bn-eye { transform-box: fill-box; transform-origin: center; animation: bnBlink 4.6s infinite; }
+    .mw .bn-talk { transform-box: fill-box; transform-origin: center; animation: bnTalk .24s ease-in-out infinite alternate; }
+    .mw .bn-face { transition: transform .18s ease-out; }
+    .mw .bn-top { transform-origin: 24px 14px; }
+    .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top { animation: bnGrow .7s var(--spring) .45s both; }
+    .mw .bn-say { position: absolute; left: 0; top: 0; z-index: 6; max-width: 240px; padding: 9px 12px; border-radius: 12px; background: #000; border: 1px solid rgba(255, 255, 255, .16); color: #f6f6f3; font-size: 13px; line-height: 1.38; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .mw .bn-say.on { opacity: 1; transform: none; }
+    .mw .bn-say.on.act { pointer-events: auto; }
+    .mw .bn-say .heard { white-space: nowrap; }
+    .mw .bn-say em { display: none; margin-bottom: 2px; font-style: normal; font-size: 11.5px; color: #9a9a94; }
+    .mw .bn-say em.on { display: block; }
+    .mw .bn .dots, .mw .bn .bars { display: inline-flex; align-items: center; gap: 4px; height: 18px; vertical-align: middle; }
+    .mw .bn .bars { gap: 3px; margin-right: 8px; }
+    .mw .bn-isl .bars { margin-right: 0; }
+    .mw .bn .dots i { display: block; width: 5px; height: 5px; border-radius: 50%; background: currentColor; opacity: .35; animation: bnDot 1s ease-in-out infinite; }
+    .mw .bn .dots i:nth-child(2) { animation-delay: .16s; } .mw .bn .dots i:nth-child(3) { animation-delay: .32s; }
+    .mw .bn .bars i { display: block; width: 3px; height: 14px; border-radius: 2px; background: currentColor; animation: bnBar .62s ease-in-out infinite alternate; }
+    .mw .bn .bars i:nth-child(2) { animation-delay: -.2s; } .mw .bn .bars i:nth-child(3) { animation-delay: -.42s; } .mw .bn .bars i:nth-child(4) { animation-delay: -.1s; }
+    .mw .bn-isl .bars i { height: 11px; }
+    .mw .bn-sayb { display: none; gap: 6px; margin-top: 8px; }
+    .mw .bn-sayb.on { display: flex; }
+    .mw .bn .bn-sayb button { height: 26px; padding: 0 12px; border-radius: 13px; font-size: 12.5px; font-weight: 500; color: #f6f6f3; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: transform .12s, background .15s; }
+    .mw .bn .bn-sayb button.main { background: #f6f6f3; color: #141414; box-shadow: none; }
+    .mw .bn .bn-sayb button:hover { background: rgba(255, 255, 255, .12); }
+    .mw .bn .bn-sayb button.main:hover { background: #fff; }
+    .mw .bn .bn-sayb button.press { transform: scale(.9); }
+    .mw .bn .bn-sayb button:focus-visible { outline: 2px solid #f6f6f3; outline-offset: 2px; }
+    .mw .bn-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 12px 0 0; }
+    .mw .bn .bn-act { height: 32px; padding: 0 11px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: -.005em; transition: background-color .15s, color .15s, box-shadow .15s; }
+    .mw .bn .bn-act:hover { color: var(--ink); background: rgba(20, 20, 20, .04); }
+    .mw .bn .bn-act[aria-pressed="true"] { color: var(--ink); background: #f4f3ef; box-shadow: inset 0 0 0 1px #d9d8d2, 0 1px 2px rgba(20, 20, 20, .05); }
+    .mw .bn .bn-act:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
+    .mw .bn-tip { margin: 8px 0 2px; text-align: center; font-size: 13px; color: var(--faint); }
+    .mw .bn-side { min-width: 0; }
+    .mw .bn-me { display: flex; align-items: center; gap: 20px; padding-bottom: 24px; margin-bottom: 24px; border-bottom: 1px solid rgba(20, 20, 20, .1); }
+    .mw .bn .bn-big { flex: none; width: 104px; height: 104px; padding: 0; line-height: 0; border-radius: 50%; cursor: pointer; }
+    .mw .bn .bn-big:focus-visible { outline: 2px solid #141414; outline-offset: 4px; }
+    .mw .bn-big svg { display: block; width: 100%; height: 100%; overflow: visible; animation: bnBob 3.2s ease-in-out infinite; }
+    .mw .bn-card { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .mw .bn-card b { font-size: 20px; font-weight: 600; letter-spacing: -.015em; }
+    .mw .bn-card span { color: var(--muted); font-size: 14.5px; }
+    .mw .bn-card .bn-rail { margin-top: 8px; }
+    .mw .bn-blk + .bn-blk { margin-top: 24px; padding-top: 24px; border-top: 1px solid rgba(20, 20, 20, .1); }
+    .mw .bn-blk h3 { margin: 0 0 14px; font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
+    .mw .bn-picks { display: flex; flex-wrap: wrap; gap: 12px; }
+    .mw .bn .bn-pick { width: 34px; height: 34px; border-radius: 50%; border: 1.7px solid #141414; transition: box-shadow .15s, transform .15s var(--spring); }
+    .mw .bn .bn-pick:hover { transform: scale(1.08); }
+    .mw .bn .bn-pick[aria-checked="true"] { box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px #141414; }
+    .mw .bn .bn-pick:focus-visible { outline: 2px solid #141414; outline-offset: 6px; }
+    .mw .bn-lad { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; }
+    .mw .bn .bn-lv { display: block; padding: 4px 0 6px; border-radius: 10px; text-align: center; font-size: 11px; color: var(--faint); transition: background .15s, opacity .2s; }
+    .mw .bn .bn-lv svg { display: block; width: 100%; max-width: 46px; height: auto; margin: 0 auto 2px; overflow: visible; }
+    .mw .bn .bn-lv.off svg { opacity: .32; }
+    .mw .bn .bn-lv:hover { background: rgba(20, 20, 20, .05); }
+    .mw .bn .bn-lv.on { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(20, 20, 20, .08); }
+    .mw .bn .bn-lv:focus-visible { outline: 2px solid #141414; outline-offset: 1px; }
+    .mw .bn-rail { height: 4px; margin-top: 8px; border-radius: 2px; background: rgba(20, 20, 20, .1); overflow: hidden; }
+    .mw .bn-rail i { display: block; height: 100%; width: 0; border-radius: 2px; background: #1f9b45; transition: width .35s var(--settle); }
+    .mw .bn-go { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+    .mw .bn .bn-pass { height: 36px; padding: 0 12px; border-radius: 10px; background: #1c1c1b; color: #f4f4f1; box-shadow: inset 0 0 0 1px #45453f; font-size: 14px; font-weight: 500; letter-spacing: -.005em; transition: background-color .15s, transform .1s; }
+    .mw .bn .bn-pass:hover { background: #2c2c2a; }
+    .mw .bn .bn-pass:active { transform: scale(.98); }
+    .mw .bn .bn-pass:focus-visible { outline: 2px solid #141414; outline-offset: 3px; }
+    .mw .bn-go span { font-size: 13px; color: var(--faint); }
+    @keyframes bnBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+    @keyframes bnBlink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
+    @keyframes bnHop { 0% { transform: translateY(0); } 40% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
+    @keyframes bnGrow { 0% { transform: scale(.55); } 100% { transform: scale(1); } }
+    @keyframes bnTalk { from { transform: scaleY(.45); } to { transform: scaleY(1.1); } }
+    @keyframes bnFlap { from { transform: rotate(0); } to { transform: rotate(var(--fl, -18deg)); } }
+    @keyframes bnDot { 0%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
+    @keyframes bnBar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+    @keyframes bnSway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
+    @keyframes bnBloom { 0% { transform: scale(1); } 40% { transform: scale(1.35); } 100% { transform: scale(1); } }
+    @keyframes bnTHop { 0% { transform: translateY(0) scale(1, 1); } 14% { transform: translateY(0) scale(1.08, .9); } 42% { transform: translateY(-26%) scale(.95, 1.07); } 70% { transform: translateY(0) scale(1.09, .91); } 84% { transform: translateY(-3%) scale(.98, 1.02); } 100% { transform: translateY(0) scale(1, 1); } }
+    @keyframes bnTWiggle { 0%, 100% { transform: rotate(0); } 18% { transform: rotate(-11deg); } 40% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 80% { transform: rotate(3deg); } }
+    @keyframes bnTTwirl { 0% { transform: translateY(0) rotate(0) scale(1, 1); } 14% { transform: translateY(0) rotate(0) scale(1.07, .92); } 55% { transform: translateY(-22%) rotate(360deg) scale(1, 1); } 80% { transform: translateY(0) rotate(360deg) scale(1.06, .94); } 100% { transform: translateY(0) rotate(360deg) scale(1, 1); } }
+    @media (max-width: 900px) {
+      .mw .bn { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    }
+    @media (max-width: 560px) {
+      .mw .bn .bn-ln { font-size: 10.5px; height: 24px; line-height: 24px; }
+      .mw .bn-ln em { width: 24px; padding-right: 8px; }
+      .mw .bn-term { font-size: 10.5px; line-height: 20px; }
+      .mw .bn-tl { height: 20px; padding-left: 32px; }
+      .mw .bn-char { width: 46px; height: 46px; }
+      .mw .bn-say { max-width: 210px; font-size: 12.5px; }
+      .mw .bn .bn-act { padding: 0 7px; font-size: 12.5px; }
+      .mw .bn-acts { flex-wrap: nowrap; gap: 0; }
+      .mw .bn-blk h3 { font-size: 20px; }
+      .mw .bn .bn-lv { font-size: 10px; }
+      .mw .bn-vpb { height: 230px; }
+      .mw .bn .bn-acts { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+      .mw .bn .bn-act { white-space: nowrap; }
+      .mw .bn-home { height: 116px; }
+      .mw .bn-home-in { padding: 12px 22px 14px; gap: 10px; }
+      .mw .bn-home-r { padding-left: 10px; font-size: 12px; }
+      .mw .bn-ask kbd { display: none; }
+      .mw .bn .bn-big { width: 84px; height: 84px; }
+      .mw .bn-card b { font-size: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .mw .bn-face, .mw .bn-say, .mw .bn-loop.on path, .mw .bn-rail i, .mw .bn-cur, .mw .bn-home, .mw .bn-coach, .mw .bn-torus.on { transition: none; }
+      .mw .bn-char svg, .mw .bn-big svg, .mw .bn-eye, .mw .bn-talk, .mw .bn-hop.hop, .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top, .mw .bn .dots i, .mw .bn .bars i, .mw .bn-char.fly .bn-lf, .mw .bn-tr[data-trick], .mw .bn-ear { animation: none !important; }
+    }
+    /* ---------- bon:end */
     /* ---------- any app: miyagi's card with the apps around it ---------- */
     .mw .oframe { position: relative; width: 100%; max-width: 1040px; aspect-ratio: 1200 / 760; margin: 30px auto 0; overflow: hidden; }
     .mw .ostage { position: absolute; left: 0; top: 0; width: 1200px; height: 760px; transform-origin: 0 0; }
@@ -1775,6 +1976,86 @@
 </section>
 <!-- bon:end -->
 
+
+
+<!-- bon:start -->
+<section class="mw-sec" id="bon" aria-labelledby="bon-h">
+  <div class="mw-hold">
+    <h2 class="mw-h" id="bon-h">meet bon.</h2>
+    <p class="mw-sub">your guide on screen. it points, answers, and grows with you.</p>
+    <div class="bn" id="bnRoot">
+      <div class="bn-stage">
+        <div class="bn-tile" id="bnTile">
+          <div class="bn-isl" id="bnIsl" role="button" tabindex="0" aria-label="open the island" aria-expanded="false">
+            <svg class="bn-ear" id="bnEar" viewBox="0 0 100 100" aria-hidden="true"><use href="#mw-logo-d"/></svg><b id="bnIslI"></b><span id="bnIslT">miyagi</span>
+          </div>
+          <div class="bn-home" id="bnHome" aria-hidden="true">
+            <svg class="bn-home-bg" id="bnHomeBg" preserveAspectRatio="none"><defs><linearGradient id="bnTint" x1="0" y1="0" x2="0" y2="1"></linearGradient></defs><path class="k"></path><path class="t" fill="url(#bnTint)"></path></svg>
+            <div class="bn-home-in">
+              <div class="bn-home-l">
+                <em>continue</em>
+                <b>code a neural net</b>
+                <span>step 4 of 9 · set up layer 1</span>
+                <div class="bn-segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="half"></i><i></i><i></i><i></i><i></i><i></i></div>
+              </div>
+              <div class="bn-home-r">
+                <span class="bn-ask"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#mw-logo-d"/></svg>ask miyagi<kbd>⌥Space</kbd></span>
+                <span class="bn-lib">library<button type="button" class="bn-mini" id="bnMini" tabindex="-1" aria-label="say hi to bon"></button></span>
+              </div>
+            </div>
+          </div>
+          <div class="bn-win" id="bnWin">
+            <div class="bn-bar" aria-hidden="true"><i></i><i></i><i></i><span id="bnTitle">nn.py — digits</span></div>
+            <div class="bn-code" id="bnCode"></div>
+            <div class="bn-term" id="bnTerm" aria-hidden="true"><div class="bn-tl"><s>$</s><span></span></div><div class="bn-tl"><span></span></div></div>
+            <div class="bn-vp" id="bnVp" aria-hidden="true">
+              <div class="bn-vph"><span>View</span><span>Select</span><span id="bnAdd">Add</span><span>Object</span></div>
+              <div class="bn-vpb" id="bnVpb">
+                <svg class="bn-grid" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g id="bnGrid"></g><path d="M0 150 L400 112" stroke="#8b3a3a" stroke-width="1.4" opacity=".75"/><path d="M80 200 L300 70" stroke="#5f7a2e" stroke-width="1.4" opacity=".75"/></svg>
+                <svg class="bn-torus" id="bnTorus" viewBox="-60 -34 120 68"><defs><radialGradient id="bnTg" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#c9c9c6"/><stop offset=".55" stop-color="#8f8f8b"/><stop offset="1" stop-color="#5a5a57"/></radialGradient></defs><path fill-rule="evenodd" fill="url(#bnTg)" stroke="#f0a43a" stroke-width="1.6" d="M-52 0 a52 26 0 1 0 104 0 a52 26 0 1 0 -104 0 Z M-22 -3 a22 9 0 1 1 44 0 a22 9 0 1 1 -44 0 Z"/></svg>
+                <div class="bn-menu" id="bnMenu"><em>mesh</em><span>Plane</span><span>Cube</span><span>Circle</span><span>UV Sphere</span><span id="bnTor">Torus</span></div>
+              </div>
+            </div>
+          </div>
+          <svg class="bn-loop" id="bnLoop" aria-hidden="true"><path class="k" pathLength="1"></path><path class="s" pathLength="1"></path></svg>
+          <div class="bn-nums" id="bnNums" aria-hidden="true"></div>
+          <div class="bn-coach" id="bnCoach" aria-live="polite"><span id="bnCoachT"></span><kbd id="bnCoachK"></kbd></div>
+          <svg class="bn-cur" id="bnCur" viewBox="0 0 16 22" aria-hidden="true"><path d="M1.5 1.5 L1.5 17.2 L5.6 13.4 L8.4 19.8 L11.2 18.6 L8.5 12.3 L14 12.1 Z" fill="#fff" stroke="#141414" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          <div class="bn-char" id="bnChar" aria-hidden="true"><div class="bn-tr" id="bnTr"><div class="bn-hop" id="bnHop"></div></div></div>
+          <div class="bn-say" id="bnSay" aria-live="polite"><em id="bnSayK"></em><span id="bnSayT"></span><div class="bn-sayb" id="bnSayB"></div></div>
+        </div>
+        <div class="bn-acts" id="bnActs">
+          <button type="button" class="bn-act" data-scene="guide">guides a step</button>
+          <button type="button" class="bn-act" data-scene="listen">hears a question</button>
+          <button type="button" class="bn-act" data-scene="check">checks your run</button>
+          <button type="button" class="bn-act" data-scene="coach">coaches any app</button>
+        </div>
+        <p class="bn-tip">click any line, or tap bon</p>
+      </div>
+      <div class="bn-side">
+        <div class="bn-me">
+          <button type="button" class="bn-big" id="bnBig" aria-label="say hi to bon"><span class="bn-tr" id="bnBigTr"></span></button>
+          <div class="bn-card">
+            <b id="bnLv"></b>
+            <span id="bnNext"></span>
+            <div class="bn-rail" aria-hidden="true"><i id="bnFill"></i></div>
+          </div>
+        </div>
+        <div class="bn-blk">
+          <h3>pick its color.</h3>
+          <div class="bn-picks" id="bnPicks" role="radiogroup" aria-label="bon's color"></div>
+        </div>
+        <div class="bn-blk">
+          <h3>pass a step, bon grows.</h3>
+          <div class="bn-lad" id="bnLad"></div>
+          <div class="bn-go"><button type="button" class="bn-pass" id="bnPass">pass a step</button><span>skipped steps don't count</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- bon:end -->
+
 <section class="mw-sec" id="apps" aria-labelledby="apps-h">
   <div class="mw-hold">
     <h2 class="mw-h" id="apps-h">any app on your screen.</h2>
@@ -2052,7 +2333,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       input.addEventListener('input', function () { if (sub.querySelector('b')) show('code'); });
 
       [].forEach.call(document.querySelectorAll('[data-want-link]'), function (a) {
-        a.addEventListener('click', function (e) { ask(e); if (window.miyagiLenis) window.miyagiLenis.scrollTo(0); else scrollTo({ top: 0, behavior: 'smooth' }); });
+        a.addEventListener('click', function (e) { ask(e); var y = window.miyagiHeroY ? window.miyagiHeroY() : 0; if (window.miyagiLenis) window.miyagiLenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' }); });
       });
       // The waitlist lives on Loops (Adrian's account; signups show up under Audience). Its form endpoint takes a
       // plain urlencoded post and answers JSON; it rate-limits repeat posts from one address.
@@ -2099,7 +2380,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         a.addEventListener('click', function (e) {
           var id = a.getAttribute('href').slice(1), to = id === 'top' ? null : document.getElementById(id);
           e.preventDefault();
-          if (id === 'get') { if (window.miyagiAsk) window.miyagiAsk(); var f = document.querySelector('[data-join]'); if (window.miyagiLenis) window.miyagiLenis.scrollTo(0); else scrollTo({ top: 0, behavior: 'smooth' });
+          if (id === 'get') { if (window.miyagiAsk) window.miyagiAsk(); var f = document.querySelector('[data-join]'), y = window.miyagiHeroY ? window.miyagiHeroY() : 0; if (window.miyagiLenis) window.miyagiLenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' });
             setTimeout(function () { if (f && !f.hidden) f.querySelector('input').focus({ preventScroll: true }); }, 900); return; }
           if (!to) { if (window.miyagiLenis) window.miyagiLenis.scrollTo(0); else scrollTo({ top: 0, behavior: 'smooth' }); return; }
           if (window.miyagiLenis) window.miyagiLenis.scrollTo(to, { offset: -70 }); else to.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -3123,14 +3404,21 @@ sam@mac homework % <i class="tm-cur"></i></pre>
 
   <script>
     /* bon:start (meet bon). The drawing, colors and levels mirror the app's features/buddy (Character.tsx, palette.ts, growth.ts).
-       The three scenes are what its Companion does: a tour of marks one at a time ("1 of 3", Next), push to talk (it follows the pointer,
-       shows what it hears, thinks), an answer beside the spot it is about, Explain or Got it, and a passed step that grows it. */
+       The scenes are what its Companion does: a tour of marks one at a time ("1 of 3", Next), push to talk (it follows the pointer,
+       shows what it hears, thinks), an answer beside the spot it is about, Explain or Got it, and a passed step that grows it.
+       v3 (Nov 28) brings in Michael's bon from app main: tap it and it plays (Poke.tsx / tricks.ts: hop, wiggle, twirl, and a smile),
+       the notch home panel in black fading into a pastel of bon's color with bon by Library (theme.notchGradient, notch-home),
+       the living bonsai in the island (it sways while miyagi thinks, swells on a pass), the on-screen coach in any app (the step's
+       words and keys beside the loop, bon on its left, no bubble: features/annotate app-onscreen-coach), and the Progress card's words. */
     (function () {
       var root = document.getElementById('bnRoot'); if (!root) return;
       var $ = function (id) { return document.getElementById(id); };
       var tile = $('bnTile'), code = $('bnCode'), term = $('bnTerm'), loop = $('bnLoop'), nums = $('bnNums'), cur = $('bnCur');
-      var chr = $('bnChar'), hop = $('bnHop'), say = $('bnSay'), sayK = $('bnSayK'), sayT = $('bnSayT'), sayB = $('bnSayB');
-      var islI = $('bnIslI'), islT = $('bnIslT'), acts = $('bnActs');
+      var chr = $('bnChar'), tr = $('bnTr'), hop = $('bnHop'), say = $('bnSay'), sayK = $('bnSayK'), sayT = $('bnSayT'), sayB = $('bnSayB');
+      var isl = $('bnIsl'), islI = $('bnIslI'), islT = $('bnIslT'), ear = $('bnEar'), acts = $('bnActs');
+      var homeEl = $('bnHome'), homeBg = $('bnHomeBg'), tintG = $('bnTint'), mini = $('bnMini'), big = $('bnBig'), bigTr = $('bnBigTr');
+      var win = $('bnWin'), title = $('bnTitle'), vpb = $('bnVpb'), addEl = $('bnAdd'), menu = $('bnMenu'), torEl = $('bnTor'), torus = $('bnTorus');
+      var coachEl = $('bnCoach'), coachT = $('bnCoachT'), coachK = $('bnCoachK');
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
       var INK = '#141414', GLINT = '#fff', PAD = '#30D158', BARK = '#A07A5C', PINK = '#F9C5D5', PINKD = '#F4A7BF';
       var SKINS = [
@@ -3205,15 +3493,36 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       }
 
       // ---- bon's state
-      var skin = SKINS[0], steps = 5, st = { mood: 'calm', point: 0, talk: false }, look = [0, 0], pos = { x: 0, y: 0 };
+      var skin = SKINS[0], steps = 5, st = { mood: 'calm', point: 0, talk: false }, look = [0, 0], bigLook = [0, 0], pos = { x: 0, y: 0 };
+      var bigMood = 'calm', miniMood = 'calm';
+      var miniTr = document.createElement('span'); miniTr.className = 'bn-tr'; mini.appendChild(miniTr);
       function levelFor(n) { var l = 1; LEVELS.forEach(function (v, i) { if (n >= v[1]) l = i + 1; }); return l; }
       function drawChar() { hop.innerHTML = bonSVG(levelFor(steps), skin, st.mood, st.point, st.talk); setLook(); }
+      function drawBig() { bigTr.innerHTML = bonSVG(levelFor(steps), skin, bigMood, 0, false); setLook(); }
+      function drawMini() { miniTr.innerHTML = bonSVG(levelFor(steps), skin, miniMood, 0, false); }
+      function drawAll() { drawChar(); drawBig(); drawMini(); }
       function set(o) { var ch = false; for (var k in o) if (st[k] !== o[k]) { st[k] = o[k]; ch = true; } if (ch) drawChar(); }
-      function setLook() {
-        var f = hop.querySelector('.bn-face'); if (!f) return;
-        var l = st.mood === 'thinking' ? [-.55, -.85] : look;
-        f.style.transform = 'translate(' + (l[0] * 2.6).toFixed(2) + 'px,' + (l[1] * 1.7).toFixed(2) + 'px)';
+      function faceTo(el, l) { var f = el.querySelector('.bn-face'); if (f) f.style.transform = 'translate(' + (l[0] * 2.6).toFixed(2) + 'px,' + (l[1] * 1.7).toFixed(2) + 'px)'; }
+      function setLook() { faceTo(hop, st.mood === 'thinking' ? [-.55, -.85] : look); faceTo(bigTr, bigLook); }
+
+      // ---- tap bon and it plays (Michael's Poke.tsx: hop, wiggle, twirl in turn, 0.72 s from its feet, smiling)
+      var TRICKS = ['hop', 'wiggle', 'twirl'], TRICK_MS = 720;
+      function poke(el, n, mood) {
+        el.removeAttribute('data-trick'); void el.offsetWidth; el.setAttribute('data-trick', TRICKS[n % TRICKS.length]);
+        clearTimeout(el._t); mood(true);
+        el._t = setTimeout(function () { el.removeAttribute('data-trick'); mood(false); }, TRICK_MS);
       }
+      var taps = 0, stagePrev = null;
+      tr.addEventListener('click', function () {
+        poke(tr, taps++, function (on) {
+          if (on) { if (stagePrev === null) stagePrev = st.mood; set({ mood: 'happy' }); }
+          else { if (st.mood === 'happy' && stagePrev !== null) set({ mood: stagePrev }); stagePrev = null; }
+        });
+      });
+      big.addEventListener('click', function () { poke(bigTr, taps++, function (on) { bigMood = on ? 'happy' : 'calm'; drawBig(); }); });
+      function pokeMini() { poke(miniTr, taps++, function (on) { miniMood = on ? 'happy' : 'calm'; drawMini(); }); }
+      mini.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      mini.addEventListener('click', pokeMini);
       function S() { return chr.offsetWidth; }
       function place(x, y) { pos = { x: x, y: y }; chr.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; if (sayOff) { say.style.left = (x + sayOff[0]).toFixed(1) + 'px'; say.style.top = (y + sayOff[1]).toFixed(1) + 'px'; } }
       function bounce() { if (reduce) return; hop.classList.remove('hop'); void hop.offsetWidth; hop.classList.add('hop'); }
@@ -3360,7 +3669,35 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         islI.innerHTML = kind === 'bars' ? '<span class="bars"><i></i><i></i><i></i><i></i></span>' : kind === 'dots' ? '<span class="dots"><i></i><i></i><i></i></span>' : '';
         islI.style.color = kind === 'bars' ? skin.body : '';
         islT.textContent = text;
+        // the living bonsai: it sways while miyagi thinks and swells on a pass
+        ear.classList.toggle('think', kind === 'dots');
+        ear.classList.remove('bloom'); if (kind === 'pass') { void ear.getBoundingClientRect(); ear.classList.add('bloom'); }
       }
+
+      // ---- the island opened: the notch home panel. Slanted sides, black at the top fading into a pastel of bon's color
+      // (theme.notchGradient: bon's color mixed 35% toward white, clear down to 35%, then eased up to 0.30 at the bottom edge).
+      function tint() {
+        var n = parseInt(skin.body.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { return Math.round(v + (255 - v) * .35); });
+        var col = 'rgb(' + c.join(',') + ')';
+        tintG.innerHTML = [[0, 0], [35, 0], [48, .09], [62, .28], [78, .56], [91, .84], [100, 1]].map(function (s) { return '<stop offset="' + s[0] + '%" stop-color="' + col + '" stop-opacity="' + (.3 * s[1]).toFixed(3) + '"/>'; }).join('');
+      }
+      function homeShape() {
+        var W = homeEl.offsetWidth, H = homeEl.offsetHeight, t = 16, r = 22;
+        var d = 'M0 0 H' + W + ' L' + (W - t) + ' ' + (H - r) + ' Q' + (W - t) + ' ' + H + ' ' + (W - t - r) + ' ' + H + ' H' + (t + r) + ' Q' + t + ' ' + H + ' ' + t + ' ' + (H - r) + ' Z';
+        [].forEach.call(homeBg.querySelectorAll('path'), function (p) { p.setAttribute('d', d); });
+      }
+      var homeT = 0, homeHover = false;
+      function openHome(ms) {
+        clearTimeout(homeT); homeShape(); homeEl.classList.add('on'); isl.classList.add('open'); isl.setAttribute('aria-expanded', 'true');
+        if (ms) homeT = setTimeout(function () { if (!homeHover) closeHome(); }, ms);
+      }
+      function closeHome() { clearTimeout(homeT); homeEl.classList.remove('on'); isl.classList.remove('open'); isl.setAttribute('aria-expanded', 'false'); }
+      isl.addEventListener('mouseenter', function () { homeHover = true; openHome(); });
+      homeEl.addEventListener('mouseenter', function () { homeHover = true; });
+      homeEl.addEventListener('mouseleave', function () { homeHover = false; homeT = setTimeout(closeHome, 250); });
+      isl.addEventListener('click', function () { if (homeEl.classList.contains('on')) closeHome(); else openHome(2600); });
+      isl.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (homeEl.classList.contains('on')) closeHome(); else openHome(3200); } });
+      homeEl.addEventListener('click', function (e) { if (e.target.closest('.bn-mini')) return; closeHome(); });
 
       // ---- the code and the terminal
       function hl(s) { return s.replace(/<(k|f|n)>/g, '<span class="$1">').replace(/<\/(k|f|n)>/g, '</span>'); }
@@ -3428,12 +3765,51 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           return sleep(380, my);
         });
       }
-      function goHome(my) { hideSay(); unring(); set({ point: 0, mood: 'calm' }); var h = home(); return fly(h, my); }
+      function goHome(my) { hideSay(); unring(); coachOff(); set({ point: 0, mood: 'calm' }); var h = home(); return fly(h, my); }
+
+      // ---- in any app: the on-screen coach. bon sits on the LEFT of the mark and says nothing; the step's words and its keys
+      // sit right of the loop (Michael: the text box has the right, never over the target, the loop or bon).
+      function goLeft(el, my, under) {
+        var b = box(el), s = S();
+        hideSay(); unring(); coachOff(); set({ point: 0 });
+        // in a menu bar the left is taken by the other menus: bon sits just under the mark, a little to its left
+        var to = under ? { x: Math.max(4, b.x - s * .62), y: b.b + 6 } : { x: Math.max(4, b.x - s - 14), y: b.cy - s * .64 };
+        return fly(to, my).then(function (ok) {
+          if (!ok) return false;
+          set({ point: 1 }); ring(b, 6, 2);
+          return sleep(380, my);
+        });
+      }
+      function coachAt(el, text, key) {
+        var b = box(el), W = tile.clientWidth;
+        coachT.textContent = text; coachK.textContent = key || '';
+        var x = b.r + 18, y = b.cy - coachEl.offsetHeight / 2;
+        if (x + coachEl.offsetWidth > W - 6) {
+          // no room on the right (a phone): under the mark, and under bon too when bon sits there
+          x = Math.max(6, Math.min(b.x, W - coachEl.offsetWidth - 6)); y = b.b + 10;
+          var s = S(); if (x < pos.x + s && x + coachEl.offsetWidth > pos.x && y < pos.y + s) y = pos.y + s + 6;
+        }
+        coachEl.style.left = x.toFixed(1) + 'px'; coachEl.style.top = y.toFixed(1) + 'px'; coachEl.classList.add('on');
+      }
+      function coachOff() { coachEl.classList.remove('on'); }
+      function showApp(on) {
+        win.classList.toggle('app', on); title.textContent = on ? 'donut.blend' : 'nn.py — digits';
+        menu.classList.remove('on'); torus.classList.remove('on');
+        [addEl, torEl].forEach(function (e) { e.classList.remove('press'); });
+      }
+      // the floor grid of the 3D view, drawn once
+      (function () {
+        var g = '', k;
+        for (k = 0; k < 9; k++) { var y = 92 + Math.pow(k, 1.55) * 9; g += '<line x1="0" x2="400" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>'; }
+        for (k = -12; k <= 12; k++) g += '<line x1="' + (200 + k * 6) + '" y1="92" x2="' + (200 + k * 52) + '" y2="200"/>';
+        $('bnGrid').innerHTML = g;
+      })();
+      function mid(el) { var b = box(el); return { x: b.x + b.w * .45, y: b.cy - 2 }; }
 
       // ---- the scenes
       var auto = true, manual = false, playing = null;
       function guide(my) {
-        setW1(false); termSet('', '');
+        showApp(false); setW1(false); termSet('', '');
         island('', 'your turn · set up layer 1');
         var T = [[tx[1], 'code', 'W1: a weight from every pixel to each of 10 neurons.'], [tx[2], 'code', 'b1: one bias for each neuron.'], [dollar, 'term', 'then run it here.']];
         var i = 0;
@@ -3453,7 +3829,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         })();
       }
       function listen(my) {
-        setW1(false); termSet('', '');
+        showApp(false); setW1(false); termSet('', '');
         island('', 'miyagi');
         var c0 = box(tx[5]), t = box(tok784());
         curAt(c0.r + 20, c0.cy); cur.classList.add('on');
@@ -3484,7 +3860,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           });
       }
       function check(my) {
-        setW1(true); termSet('', ''); island('', 'your turn · run it');
+        showApp(false); setW1(true); termSet('', ''); island('', 'your turn · run it');
         return sleep(600, my)
           .then(function (ok) { return ok && typeInto(tl[0], 'python nn.py', 45, my); })
           .then(function (ok) { if (!ok) return false; island('dots', 'checking'); return sleep(1000, my); })
@@ -3522,11 +3898,48 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           })
           .then(function (ok) { if (ok) island('', 'miyagi'); return ok; });
       }
-      var SCENES = { guide: guide, listen: listen, check: check }, ORDER = ['guide', 'listen', 'check'];
+      function coach(my) {
+        showApp(true); island('', 'your turn · add a torus');
+        var v = box(vpb); curAt(v.r - 60, v.b - 40); cur.classList.add('on');
+        return sleep(500, my)
+          .then(function (ok) { return ok && goLeft(addEl, my, true); })
+          .then(function (ok) { if (!ok) return false; coachAt(addEl, 'add a torus from the Add menu', '⇧A'); return sleep(1300, my); })
+          .then(function (ok) { return ok && moveCur(mid(addEl), 1100, my); })
+          .then(function (ok) {
+            if (!ok) return false;
+            // the pointer went there: the mark fades, the menu opens
+            addEl.classList.add('press'); unring(); coachOff(); set({ point: 0 });
+            menu.style.left = (box(addEl).x - v.x - 4).toFixed(1) + 'px'; menu.classList.add('on');
+            return sleep(450, my);
+          })
+          .then(function (ok) { return ok && goLeft(torEl, my); })
+          .then(function (ok) { if (!ok) return false; coachAt(torEl, 'pick Torus', ''); return sleep(1000, my); })
+          .then(function (ok) { return ok && moveCur(mid(torEl), 800, my); })
+          .then(function (ok) { if (!ok) return false; torEl.classList.add('press'); unring(); coachOff(); set({ point: 0 }); return sleep(240, my); })
+          .then(function (ok) {
+            if (!ok) return false;
+            menu.classList.remove('on'); addEl.classList.remove('press'); torEl.classList.remove('press'); torus.classList.add('on');
+            island('dots', 'checking'); return sleep(1100, my);
+          })
+          .then(function (ok) {
+            if (!ok) return false;
+            island('pass', 'step passed'); cur.classList.remove('on'); set({ mood: 'happy' }); bounce(); setSteps(steps + 1);
+            return sleep(2200, my);
+          })
+          .then(function (ok) { if (!ok) return false; island('', 'miyagi'); return goHome(my); });
+      }
+      // the first time the section comes into view: the island opens, bon waves from its home panel
+      function intro(my) {
+        openHome();
+        return sleep(650, my)
+          .then(function (ok) { if (ok) pokeMini(); return ok && sleep(1700, my); })
+          .then(function (ok) { if (!homeHover) closeHome(); return ok && sleep(350, my); });
+      }
+      var SCENES = { intro: intro, guide: guide, listen: listen, check: check, coach: coach }, ORDER = ['guide', 'listen', 'check', 'coach'];
       var actBtns = [].slice.call(acts.querySelectorAll('.bn-act'));
       function pressed(name) { actBtns.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.scene === name ? 'true' : 'false'); }); }
       function reset() {
-        stop(); hideSay(); unring(); nums.innerHTML = ''; cur.classList.remove('on');
+        stop(); hideSay(); unring(); coachOff(); nums.innerHTML = ''; cur.classList.remove('on'); if (!homeHover) closeHome();
         set({ mood: 'calm', point: 0, talk: false }); island('', 'miyagi');
       }
       function play(name, byUser) {
@@ -3542,6 +3955,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       // ---- ask about any line
       function askLine(i) {
         auto = false; reset(); playing = null; pressed(null); var my = RUN;
+        if (win.classList.contains('app')) { showApp(false); setW1(false); termSet('', ''); island('', 'miyagi'); }
         goTo(tx[i], 'code', my).then(function (ok) { return ok && speak(i === 1 && w1Bad ? BAD_TIP : CODE[i][3], my); });
       }
 
@@ -3557,7 +3971,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           [].forEach.call(root.querySelectorAll('.bn-num'), function (n) { n.style.background = s.body; });
           [].forEach.call(root.querySelectorAll('.bars'), function (n) { n.style.color = s.body; });
           if (islI.className === 'on' && islI.querySelector('.bars')) islI.style.color = s.body;
-          drawChar(); drawLad(); bounce();
+          drawAll(); drawLad(); tint(); bounce(); openHome(1800);
         });
         picks.appendChild(b);
       });
@@ -3577,16 +3991,17 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           b.className = 'bn-lv' + (i + 1 === L ? ' on' : i + 1 > L ? ' off' : '');
         });
         var here = LEVELS[L - 1], next = LEVELS[L];
-        lv.textContent = 'level ' + L + ' · ' + here[0];
-        nx.textContent = next ? (next[1] - steps) + (next[1] - steps === 1 ? ' step to ' : ' steps to ') + next[0] : steps + ' steps passed';
+        lv.textContent = 'bon · level ' + L + ', ' + here[0];
+        nx.textContent = steps + (steps === 1 ? ' step' : ' steps') + ' grew bon. ' + (next ? (next[1] - steps) + ' more to ' + next[0] + '.' : 'fully grown.');
         fill.style.width = (next ? (steps - here[1]) / (next[1] - here[1]) * 100 : 100) + '%';
       }
       var grewT = 0;
       function setSteps(n) {
         var was = levelFor(steps); steps = Math.max(0, n); var now = levelFor(steps);
-        drawLad(); drawChar();
+        drawLad(); drawAll();
         if (now === was) return;
-        chr.classList.remove('grew'); void chr.offsetWidth; chr.classList.add('grew');
+        [chr, big].forEach(function (e) { e.classList.remove('grew'); void e.offsetWidth; e.classList.add('grew'); });
+        if (now > was) poke(bigTr, 0, function (on) { bigMood = on ? 'happy' : 'calm'; drawBig(); });
         set({ mood: 'happy' }); bounce();
         clearTimeout(grewT);
         if (now > was) { content('', ''); sayT.textContent = 'bon grew to level ' + now + ': ' + LEVELS[now - 1][0] + '.'; putSay(); say.classList.add('on'); }
@@ -3597,19 +4012,19 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       // ---- it looks at the pointer
       root.addEventListener('pointermove', function (e) {
         if (following || chr.classList.contains('fly')) return;
-        var r = chr.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / 160, dy = (e.clientY - (r.top + r.height / 2)) / 160;
-        look = [Math.max(-1, Math.min(1, dx)), Math.max(-1, Math.min(1, dy))]; setLook();
+        var at = function (el) { var r = el.getBoundingClientRect(), dx = (e.clientX - (r.left + r.width / 2)) / 160, dy = (e.clientY - (r.top + r.height / 2)) / 160; return [Math.max(-1, Math.min(1, dx)), Math.max(-1, Math.min(1, dy))]; };
+        look = at(chr); bigLook = at(big); setLook();
       });
-      root.addEventListener('pointerleave', function () { look = [0, 0]; setLook(); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.contains(document.activeElement)) { auto = false; reset(); playing = null; pressed(null); goHome(RUN); } });
+      root.addEventListener('pointerleave', function () { look = [0, 0]; bigLook = [0, 0]; setLook(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && root.contains(document.activeElement)) { auto = false; homeHover = false; reset(); playing = null; pressed(null); goHome(RUN); } });
 
       // ---- start: bon at home under the island; left alone, the scenes play in turn while the section is on screen
-      drawChar(); drawLad(); var h0 = home(); place(h0.x, h0.y);
+      drawAll(); drawLad(); tint(); var h0 = home(); place(h0.x, h0.y);
       var inView = false, started = false;
       if ('IntersectionObserver' in window) {
         new IntersectionObserver(function (es) {
           inView = es[0].isIntersecting;
-          if (inView && auto && !playing && !reduce) { started = true; play(ORDER[0]); }
+          if (inView && auto && !playing && !reduce) { play(started ? ORDER[0] : 'intro'); started = true; }
           else if (!inView && auto && playing) { reset(); playing = null; pressed(null); var h = home(); place(h.x, h.y); }
         }, { threshold: .45 }).observe(tile);
       }
@@ -4041,7 +4456,13 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         const elev = lerp(0.12, 0.2, b);
         return { p: [tx, ty + dist * elev, dist], t: [tx, ty, 0], shift: L.shift * b };
       }
-      const progress = () => clamp01(scrollY / Math.max(1, track.offsetHeight - innerHeight));
+      // The story (the lines, the camera, the hero coming in) runs over the first STORY share of the track; the rest is the
+      // hold, where the grown tree and the waitlist stay put. 220 / 310 of the scroll matches the 410vh track in the CSS.
+      const STORY = 220 / 310;
+      const storyEnd = () => Math.max(1, (track.offsetHeight - innerHeight) * STORY);
+      const progress = () => clamp01(scrollY / storyEnd());
+      // Where the hero has fully come in: links that want the waitlist scroll here, not to the top (where it is hidden).
+      window.miyagiHeroY = () => Math.round(storyEnd() * 0.97);
 
       // ---- Input: lean toward the pointer, drag to turn (within ±40°). ----
       let mx = 0, dragYaw = 0, vel = 0, dragging = false, lastX = 0;
