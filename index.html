@@ -3195,7 +3195,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
     <a class="hello" href="mailto:support@miyagi.study">support@miyagi.study</a>
     <p class="team"><a href="mailto:adrian@miyagi.study">adrian@miyagi.study</a><a href="mailto:michael@miyagi.study">michael@miyagi.study</a></p>
     <p class="legal"><a href="/learn/python/">learn python by doing</a><a href="/learn/neural-networks/">build a neural network from scratch</a><a href="/learn/git/">learn git by doing</a></p>
-    <p class="legal legal-2"><a href="/privacy/">privacy</a><a href="/terms/">terms</a></p>
+    <p class="legal legal-2"><a href="/help/">install help</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a></p>
   </footer>
 
   <script>
@@ -3212,7 +3212,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         win: 'nfC3ZFrMa8/J5iFhgyrlZevTo+l9CntvNpnb9tzTH2XDos3NdBRHlbcZl6Qw0Yk1HRc0jlNwwWdRHd/IvNFKJOZrrQOMORhliKMw1cAKRxoGF5SP3T22h6ybcpNm9en9TTUItmCWY/42lRCBq96dhySCSjan1hdh3Q=='
       };
       var tips = {
-        mac: 'open the .dmg and drag miyagi to applications. if macos blocks it, open system settings › privacy & security › open anyway.',
+        mac: 'open the .dmg, drag miyagi to applications and open it from there · <a href="/help/">install steps</a>',
         win: 'download stuck? press ctrl+j and choose keep. if windows warns you, click more info › run anyway.'
       };
       var KEPT = 'miyagi-code', V = 'a', FIRST = 'ask';
@@ -3239,7 +3239,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         code: 'coming soon for public access.',
         ask: 'coming soon for public access.',
         joined: "you're on the waitlist. we'll email you when it opens.",
-        dl: 'apple silicon · macos 13 or later',
+        dl: 'apple silicon · macos 13 or later · <a href="/help/">install help</a>',
         mac: 'miyagi runs on a mac for now. open this page on your mac to download.'
       };
       // Tablets, phones and Windows (html.nodl, set in the head) can't run miyagi yet: after a right code they get the mac note
@@ -3265,7 +3265,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (act === 'ask') ask();
         if (act === 'code') { show('code'); focus(form); }
       });
-      function start(os, url) { location.href = url; sub.textContent = tips[os]; }
+      function start(os, url) { location.href = url; sub.innerHTML = tips[os]; }
 
       sendBtn.addEventListener('click', function () {
         var url = location.origin + '/';

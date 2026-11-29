@@ -31,12 +31,20 @@ The demo video is gone (Nov 20). Under the downloads, a "see it work" button scr
 
 Mac and Windows are two equal buttons side by side (`a[data-dl="mac"]` and `a[data-dl="win"]`, each with a note in `[data-dl-note]`). There's no OS detection and no "also on" link (Adrian, Sat 7:30 PM).
 
-Since Nov 20 the downloads are behind a code. The first click opens a code field under the buttons (`form[data-code]`). The release links aren't in the page as plain text: each one is sealed with the code (PBKDF2-SHA256, then AES-GCM) in `SEALED` in `index.html`, so a wrong code can't open it. The code is case- and space-insensitive and isn't stored in this repo. A right code is kept in that browser's localStorage (`miyagi-code`), so later clicks download straight away. To change the code or a link, re-seal both links with the seal script (kept outside this public repo) and paste its output into `SEALED`. After a download starts, the button's note shows its first-open tip (Open Anyway in Privacy & Security on Mac; More info › Run anyway on Windows).
+Since Nov 20 the downloads are behind a code. The first click opens a code field under the buttons (`form[data-code]`). The release links aren't in the page as plain text: each one is sealed with the code (PBKDF2-SHA256, then AES-GCM) in `SEALED` in `index.html`, so a wrong code can't open it. The code is case- and space-insensitive and isn't stored in this repo. A right code is kept in that browser's localStorage (`miyagi-code`), so later clicks download straight away. To change the code or a link, re-seal both links with the seal script (kept outside this public repo) and paste its output into `SEALED`. After a download starts, the button's note shows its first-open tip with a link to `/help/` (Mac: open the .dmg, drag to Applications; the Mac build is notarized, so there is no Open Anyway step. Windows: More info › Run anyway). The download line also links `/help/`.
 
 The code keeps casual visitors out. It doesn't lock the files themselves: the releases on this public repo can still be reached from GitHub.
 
 - Mac: release `mac`, asset `Miyagi-Mac.dmg` (Apple silicon, macOS 13+). Since Nov 25 the sealed Mac link points at the .dmg, not `Miyagi-Mac.zip`; the release has no zip. `var MAC_READY = true` keeps the button on; set it to `false` only to pull the Mac build.
 - Windows: release `windows`, asset `Miyagi-Windows-Setup.exe` (Windows 10 and 11), rebuilt and re-uploaded by the Windows sync agent when the app changes.
+
+## Install help (/help/)
+
+`help/index.html` is the install and troubleshooting page (MIC-114): nine steps in three parts (get it on your mac, set it up, start learning), each with a drawing of what's on screen, then a list of problems by the words miyagi or macOS shows. Ticking steps grows the bonsai, one pad per finished part; ticks stay in that browser (localStorage `miyagi-help`). A link like `/help/#t-keychain` opens that problem.
+
+- It is built by `site-mock/help-page/build.py` (outside this repo) from `src.html` and `help.js`; the logo, bonsai and island mark are copied from `learn/python/index.html`. Edit the source and rebuild rather than this file.
+- Words in bold or in the black chips are the app's own strings (origin/main of the app repo, Nov 29). When the app's setup copy changes, change the page.
+- Keep it saying the same things as the Mac release notes (`app/scripts/release-notes.sh` in the app repo): requirements, install, the Safe Storage line, updates, support@miyagi.study.
 
 ## Search engines
 
