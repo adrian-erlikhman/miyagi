@@ -3210,14 +3210,20 @@ sam@mac homework % <i class="tm-cur"></i></pre>
     // button and is kept in this browser, so later visits skip the field; "join the waitlist" signs them up on Loops. The
     // release links (tags "mac" and "windows" in this repo) aren't in the page: each one is sealed with the code
     // (PBKDF2-SHA256 -> AES-GCM). To change the code or a link, re-seal with seal.mjs (see README) and paste SEALED here.
+    // SEALED holds one sealed set per code (Dec 1: a second code for one creator); every set opens the same links, and
+    // the page tries each in turn, so any code works the same way. To add a code, seal the same links with it and add a set.
     // Windows stays off the page for launch (decision D5: Mac only for now); its sealed link stays for when it comes back.
     var MAC_READY = true;
     (function () {
-      var SEALED = {
+      var SEALED = [{
         salt: 'sBuDwmPU1i+Boh8yLkMstw==', iter: 150000,
         mac: 'd9WmljxAYhGGPGqWx708VR+CpMOJPRoNJLsQcwDfqIgYoqk0wgYSN0XczKgEncNvG5AHv1jeRHuXbzSX1xCZ815LwfDK8OBBK9yS7DbRnJODnIuemslXt6JD6+B9uOxz8NLuKZcNBPe2rV8=',
         win: 'nfC3ZFrMa8/J5iFhgyrlZevTo+l9CntvNpnb9tzTH2XDos3NdBRHlbcZl6Qw0Yk1HRc0jlNwwWdRHd/IvNFKJOZrrQOMORhliKMw1cAKRxoGF5SP3T22h6ybcpNm9en9TTUItmCWY/42lRCBq96dhySCSjan1hdh3Q=='
-      };
+      }, {
+        salt: 'wlW9zv+QTzrIzs4eccq4Sg==', iter: 150000,
+        mac: 'Bw2m9+AH/Fygg9BKPJ2MrtbEfK2v0otgKBVzGMd20PDzIKOEjHDlKnF847SFCRLtkKFdrA+ivTLl2BoU48G+NuQKw667CVys5+jfwN2m4TMNq8P8LC+WbTlJHUxGNcRvPiciI5ak1q9kI+s=',
+        win: 'dRXpOmX4GOin8Dy5ISf6GFomrNMGzFiC5DEKxmREIfvXsz+YXYKb9BjCQkfB9T+zEV3/1seM+pzr9vhcC4MhrCUB5HHUDfHuICQfhobQhn45Ihu6McChDDxcTuT5er0O78tRieATiLTHtNtvnGrkCYzctPjUKb+sgA=='
+      }];
       var tips = {
         mac: 'open the .dmg, drag miyagi to applications and open it from there · <a href="/help/">install steps</a>',
         win: 'download stuck? press ctrl+j and choose keep. if windows warns you, click more info › run anyway.'
@@ -3231,14 +3237,17 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function bytes(b64) { var s = atob(b64), u = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) u[i] = s.charCodeAt(i); return u; }
       function kept() { try { return localStorage.getItem(KEPT) || ''; } catch (e) { return ''; } }
       function keep(c) { try { if (c) localStorage.setItem(KEPT, c); else localStorage.removeItem(KEPT); } catch (e) {} }
-      // The link for os, if code is right; rejects if it's wrong.
-      function unseal(code, os) {
-        var S = window.crypto && crypto.subtle, box = bytes(SEALED[os]);
-        if (!S) return Promise.reject(new Error('no webcrypto'));
+      // The link for os, if code opens one of the sealed sets; rejects if it opens none.
+      function unsealSet(code, os, set) {
+        var S = crypto.subtle, box = bytes(set[os]);
         return S.importKey('raw', new TextEncoder().encode(code), 'PBKDF2', false, ['deriveKey'])
-          .then(function (k) { return S.deriveKey({ name: 'PBKDF2', salt: bytes(SEALED.salt), iterations: SEALED.iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+          .then(function (k) { return S.deriveKey({ name: 'PBKDF2', salt: bytes(set.salt), iterations: set.iter, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
           .then(function (key) { return S.decrypt({ name: 'AES-GCM', iv: box.slice(0, 12) }, key, box.slice(12)); })
           .then(function (buf) { return new TextDecoder().decode(buf); });
+      }
+      function unseal(code, os) {
+        if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no webcrypto'));
+        return SEALED.reduce(function (p, set) { return p.catch(function () { return unsealSet(code, os, set); }); }, Promise.reject(new Error('wrong code')));
       }
       var L = function (act, t) { return '<a href="#get" data-act="' + act + '">' + t + '</a>'; };
       var LINES = {
