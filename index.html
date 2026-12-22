@@ -467,21 +467,11 @@
     .mw.paper .walls canvas { visibility: hidden; }
     .mw .wstage { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; transform-origin: 0 0; font-size: 14px; line-height: 1.4; }
     .mw .wapps { position: absolute; left: 80px; top: 50px; width: 1440px; height: 900px; }
-    .mw .wstage.cam { transition: transform .9s var(--settle); }
+    .mw .wstage.cam { transition: transform 1.05s var(--settle); }
     .mw .pause { position: absolute; right: 14px; bottom: 14px; width: 34px; height: 34px; border-radius: 50%; z-index: 5; background: rgba(255, 255, 255, .88); display: grid; place-items: center; box-shadow: 0 2px 10px rgba(0, 0, 0, .18); }
     .mw .pause svg { width: 14px; height: 14px; }
-    .mw .chapters { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 18px; }
-    .mw .chapters button { display: flex; flex-direction: column; justify-content: flex-start; align-self: start; text-align: left; padding-top: 12px; position: relative; color: var(--faint); transition: color .3s; }
-    .mw .chapters button::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: rgba(20, 20, 20, .1); border-radius: 2px; }
-    .mw .chapters button i { position: absolute; left: 0; top: 0; height: 2px; width: 0; background: var(--ink); border-radius: 2px; }
-    .mw .chapters button b { display: block; font-weight: 500; font-size: 15px; }
-    .mw .chapters button span { display: block; font-size: 13.5px; line-height: 1.35; margin-top: 2px; }
-    .mw .chapters button.on { color: var(--ink); } .mw .chapters button.on span { color: var(--muted); }
-    .mw .capline { display: none; }
     @media (max-width: 760px) {
       .mw .wframe { aspect-ratio: 4 / 5; border-radius: 16px; margin-top: 26px; }
-      .mw .chapters { gap: 8px; } .mw .chapters button b { font-size: 13px; } .mw .chapters button span { display: none; }
-      .mw .capline { display: block; margin: 10px 0 0; color: var(--muted); font-size: 15px; min-height: 1.5em; }
       .mw .pause { width: 30px; height: 30px; right: 10px; bottom: 10px; }
     }
 
@@ -521,7 +511,7 @@
     .mw .pill .bars i:nth-child(2) { animation-delay: -.3s; } .mw .pill .bars i:nth-child(3) { animation-delay: -.6s; }
     @keyframes mw-eq { 0%, 100% { height: 4px; } 50% { height: 11px; } }
     .mw .cursor { position: absolute; left: 0; top: 0; width: 26px; height: 26px; z-index: 60; pointer-events: none; transition: opacity .3s; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, .3)); }
-    .mw .ripple { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 2px solid rgba(20, 20, 20, .55); z-index: 59; opacity: 0; pointer-events: none; }
+    .mw .ripple { position: absolute; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 3px solid #141414; box-shadow: 0 0 0 2px rgba(255, 255, 255, .85), inset 0 0 0 2px rgba(255, 255, 255, .85); z-index: 59; opacity: 0; pointer-events: none; }
     .mw .fx { transition: opacity .45s var(--settle), transform .55s var(--spring); }
     .mw .fx:not(.on) { opacity: 0; pointer-events: none; }
 
@@ -638,10 +628,13 @@
     .mw .yt .tb { background: var(--win); }
     .mw .yt .url { flex: 1; height: 22px; border-radius: 6px; background: var(--chip); color: var(--mu); font-size: 11.5px; display: flex; align-items: center; justify-content: center; margin-right: 24px; }
     .mw .vid { position: relative; width: 448px; height: 252px; background: #000; overflow: hidden; }
-    .mw .vid img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s; }
-    .mw .vid .bar { position: absolute; left: 10px; right: 10px; bottom: 8px; height: 3px; background: rgba(255, 255, 255, .3); border-radius: 2px; }
-    .mw .vid .bar i { display: block; height: 100%; background: #fff; border-radius: 2px; width: 18%; }
-    .mw .vid .gate { position: absolute; inset: 0; background: rgba(10, 10, 10, .62); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: opacity .4s; }
+    .mw .vid canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .mw .vctl { position: absolute; left: 0; right: 0; bottom: 0; height: 58px; padding: 30px 12px 0; display: flex; align-items: center; gap: 9px; color: #fff; font-size: 11.5px; font-weight: 500; font-variant-numeric: tabular-nums; background: linear-gradient(transparent, rgba(0, 0, 0, .6)); }
+    .mw .vctl .pp svg { width: 13px; height: 13px; display: block; }
+    .mw .vid .bar { position: absolute; left: 10px; right: 10px; bottom: 27px; height: 3px; background: rgba(255, 255, 255, .3); border-radius: 2px; }
+    .mw .vid .bar i { display: block; height: 100%; background: #FF0033; border-radius: 2px; width: 18%; position: relative; }
+    .mw .vid .bar i::after { content: ""; position: absolute; right: -5px; top: -3.5px; width: 10px; height: 10px; border-radius: 50%; background: #FF0033; }
+    .mw .vid .gate { position: absolute; inset: 0; z-index: 2; background: rgba(10, 16, 14, .74); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; transition: opacity .4s; }
     .mw .vid .gate:not(.on) { opacity: 0; }
     .mw .vid .gate .ico { width: 22px; height: 22px; }
     .mw .vid .gate b { font-weight: 600; font-size: 16px; } .mw .vid .gate small { color: rgba(255, 255, 255, .75); }
@@ -649,15 +642,6 @@
     .mw .yt .vt small { color: var(--ytMu); font-size: 12.5px; }
 
     /* the shortcut bar: every action has its own pastel */
-    .mw .sbar { position: absolute; left: 0; right: 0; margin: 0 auto; width: max-content; bottom: 22px; z-index: 22; display: flex; align-items: center; gap: 2px;
-      padding: 6px; border-radius: 16px; background: var(--glass); box-shadow: var(--sh); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); }
-    .mw .sbar:not(.on) { transform: translateY(16px); }
-    .mw .sbar .ask { white-space: nowrap; display: flex; align-items: center; gap: 8px; padding: 0 12px; height: 54px; border-radius: 11px; background: var(--chip); margin-right: 6px; color: var(--mu); font-size: 13px; }
-    .mw .sbar .ask .lg { width: 18px; height: 18px; }
-    .mw .sbar .ask .kc { font-size: 11px; background: var(--surf); border-radius: 5px; padding: 2px 6px; }
-    .mw .sbar .it { min-width: 60px; padding: 0 7px; white-space: nowrap; height: 54px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; color: var(--mu); transition: background .2s; }
-    .mw .sbar .it .ico { width: 28px; height: 28px; padding: 6px; border-radius: 9px; background: var(--tb, var(--chip)); color: var(--tf, var(--tx)); transition: transform .2s var(--spring); }
-    .mw .sbar .it.hot { color: var(--tx); } .mw .sbar .it.hot .ico { transform: scale(1.12); }
 
     .mw .ny { position: absolute; left: 548px; top: 470px; width: 572px; padding: 18px 20px; z-index: 22; display: flex; gap: 18px; background: var(--surf); border-radius: 16px; box-shadow: var(--sh); }
     .mw .ny:not(.on) { transform: translateY(16px) scale(.97); }
@@ -672,23 +656,29 @@
     .mw .ny .cmp { border-radius: 10px; background: var(--chip); padding: 10px 12px; }
     .mw .ny .cmp small { display: block; font-size: 11.5px; color: var(--mu); }
     .mw .ny .cmp code { font: 14px var(--mono); color: var(--tx); }
-    .mw .spot { position: absolute; z-index: 23; border-radius: 7px; box-shadow: 0 0 0 2.5px var(--lilac), 0 0 0 4px rgba(0, 0, 0, .35); pointer-events: none; transition: opacity .3s, transform .45s var(--spring); }
-    .mw .spot:not(.on) { opacity: 0; transform: scale(1.06); }
-    .mw .spottag { position: absolute; z-index: 24; padding: 6px 10px; border-radius: 8px; background: var(--lilac); color: #1b1b1b; font-size: 13px; font-weight: 500; white-space: nowrap; transition: opacity .3s, transform .45s var(--spring); }
-    .mw .spottag:not(.on) { opacity: 0; transform: translateY(6px); }
+    /* bon in the film: it flies to the spot, loops it, and says one line in a white bubble */
+    .mw .fbon { position: absolute; left: 0; top: 0; z-index: 26; width: 92px; height: 92px; will-change: transform; pointer-events: none; }
+    .mw .fbon svg { display: block; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .28)); }
+    .mw .fbl { position: absolute; left: 0; top: 0; width: 1600px; height: 1000px; z-index: 24; overflow: visible; pointer-events: none; }
+    .mw .fbl path { fill: none; stroke-linecap: round; stroke-dasharray: 1 1; } .mw .fbl .k { stroke: #141414; stroke-width: 6.4; opacity: .7; } .mw .fbl .s { stroke: #E9DFC6; stroke-width: 3.2; }
+    .mw .fbs { position: absolute; left: 0; top: 0; z-index: 27; padding: 9px 13px; border-radius: 12px; background: #F6F6F3; color: #141414; font-size: 15px; font-weight: 600; line-height: 1.35; white-space: nowrap; opacity: 0;
+      box-shadow: 0 0 0 .5px rgba(20, 20, 20, .16), 0 2px 3px rgba(0, 0, 0, .16), 0 10px 24px -8px rgba(0, 0, 0, .4); pointer-events: none; }
+    .mw .fbs .px { display: flex; align-items: center; gap: 12px; } .mw .fbs .px img { width: 64px; height: 64px; border-radius: 6px; image-rendering: pixelated; }
+    .mw .fask { display: flex; align-items: center; gap: 9px; min-width: 214px; padding: 11px 14px; font-weight: 500; box-shadow: 0 0 0 1.5px #141414, 0 0 0 3.5px #E9DFC6, 0 12px 28px -8px rgba(0, 0, 0, .5); }
+    .mw .fask .lg { width: 18px; height: 18px; } .mw .fask .ph { color: #75726b; }
+    /* the key being pressed */
+    .mw .fkey { position: absolute; left: 0; top: 0; z-index: 28; padding: 7px 13px 8px; border-radius: 9px; background: #fff; color: #141414; font: 600 15px/1.3 inherit; font-family: inherit; white-space: nowrap; opacity: 0; pointer-events: none;
+      box-shadow: 0 0 0 1px rgba(20, 20, 20, .25), 0 4px 0 #cfcbc0, 0 14px 26px -8px rgba(0, 0, 0, .5); }
+    .mw .fkey.dn { box-shadow: 0 0 0 1px rgba(20, 20, 20, .25), 0 1px 0 #cfcbc0, 0 6px 14px -6px rgba(0, 0, 0, .5); }
     /* miyagi guiding: a short line from miyagi, and a ring on the spot it means */
-    .mw .guide, .mw .ocall { position: absolute; z-index: 25; max-width: 290px; padding: 10px 13px 11px; border-radius: 12px; background: #0b0b0b; color: #fff; font-size: 13.5px; line-height: 1.4;
+    .mw .ocall { position: absolute; z-index: 25; max-width: 290px; padding: 10px 13px 11px; border-radius: 12px; background: #0b0b0b; color: #fff; font-size: 13.5px; line-height: 1.4;
       box-shadow: 0 16px 34px -14px rgba(0, 0, 0, .55); transition: opacity .3s, transform .45s var(--spring); }
-    .mw .guide:not(.on), .mw .ocall:not(.on) { opacity: 0; transform: translateY(6px); pointer-events: none; }
-    .mw .guide b, .mw .ocall b { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .6); margin-bottom: 3px; letter-spacing: .01em; }
+    .mw .ocall:not(.on) { opacity: 0; transform: translateY(6px); pointer-events: none; }
+    .mw .ocall b { display: flex; align-items: center; gap: 6px; font-size: 11.5px; font-weight: 600; color: rgba(255, 255, 255, .6); margin-bottom: 3px; letter-spacing: .01em; }
     .mw .glg { width: 14px; height: 14px; display: inline-block; } .mw .glg svg { width: 100%; height: 100%; display: block; }
-    .mw .guide::after, .mw .ocall::after { content: ""; position: absolute; width: 11px; height: 11px; background: #0b0b0b; border-radius: 2px; transform: rotate(45deg); }
-    .mw .guide.down::after, .mw .ocall.down::after { top: -5px; left: var(--nx, 22px); }
-    .mw .guide.up::after, .mw .ocall.up::after { bottom: -5px; left: var(--nx, 22px); }
-    .mw .guide.right::after { left: -5px; top: 16px; }
-    .mw .gring { position: absolute; z-index: 24; border-radius: 8px; box-shadow: 0 0 0 2.5px var(--lilac), 0 0 0 4px rgba(0, 0, 0, .35); pointer-events: none; transition: opacity .3s; }
-    .mw .gring:not(.on) { opacity: 0; }
-    .mw .sbar .ask.typing { background: var(--surf); box-shadow: 0 0 0 1.5px var(--tx); color: var(--tx); }
+    .mw .ocall::after { content: ""; position: absolute; width: 11px; height: 11px; background: #0b0b0b; border-radius: 2px; transform: rotate(45deg); }
+    .mw .ocall.down::after { top: -5px; left: var(--nx, 22px); }
+    .mw .ocall.up::after { bottom: -5px; left: var(--nx, 22px); }
 
     .mw .skill { position: absolute; left: 1132px; top: 604px; width: 260px; padding: 14px 14px 12px; z-index: 16; }
     .mw .skill:not(.on) { transform: translateY(16px) scale(.97); }
@@ -1154,7 +1144,7 @@
     .mw .my-isl > .shp, .mw .my-nc > .shp { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: #000; z-index: 0; overflow: visible; }
     .mw .my-isl > span, .mw .my-nc > .nci { z-index: 1; }
     .mw .my-isl.hid { visibility: hidden; }
-    /* the app's own shadows (core/islandRest.ts NOTCH_SHADOW at rest, theme.ts notchDrop open): the island floats over what is under it */
+    /* the app's own shadows (lighter at rest, deeper when open): the island floats over what is under it */
     .mw .fs-isl.my-isl { filter: drop-shadow(0 3.72px 7.44px rgba(0, 0, 0, .36)); } .mw .fs-isl.my-isl.drop, .mw .my-nc { filter: drop-shadow(0 6.2px 11.16px rgba(0, 0, 0, .4)); }
     /* a double click on the stage selects nothing: it is a screen, not text */
     .mw .fstage { -webkit-user-select: none; user-select: none; }
@@ -1193,7 +1183,7 @@
     .mw .my-btn.gh { height: 18.6px; padding: 0 7.44px; border-radius: 619.38px; background: rgba(255, 255, 255, .09); color: #F4F4F5; font-size: 8.06px; }
     .mw .my-btn.bk { width: 100%; height: 27.28px; border-radius: 7.44px; background: #141414; color: #F6F6F3; font-size: 9.3px; font-weight: 600; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -1px 0 rgba(0, 0, 0, .1), 0 0 0 .5px rgba(24, 22, 16, .05); }
 
-    /* Step done (progress/StepPassed.tsx), 368 wide */
+    /* Step done, 368 wide */
     .mw .my-sd { width: 228.16px; box-sizing: border-box; padding: 9.92px 12.4px 12.4px; display: flex; flex-direction: column; gap: 9.92px; }
     .mw .my-sd header { display: flex; align-items: center; justify-content: space-between; height: 14.88px; } .mw .my-sd .sn { font-size: 7.44px; color: rgba(255, 255, 255, .6); }
     .mw .my-sd .hd { display: flex; align-items: center; gap: 7.44px; } .mw .my-sd .hd .gl { width: 24.8px; height: 24.8px; }
@@ -1202,7 +1192,7 @@
     .mw .my-sd .ft { display: flex; align-items: center; justify-content: space-between; gap: 7.44px; } .mw .my-sd .ft > span:first-child { display: flex; flex-direction: column; gap: 1.24px; min-width: 0; }
     .mw .my-sd .ft em { font-style: normal; font-size: 7.44px; color: rgba(255, 255, 255, .6); } .mw .my-sd .ft b { font-size: 8.68px; font-weight: 600; }
 
-    /* Not yet (features/cards), 620 wide: what is wrong left, the evidence right, the help chips under both */
+    /* Not yet, 620 wide: what is wrong left, the evidence right, the help chips under both */
     .mw .my-ny { position: relative; width: 384.4px; box-sizing: border-box; padding: 12.4px 12.4px 9.92px; }
     .mw .my-ny .cols { display: flex; gap: 9.92px; align-items: flex-start; } .mw .my-ny .lc { flex: 1 1 0; min-width: 0; padding-top: 0; }
     .mw .my-ny .lb { display: flex; align-items: center; gap: 3.72px; font-size: 8.06px; font-weight: 500; line-height: 8.06px; color: #F4F4F5; } .mw .my-ny .lb .gl { width: 6.2px; height: 6.2px; }
@@ -1299,18 +1289,16 @@
     .mw .my-dr .nv { display: flex; gap: 3.72px; margin-top: 4.96px; } .mw .my-dr .nv span { display: inline-flex; align-items: center; gap: 3.1px; height: 16.12px; padding: 0 6.2px; border-radius: 8.06px; background: rgba(20, 20, 20, .05); font-size: 7.44px; font-weight: 500; } .mw .my-dr .nv svg { width: 7.44px; height: 7.44px; }
 
     /* bon, the loop it draws, its label and its note */
-    .mw .my-bon { position: absolute; width: 33.48px; height: 33.48px; } .mw .my-bon svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .mw .my-bon { position: absolute; width: 38.44px; height: 38.44px; } .mw .my-bon svg { width: 100%; height: 100%; overflow: visible; display: block; }
     .mw .my-pt { position: absolute; inset: 0; z-index: 33; pointer-events: none; visibility: hidden; } .mw .my-pt.on { visibility: visible; }
     .mw .my-pt .lp { position: absolute; left: 0; top: 0; width: 600px; height: 400px; overflow: visible; }
     .mw .my-pt .lp path { fill: none; stroke-linecap: round; stroke-linejoin: round; } .mw .my-pt .lp .k { stroke: #141414; stroke-width: 3.72px; opacity: .75; } .mw .my-pt .lp .s { stroke: #E9DFC6; stroke-width: 1.98px; }
-    .mw .my-tip { position: absolute; display: flex; align-items: center; gap: 4.96px; padding: 4.34px 6.2px; border-radius: 7.44px; background: #000; color: #F4F4F5; font-size: 8.06px; line-height: 11.16px; white-space: nowrap; }
+    .mw .my-tip { position: absolute; display: flex; align-items: center; gap: 4.96px; padding: 4.34px 6.2px; border-radius: 7.44px; background: #F6F6F3; color: #141414; box-shadow: 0 0 0 .5px rgba(20, 20, 20, .16), 0 1px 1.24px rgba(0, 0, 0, .18), 0 2.48px 6.2px rgba(0, 0, 0, .18); font-size: 8.06px; font-weight: 600; line-height: 11.16px; white-space: nowrap; }
     .mw .my-tip kbd:not(.has) { display: none; }
-    .mw .my-note { position: absolute; padding: 5.58px 8.06px; border-radius: 9.92px; background: #000; color: #F4F4F5; font-size: 8.06px; font-weight: 500; line-height: 11.16px; white-space: nowrap;
-      box-shadow: 0 0 0 .5px #000, 0 1px 1.24px rgba(0, 0, 0, .32), 0 2.48px 6.2px rgba(0, 0, 0, .22), 0 6.2px 14.88px rgba(0, 0, 0, .14); }
-    .mw .my-note b { display: block; font-weight: 500; } .mw .my-note .gi { display: inline-flex; align-items: center; height: 16.12px; margin-top: 4.96px; padding: 0 6.82px; border-radius: 8.06px; background: rgba(255, 255, 255, .05); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08); color: rgba(255, 255, 255, .72); }
+    .mw .my-note { position: absolute; padding: 5.58px 8.06px; border-radius: 9.92px; background: #F6F6F3; color: #141414; font-size: 8.06px; font-weight: 500; line-height: 11.16px; white-space: nowrap; box-shadow: 0 0 0 .5px rgba(20, 20, 20, .16), 0 1px 1.24px rgba(0, 0, 0, .18), 0 2.48px 6.2px rgba(0, 0, 0, .18); }
+    .mw .my-note b { display: block; font-weight: 500; } .mw .my-note .gi { display: inline-flex; align-items: center; height: 16.12px; margin-top: 4.96px; padding: 0 6.82px; border-radius: 8.06px; background: rgba(20, 20, 20, .06); box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .1); color: rgba(20, 20, 20, .78); }
     .mw .my-toast { position: absolute; z-index: 33; display: flex; align-items: center; gap: 3.1px; visibility: hidden; } .mw .my-toast.on { visibility: visible; } .mw .my-toast .my-bon { position: relative; }
-    .mw .my-toast .bb { position: relative; padding: 5.58px 8.06px; border-radius: 9.92px; background: #000; color: #F4F4F5; font-size: 8.06px; font-weight: 500; line-height: 11.16px; white-space: nowrap; box-shadow: 0 0 0 .5px #000, 0 1px 1.24px rgba(0, 0, 0, .32), 0 2.48px 6.2px rgba(0, 0, 0, .22); }
-    .mw .my-toast .bb i { position: absolute; left: -3.1px; top: calc(50% - 3.72px); width: 7.44px; height: 7.44px; border-radius: 1.24px; background: #000; transform: rotate(45deg); } .mw .my-toast .bb b { position: relative; font-weight: 500; }
+    .mw .my-toast .bb { position: relative; padding: 5.58px 8.06px; border-radius: 9.92px; background: #F6F6F3; color: #141414; font-size: 8.06px; font-weight: 500; line-height: 11.16px; white-space: nowrap; box-shadow: 0 0 0 .5px rgba(20, 20, 20, .16), 0 1px 1.24px rgba(0, 0, 0, .18), 0 2.48px 6.2px rgba(0, 0, 0, .18); } .mw .my-toast .bb i { display: none; }
 
     /* the ⌥Space launcher, 640 wide */
     .mw .my-ln { position: absolute; left: 50%; top: 76.88px; transform: translateX(-50%); width: 396.8px; z-index: 34; border-radius: 9.92px; background: #fff; color: #141414; overflow: hidden;
@@ -1324,10 +1312,10 @@
     .mw .my-ln footer span { display: flex; align-items: center; gap: 4.34px; }
     .mw .my-hrow .my-ask { display: inline-flex; align-items: center; gap: 4.96px; height: 18.6px; padding: 0 3.72px 0 6.2px; border-radius: 619.38px; background: #fff; box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .1); font-size: 8.06px; color: #66665F; } .mw .my-hrow .my-ask svg { width: 9.92px; height: 9.92px; }
     .mw .my-btn.bk.sm { width: auto; height: 18.6px; padding: 0 8.06px; border-radius: 619.38px; font-size: 8.06px; font-weight: 500; }
-    /* (M1) a quiet button on the island (core/ui/buttons.tsx QuietButton lg: 44 tall, radius 12, 13 px, surface.row + its border and top highlight) */
+    /* (M1) a quiet button on the island (44 tall, radius 12, 13 px, surface.row + its border and top highlight) */
     .mw .my-btn.qt { height: 27.28px; padding: 0 14.88px; border-radius: 7.44px; background: rgba(255, 255, 255, .06); color: #F4F4F5; font-size: 8.06px; font-weight: 500; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12), inset 0 1px 0 rgba(255, 255, 255, .1); }
     .mw .my-btn.wt.lg15 { font-size: 9.3px; }
-    /* (M1) Building a lesson (features/building/Card.tsx), CARD_W 560, PAD 28: the source, four phases, the meter, Stop building / Keep working */
+    /* (M1) Building a lesson, CARD_W 560, PAD 28: the source, four phases, the meter, Stop building / Keep working */
     .mw .my-bd { width: 347.2px; box-sizing: border-box; padding: 9.92px 17.36px 14.88px; }
     .mw .my-bd .bh { display: flex; align-items: center; gap: 4.96px; font-size: 7.44px; line-height: 9.92px; color: rgba(255, 255, 255, .6); } .mw .my-bd .bh i { width: 4.96px; height: 4.96px; border-radius: 50%; background: #8E8E93; }
     .mw .my-bd .bs { display: flex; align-items: center; gap: 9.92px; margin-top: 9.92px; }
@@ -1350,7 +1338,7 @@
     .mw .my-bd .mt .tk i { display: block; height: 100%; border-radius: 619.38px; background: #F4F4F5; transform-origin: 0 50%; transform: scaleX(0); transition: transform .5s cubic-bezier(.2, .9, .3, 1); }
     .mw .my-bd .mt .ln { display: flex; justify-content: space-between; gap: 7.44px; margin-top: 4.96px; font-size: 7.44px; line-height: 9.92px; color: rgba(255, 255, 255, .6); }
     .mw .my-bd .ft { display: flex; justify-content: flex-end; gap: 4.96px; margin-top: 12.4px; }
-    /* (M1) Spaced review (features/progress/ReviewReminder.tsx), REVIEW_W 432, padding 20, gap 16 */
+    /* (M1) Spaced review, REVIEW_W 432, padding 20, gap 16 */
     .mw .my-rv { width: 267.84px; box-sizing: border-box; padding: 12.4px; display: flex; flex-direction: column; gap: 9.92px; }
     .mw .my-rv header { display: flex; align-items: center; justify-content: space-between; gap: 7.44px; min-height: 13.64px; }
     .mw .my-rv .wl { display: flex; align-items: center; gap: 4.96px; font-size: 7.44px; line-height: 9.92px; color: rgba(255, 255, 255, .6); } .mw .my-rv .wl svg { width: 8.68px; height: 8.68px; }
@@ -1814,7 +1802,7 @@
     .mw .fs-dock .sep { width: 1px; height: 26px; margin: 0 3px 1px; background: rgba(0, 0, 0, .14); }
     /* 3. sets up your computer: Terminal, miyagi's real "Set up this project" card, then create-vite 9's React starter in Chrome */
     .mw #bS .fs-w.tm { z-index: 2; }
-    /* Cards.tsx SetupCard, the app's px x .62: padding 18, gap 12; rows 46 tall on a 0.62px rule; type2 sm 13 / xs 12 / lg 17; label = white 60% */
+    /* the setup card, the app's px x .62: padding 18, gap 12; rows 46 tall on a 0.62px rule; type2 sm 13 / xs 12 / lg 17; label = white 60% */
     .mw .my-su { display: flex; flex-direction: column; gap: 7.44px; padding: 11.16px; width: 265.36px; box-sizing: border-box; color: #F4F4F5; }
     .mw .my-su header { display: flex; align-items: center; gap: 6.2px; min-height: 13.64px; font-size: 8.06px; font-weight: 500; color: rgba(255, 255, 255, .6); }
     .mw .my-su header svg { width: 11.16px; height: 11.16px; }
@@ -1920,7 +1908,7 @@
     .mw .bop5 .sp1 { height: 2px; } .mw .bop5 .dsel { display: flex; align-items: center; justify-content: space-between; padding: 0 2px 0 4px; text-align: left; background: #282828 !important; color: #e6e6e6; } .mw .bop5 .dsel svg { width: 6px; height: 6px; }
     .mw .bop5 .sg { display: flex; background: none !important; gap: 0; } .mw .bop5 .sg b { flex: 1; font-weight: 400; background: #545454; font-size: 5.4px; white-space: nowrap; overflow: hidden; } .mw .bop5 .sg b:first-child { border-radius: 3px 0 0 3px; } .mw .bop5 .sg b:last-child { border-radius: 0 3px 3px 0; } .mw .bop5 .sg b.on { background: #4772b3; }
     .mw .bop5 .ck { padding-left: 50%; font-size: 6.2px; } .mw .bop5 .ck .bi { width: 7px; height: 7px; }
-    /* miyagi's player (features/player/Player.tsx), light glass: bg rgba(252,251,249,.97), text #141414, label .66, faint .57, field .045,
+    /* miyagi's player, light glass: bg rgba(252,251,249,.97), text #141414, label .66, faint .57, field .045,
        field-hover .08, rule .08, track .14, button #141414 on #F6F6F3, pass #1C8A3C. Sizes are the app's px x .62 */
     .mw .wpl { position: absolute; left: 364px; top: 31px; width: 228px; height: 361px; z-index: 6; display: flex; flex-direction: column; overflow: hidden; border-radius: 12.4px; background: rgba(252, 251, 249, .97); color: #141414;
       box-shadow: 0 0 0 .5px rgba(24, 22, 16, .07), 0 2px 5px rgba(24, 22, 16, .06), 0 10px 22px rgba(24, 22, 16, .1); font-family: "Bricolage Grotesque", -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif; font-optical-sizing: none; font-variation-settings: "opsz" 14; -webkit-font-smoothing: antialiased; }
@@ -2041,7 +2029,7 @@
     .mw .fs-ps5 .qmk.off::before, .mw .fs-ps5 .qmk.off::after, .mw .fs-ps5 .mk1.off::before, .mw .fs-ps5 .mk1.off::after { opacity: 1; }
     .mw .fs-ps5 .qlk { margin-left: auto; width: 8px; height: 8px; color: #d0d0d0; display: inline-flex; } .mw .fs-ps5 .qlk svg { width: 100%; }
     .mw .fs-ps5 .qbt { height: 16px; flex: none; display: flex; align-items: center; justify-content: flex-end; gap: 7px; padding: 0 8px; border-top: 1px solid #474747; } .mw .fs-ps5 .qbt .qic { width: 9px; height: 9px; }
-    /* 9. grows your skills: the Skills page's Path view on main (features/skills/flat), at about 0.62 of the app's sizes */
+    /* 9. grows your skills: the Skills page's Path view on main, at about 0.62 of the app's sizes */
     .mw .sk-pg { position: absolute; left: 0; right: 0; top: 26px; bottom: 0; padding: 0 20px; overflow: hidden; }
     .mw .sk-hd { display: flex; align-items: center; justify-content: space-between; margin-top: 14px; }
     .mw .sk-hd h4 { margin: 0; font-size: 17.4px; font-weight: 600; letter-spacing: -.02em; line-height: 1; }
@@ -2090,7 +2078,7 @@
     .mw .bn-ear { flex: none; width: 15px; height: 15px; transform-origin: 50% 86%; }
     .mw .bn-ear.think { animation: bnSway 1.3s ease-in-out infinite; }
     .mw .bn-ear.bloom { animation: bnBloom .7s var(--spring); }
-    /* the island opened: the notch home panel, black into a pastel of bon's color (Michael, Nov 26: theme.notchGradient) */
+    /* the island opened: the notch home panel, black into a pastel of bon's color */
     .mw .bn-home { position: absolute; left: 50%; top: 0; z-index: 8; width: min(380px, calc(100% - 24px)); height: 124px; transform-origin: 50% 0; transform: translateX(-50%) scale(.42, .26); opacity: 0; pointer-events: none; transition: transform .42s var(--spring), opacity .2s; }
     .mw .bn-home.on { transform: translateX(-50%); opacity: 1; pointer-events: auto; }
     .mw .bn-home-bg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
@@ -2136,9 +2124,10 @@
     .mw .bn-menu em { padding: 3px 8px 4px; font-style: normal; font-size: 11px; color: #8a8a85; text-transform: uppercase; letter-spacing: .06em; }
     .mw .bn-menu span { padding: 4px 8px; border-radius: 5px; }
     .mw .bn-menu span.press { background: #4772b3; color: #fff; }
-    /* the on-screen coach: the step's words and its keys beside the loop, bon on its left (Michael's app-onscreen-coach) */
-    .mw .bn-coach { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 11px; border-radius: 9px; background: #000; border: 1px solid rgba(255, 255, 255, .16); color: #f6f6f3; font-size: 12.5px; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--settle); pointer-events: none; }
+    /* the on-screen coach: the step's words and its keys, in bon's white bubble */
+    .mw .bn-coach { position: absolute; left: 0; top: 0; z-index: 6; display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 11px; border-radius: 9px; background: #f6f6f3; border: 1px solid rgba(20, 20, 20, .12); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .45); color: #141414; font-weight: 500; font-size: 12.5px; white-space: nowrap; opacity: 0; transform: translateX(-4px); transition: opacity .2s, transform .25s var(--settle); pointer-events: none; }
     .mw .bn-coach.on { opacity: 1; transform: none; }
+    .mw .bn-coach kbd { background: rgba(20, 20, 20, .06); box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .16); color: #141414; }
     .mw .bn-coach kbd:empty { display: none; }
     .mw .bn .bn-ln { display: flex; align-items: center; width: 100%; height: 27px; text-align: left; font: 13px/27px var(--mono); color: #d4d4d4; white-space: pre; border-radius: 0; }
     .mw .bn .bn-ln:hover { background: rgba(255, 255, 255, .05); }
@@ -2161,7 +2150,7 @@
     .mw .bn-num { position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #141414; font-size: 10.5px; font-weight: 600; line-height: 15px; text-align: center; color: #141414; }
     .mw .bn-cur { position: absolute; left: 0; top: 0; width: 16px; height: 22px; z-index: 5; pointer-events: none; opacity: 0; transition: opacity .2s; }
     .mw .bn-cur.on { opacity: 1; }
-    .mw .bn-char { position: absolute; left: 0; top: 0; z-index: 4; width: 60px; height: 60px; pointer-events: none; will-change: transform; }
+    .mw .bn-char { position: absolute; left: 0; top: 0; z-index: 4; width: 72px; height: 72px; pointer-events: none; will-change: transform; }
     .mw .bn-hop { width: 100%; height: 100%; }
     .mw .bn-tr { display: block; width: 100%; height: 100%; transform-origin: 50% 92%; }
     .mw .bn-char .bn-tr { pointer-events: auto; cursor: pointer; }
@@ -2171,18 +2160,20 @@
     .mw .bn-hop.hop { animation: bnHop .5s var(--settle); }
     .mw .bn-char svg { display: block; width: 100%; height: 100%; overflow: visible; animation: bnBob 3.2s ease-in-out infinite; }
     .mw .bn-char.fly svg { animation: none; }
-    .mw .bn-char.fly .bn-lf { animation: bnFlap .16s ease-in-out infinite alternate; }
-    .mw .bn-lf { transform-box: view-box; }
+    /* its branches: they hang, go up when it is happy, beat when it flies */
+    .mw .bn-arm { transform-box: view-box; transform-origin: 0 0; transform: rotate(var(--arm, 0deg)); }
+    .mw .bn-char.fly .bn-arm { animation: bnFlap .16s ease-in-out infinite alternate; }
     .mw .bn-eye { transform-box: fill-box; transform-origin: center; animation: bnBlink 4.6s infinite; }
     .mw .bn-talk { transform-box: fill-box; transform-origin: center; animation: bnTalk .24s ease-in-out infinite alternate; }
     .mw .bn-face { transition: transform .18s ease-out; }
-    .mw .bn-top { transform-origin: 24px 14px; }
-    .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top { animation: bnGrow .7s var(--spring) .45s both; }
-    .mw .bn-say { position: absolute; left: 0; top: 0; z-index: 6; max-width: 240px; padding: 9px 12px; border-radius: 12px; background: #000; border: 1px solid rgba(255, 255, 255, .16); color: #f6f6f3; font-size: 13px; line-height: 1.38; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
+    .mw .bn-top { transform-box: view-box; transform-origin: 24px 39px; }
+    .mw .bn-top.think { animation: bnPonder 2.2s ease-in-out infinite; }
+    .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top { animation: bnGrow .7s cubic-bezier(.2, .9, .3, 1) .45s both; }
+    .mw .bn-say { position: absolute; left: 0; top: 0; z-index: 6; max-width: 240px; padding: 9px 12px; border-radius: 12px; background: #f6f6f3; border: 1px solid rgba(20, 20, 20, .12); box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .45); color: #141414; font-weight: 500; font-size: 13px; line-height: 1.38; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; pointer-events: none; }
     .mw .bn-say.on { opacity: 1; transform: none; }
     .mw .bn-say.on.act { pointer-events: auto; }
     .mw .bn-say .heard { white-space: nowrap; }
-    .mw .bn-say em { display: none; margin-bottom: 2px; font-style: normal; font-size: 11.5px; color: #9a9a94; }
+    .mw .bn-say em { display: none; margin-bottom: 2px; font-style: normal; font-size: 11.5px; color: #6a6a66; }
     .mw .bn-say em.on { display: block; }
     .mw .bn .dots, .mw .bn .bars { display: inline-flex; align-items: center; gap: 4px; height: 18px; vertical-align: middle; }
     .mw .bn .bars { gap: 3px; margin-right: 8px; }
@@ -2194,12 +2185,12 @@
     .mw .bn-isl .bars i { height: 11px; }
     .mw .bn-sayb { display: none; gap: 6px; margin-top: 8px; }
     .mw .bn-sayb.on { display: flex; }
-    .mw .bn .bn-sayb button { height: 26px; padding: 0 12px; border-radius: 13px; font-size: 12.5px; font-weight: 500; color: #f6f6f3; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .3); transition: transform .12s, background .15s; }
-    .mw .bn .bn-sayb button.main { background: #f6f6f3; color: #141414; box-shadow: none; }
-    .mw .bn .bn-sayb button:hover { background: rgba(255, 255, 255, .12); }
-    .mw .bn .bn-sayb button.main:hover { background: #fff; }
+    .mw .bn .bn-sayb button { flex: none; white-space: nowrap; height: 26px; padding: 0 12px; border-radius: 13px; font-size: 12.5px; font-weight: 500; color: #141414; box-shadow: inset 0 0 0 1px rgba(20, 20, 20, .25); transition: transform .12s, background .15s; }
+    .mw .bn .bn-sayb button.main { background: #141414; color: #f6f6f3; box-shadow: none; }
+    .mw .bn .bn-sayb button:hover { background: rgba(20, 20, 20, .07); }
+    .mw .bn .bn-sayb button.main:hover { background: #2c2c2a; }
     .mw .bn .bn-sayb button.press { transform: scale(.9); }
-    .mw .bn .bn-sayb button:focus-visible { outline: 2px solid #f6f6f3; outline-offset: 2px; }
+    .mw .bn .bn-sayb button:focus-visible { outline: 2px solid #141414; outline-offset: 2px; }
     .mw .bn-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; margin: 12px 0 0; }
     .mw .bn .bn-act { height: 32px; padding: 0 11px; border-radius: 8px; color: var(--muted); font-size: 14px; font-weight: 500; letter-spacing: -.005em; transition: background-color .15s, color .15s, box-shadow .15s; }
     .mw .bn .bn-act:hover { color: var(--ink); background: rgba(20, 20, 20, .04); }
@@ -2240,9 +2231,10 @@
     @keyframes bnBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
     @keyframes bnBlink { 0%, 93%, 100% { transform: scaleY(1); } 96.5% { transform: scaleY(.1); } }
     @keyframes bnHop { 0% { transform: translateY(0); } 40% { transform: translateY(-9px); } 100% { transform: translateY(0); } }
-    @keyframes bnGrow { 0% { transform: scale(.55); } 100% { transform: scale(1); } }
+    @keyframes bnGrow { 0% { transform: scale(.72); } 50% { transform: scale(1.14); } 78% { transform: scale(.97); } 100% { transform: scale(1); } }
+    @keyframes bnPonder { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3deg); } }
     @keyframes bnTalk { from { transform: scaleY(.45); } to { transform: scaleY(1.1); } }
-    @keyframes bnFlap { from { transform: rotate(0); } to { transform: rotate(var(--fl, -18deg)); } }
+    @keyframes bnFlap { from { transform: rotate(-26deg); } to { transform: rotate(16deg); } }
     @keyframes bnDot { 0%, 100% { opacity: .35; transform: translateY(0); } 40% { opacity: 1; transform: translateY(-2px); } }
     @keyframes bnBar { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
     @keyframes bnSway { 0%, 100% { transform: rotate(-2.4deg); } 50% { transform: rotate(2.4deg); } }
@@ -2258,7 +2250,7 @@
       .mw .bn-ln em { width: 24px; padding-right: 8px; }
       .mw .bn-term { font-size: 10.5px; line-height: 20px; }
       .mw .bn-tl { height: 20px; padding-left: 32px; }
-      .mw .bn-char { width: 46px; height: 46px; }
+      .mw .bn-char { width: 54px; height: 54px; }
       .mw .bn-say { max-width: 210px; font-size: 12.5px; }
       .mw .bn .bn-act { padding: 0 7px; font-size: 12.5px; }
       .mw .bn-acts { flex-wrap: nowrap; gap: 0; }
@@ -2276,7 +2268,7 @@
     }
     @media (prefers-reduced-motion: reduce) {
       .mw .bn-face, .mw .bn-say, .mw .bn-loop.on path, .mw .bn-rail i, .mw .bn-cur, .mw .bn-home, .mw .bn-coach, .mw .bn-torus.on { transition: none; }
-      .mw .bn-char svg, .mw .bn-big svg, .mw .bn-eye, .mw .bn-talk, .mw .bn-hop.hop, .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top, .mw .bn .dots i, .mw .bn .bars i, .mw .bn-char.fly .bn-lf, .mw .bn-tr[data-trick], .mw .bn-ear { animation: none !important; }
+      .mw .bn-char svg, .mw .bn-big svg, .mw .bn-eye, .mw .bn-talk, .mw .bn-hop.hop, .mw .bn-char.grew .bn-top, .mw .bn-big.grew .bn-top, .mw .bn .dots i, .mw .bn .bars i, .mw .bn-char.fly .bn-arm, .mw .bn-top.think, .mw .bn-tr[data-trick], .mw .bn-ear { animation: none !important; }
     }
     /* ---------- bon:end */
     /* ---------- any app: miyagi's card with the apps around it ---------- */
@@ -2748,7 +2740,7 @@
 <section class="mw-sec film" id="film" aria-labelledby="see-it">
   <div class="wrap"><div class="pin"><div class="mw-hold">
     <h2 class="mw-h" id="see-it">see it work.</h2>
-    <div class="wframe" id="wframe" role="img" aria-label="miyagi on a computer: ask for a neural network, it picks a real tutorial and sets up the computer; the video waits for your code; when it's off, miyagi circles the line and hints; then the step passes and the video moves on.">
+    <div class="wframe" id="wframe" role="img" aria-label="miyagi on a computer. bon, a small bonsai, asks what you want to learn. You type &quot;build a neural network from scratch&quot; and pick the video bon circles. miyagi sets up the computer and turns the video into six steps. The video plays, then waits: bon points at the line to write. You ask why 784 and bon answers with a picture. You run your code, it is off, bon shows the line and miyagi hints. You fix it, the step passes, and bon points at the next one.">
       <div class="walls" id="walls"><div class="paperwall"></div></div>
       <div class="wstage" id="wstage">
 
@@ -2826,12 +2818,9 @@
         <div class="win2 yt fx" id="yt">
           <div class="tb"><div class="tl"><i></i><i></i><i></i></div><div class="url">youtube.com/watch?v=w8yWXqWQYmU</div></div>
           <div class="vid">
-            <img id="f0" alt="" loading="lazy" src="https://i.ytimg.com/vi/w8yWXqWQYmU/hqdefault.jpg">
-            <img id="f1" alt="" loading="lazy" src="https://i.ytimg.com/vi/w8yWXqWQYmU/hq1.jpg">
-            <img id="f2" alt="" loading="lazy" src="https://i.ytimg.com/vi/w8yWXqWQYmU/hq2.jpg">
-            <img id="f3" alt="" loading="lazy" src="https://i.ytimg.com/vi/w8yWXqWQYmU/hq3.jpg">
+            <canvas id="vcan" width="1344" height="756"></canvas>
             <div class="gate" id="gate"><span class="ico" data-ico="lock"></span><b>Your turn</b><small>The video waits for your code.</small></div>
-            <div class="bar"><i id="vprog"></i></div>
+            <div class="vctl"><div class="bar"><i id="vprog"></i></div><span class="pp" id="vpp"></span><span id="vtime"></span></div>
           </div>
           <div class="vt"><b>Building a neural network FROM SCRATCH (no Tensorflow/Pytorch, just numpy &amp; math)</b><small>Samson Zhang</small></div>
         </div>
@@ -2883,23 +2872,13 @@
           <div class="rev" id="skrev"><span>Review <b>Weight init</b></span><span>tomorrow</span></div>
         </div>
 
-        <div class="sbar fx" id="sbar">
-          <span class="ask" id="barAsk"><span class="lg" data-logo></span><span id="barAskTx">ask miyagi</span><span class="kc" data-kc></span></span>
-          <span class="it tn-sand"><span class="ico" data-ico="back"></span>Back</span>
-          <span class="it tn-sky"><span class="ico" data-ico="q"></span>Explain</span>
-          <span class="it tn-mint"><span class="ico" data-ico="diagram"></span>Diagram</span>
-          <span class="it tn-lilac" id="barShow"><span class="ico" data-ico="eye"></span>Show me</span>
-          <span class="it tn-pink" id="barHint"><span class="ico" data-ico="bulb"></span>Hint</span>
-          <span class="it tn-peach" id="barCheck"><span class="ico" data-ico="check"></span>Check my work</span>
-          <span class="it tn-sand"><span class="ico" data-ico="skip"></span>Skip step</span>
-          <span class="it"><span class="ico" data-ico="stop"></span>End lesson</span>
-        </div>
 
         </div>
-        <div class="spot" id="spot"></div>
-        <div class="spottag" id="spottag">W1 starts at zero here</div>
-        <div class="gring" id="gring"></div>
-        <div class="guide down" id="guide"><b><span class="glg" data-logo="dark"></span><span id="guideHd"></span></b><span id="guideTx"></span></div>
+        <svg class="fbl" id="fbLoop" aria-hidden="true"><path class="k" pathLength="1"/><path class="s" pathLength="1"/></svg>
+        <div class="fbon" id="fbon" aria-hidden="true"></div>
+        <div class="fbs" id="fbSay"></div>
+        <div class="fbs fask" id="fbAsk"><span class="lg" data-logo></span><span id="fbAskTx"></span></div>
+        <kbd class="fkey" id="fkey"></kbd>
         <div class="ripple" id="ripple"></div>
         <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 2.5l14.5 9.2-6.3 1.3-3.4 5.7z" fill="#111" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>
       </div>
@@ -3011,8 +2990,8 @@
           </div>
         </div>
         <div class="bn-blk">
-          <h3>pick its color.</h3>
-          <div class="bn-picks" id="bnPicks" role="radiogroup" aria-label="bon's color"></div>
+          <h3>pick its pot.</h3>
+          <div class="bn-picks" id="bnPicks" role="radiogroup" aria-label="the color of bon's pot"></div>
         </div>
         <div class="bn-blk">
           <h3>pass a step, bon grows.</h3>
@@ -3205,6 +3184,27 @@ sam@mac homework % <i class="tm-cur"></i></pre>
     <p class="legal legal-2"><a href="/help/">install help</a><a href="/privacy/">privacy</a><a href="/terms/">terms</a></p>
   </footer>
 
+  <script>
+    /* bon, drawn. ART holds finished artwork, one string per part; bonArt puts the parts together in a 48-unit box.
+       o: level 1-8, pot (a color), mood, talk, point (-1 left, 1 right, 0), aim (degrees, up is negative), look [x, y], still (no blinking) */
+    window.bonArt = (function () {
+      var ART = {"trunk":"<path d=\"M54 100 C50 90 66 84 60 62 L72 62 C75 82 64 88 70 100 Z\" fill=\"#A07A5C\" stroke=\"%i\" stroke-width=\"3.5\"%r/>","arm":["<g transform=\"translate(63.5 82) scale(1 1)\"><g class=\"bn-arm\" style=\"--arm:%adeg\"><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"%i\" stroke-width=\"9.525\"%r/><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><g transform=\"translate(31 -5) scale(0.44 0.44)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"7.954\"%r/><\/g><\/g><\/g>","<g transform=\"translate(63.5 82) scale(1 1)\"><g class=\"bn-arm\" style=\"--arm:%adeg\"><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"%i\" stroke-width=\"9.525\"%r/><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><g transform=\"translate(31 -5) scale(0.58 0.58)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"6.034\"%r/><\/g><\/g><\/g>","<g transform=\"translate(63.5 82) scale(1 1)\"><g class=\"bn-arm\" style=\"--arm:%adeg\"><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"%i\" stroke-width=\"9.525\"%r/><path d=\"M0 0 Q14 3 27 -3\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><g transform=\"translate(31 -5) scale(0.74 0.74)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"4.729\"%r/><\/g><\/g><\/g>"],"reach":"<g transform=\"translate(63.5 82) scale(1 1)\"><g class=\"bn-arm\" style=\"--arm:%adeg\"><path d=\"M0 0 Q20 4 40 0\" fill=\"none\" stroke=\"%i\" stroke-width=\"12.125\"%r/><path d=\"M0 0 Q20 4 40 0\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"7.4\" stroke-linecap=\"round\"/><path d=\"M40 0 L68 -1\" fill=\"none\" stroke=\"%i\" stroke-width=\"10.925\"%r/><path d=\"M40 0 L68 -1\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"6.2\" stroke-linecap=\"round\"/><g transform=\"translate(42 -3) scale(0.8 0.8)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"4.375\"%r/><\/g><\/g><\/g>","crown":["%y","%c","<g transform=\"translate(66 21)\"><path d=\"M0 0 C-10 -1 -16 -8 -16 -16 C-6 -16 0 -10 0 0 Z M0 0 C1 -11 8 -18 18 -19 C19 -9 11 -1 0 0 Z\" fill=\"#7BEA98\" stroke=\"%i\" stroke-width=\"3.5\"%r/><\/g>%c","<g transform=\"translate(22 27) scale(0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(98 24) scale(-0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(66 21)\"><path d=\"M0 0 C-10 -1 -16 -8 -16 -16 C-6 -16 0 -10 0 0 Z M0 0 C1 -11 8 -18 18 -19 C19 -9 11 -1 0 0 Z\" fill=\"#7BEA98\" stroke=\"%i\" stroke-width=\"3.5\"%r/><\/g>%c","<g transform=\"translate(22 27) scale(0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(98 24) scale(-0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(66 21)\"><path d=\"M0 0 C-10 -1 -16 -8 -16 -16 C-6 -16 0 -10 0 0 Z M0 0 C1 -11 8 -18 18 -19 C19 -9 11 -1 0 0 Z\" fill=\"#7BEA98\" stroke=\"%i\" stroke-width=\"3.5\"%r/><\/g>%c<circle cx=\"25\" cy=\"37\" r=\"5.328\" fill=\"#F4A7BF\" stroke=\"%i\" stroke-width=\"2.6\"%r/><circle cx=\"91\" cy=\"31\" r=\"5.903\" fill=\"#F4A7BF\" stroke=\"%i\" stroke-width=\"2.6\"%r/><circle cx=\"60\" cy=\"18.5\" r=\"4.752\" fill=\"#F4A7BF\" stroke=\"%i\" stroke-width=\"2.6\"%r/>","<g transform=\"translate(22 27) scale(0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(98 24) scale(-0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(66 21)\"><path d=\"M0 0 C-10 -1 -16 -8 -16 -16 C-6 -16 0 -10 0 0 Z M0 0 C1 -11 8 -18 18 -19 C19 -9 11 -1 0 0 Z\" fill=\"#7BEA98\" stroke=\"%i\" stroke-width=\"3.5\"%r/><\/g>%c<g transform=\"translate(25 37)\"><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.108\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(91 31)\"><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.443\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(60 18.5)\"><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"2.772\" fill=\"#F4A7BF\"/><\/g>","<g transform=\"translate(62 8) scale(-1.6 1.6)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"2.187\"%r/><\/g><g transform=\"translate(22 27) scale(0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g><g transform=\"translate(98 24) scale(-0.95 0.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.684\"%r/><\/g>%c<g transform=\"translate(25 37)\"><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.108\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(91 31)\"><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.443\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(60 18.5)\"><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"2.772\" fill=\"#F4A7BF\"/><\/g>","<path d=\"M60 26 C57 16 64 8 61 -2\" fill=\"none\" stroke=\"%i\" stroke-width=\"9.525\"%r/><path d=\"M60 26 C57 16 64 8 61 -2\" fill=\"none\" stroke=\"#A07A5C\" stroke-width=\"4.8\" stroke-linecap=\"round\"/><g transform=\"translate(61 -10) scale(1.25 1.25)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"2.8\"%r/><\/g><g transform=\"translate(63 9) scale(-1.95 1.95)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.794\"%r/><\/g><g transform=\"translate(22 27) scale(1.15 1.15)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.043\"%r/><\/g><g transform=\"translate(98 24) scale(-1.15 1.15)\"><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"#30D158\"/><path d=\"M-14 6 C-18 6 -19.5 2.5 -18 0 C-10 4 4 1 16.6 1.6 C17 5 14 6 11 6 Z\" fill=\"#1FA848\"/><path d=\"M-14 6 C-21 6 -21 -4 -13 -5 C-11 -13 2 -14 5 -7 C13 -10 20 -2 16 4 C15 6 13 6 11 6 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.043\"%r/><\/g>%c<g transform=\"translate(25 37)\"><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.772\" r=\"4.588\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.108\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(91 31)\"><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-6.396\" r=\"5.084\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"3.443\" fill=\"#F4A7BF\"/><\/g><g transform=\"translate(60 18.5)\"><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\" stroke=\"%i\" stroke-width=\"2.4\"%r/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(0)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(72)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(144)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(216)\" fill=\"#F9C5D5\"/><circle cy=\"-5.148\" r=\"4.092\" transform=\"rotate(288)\" fill=\"#F9C5D5\"/><circle r=\"2.772\" fill=\"#F4A7BF\"/><\/g>"],"young":"<clipPath id=\"%n\"><path d=\"M29 66 C15 66 13 52 23 46 C22 29 42 21 60 21 C78 21 98 29 97 46 C107 52 105 66 91 66 Z\"/><\/clipPath><path d=\"M29 66 C15 66 13 52 23 46 C22 29 42 21 60 21 C78 21 98 29 97 46 C107 52 105 66 91 66 Z\" fill=\"#30D158\"/><g clip-path=\"url(#%n)\"><path d=\"M0 60 C22 66 34 58 54 62 C76 66 92 58 116 52 L116 80 L0 80 Z\" fill=\"#1FA848\"/><path d=\"M31 42 C33 31 46 26 58 26 C48 29 39 34 36 44 Z\" fill=\"#7BEA98\"/><\/g><path d=\"M29 66 C15 66 13 52 23 46 C22 29 42 21 60 21 C78 21 98 29 97 46 C107 52 105 66 91 66 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.5\"%r/>","full":"<clipPath id=\"%n\"><path d=\"M20 66 C8 66 5 52 14 46 C10 33 24 24 34 29 C38 14 58 10 67 20 C80 13 96 21 95 34 C108 36 112 52 104 60 C101 65 97 66 92 66 Z\"/><\/clipPath><path d=\"M20 66 C8 66 5 52 14 46 C10 33 24 24 34 29 C38 14 58 10 67 20 C80 13 96 21 95 34 C108 36 112 52 104 60 C101 65 97 66 92 66 Z\" fill=\"#30D158\"/><g clip-path=\"url(#%n)\"><path d=\"M0 60 C22 66 34 58 54 62 C76 66 92 58 116 52 L116 80 L0 80 Z\" fill=\"#1FA848\"/><path d=\"M36 30 C42 18 56 15 65 22 C55 20 45 22 40 32 Z M17 46 C15 39 22 32 30 32 C23 35 20 40 21 46 Z\" fill=\"#7BEA98\"/><\/g><path d=\"M20 66 C8 66 5 52 14 46 C10 33 24 24 34 29 C38 14 58 10 67 20 C80 13 96 21 95 34 C108 36 112 52 104 60 C101 65 97 66 92 66 Z\" fill=\"none\" stroke=\"%i\" stroke-width=\"3.5\"%r/>","face":{"calm":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(24 21.5) scale(.84)\"><path d=\"M-2.4 -0.4 Q0 2.2 2.4 -0.4\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><\/g>","happy":"<g transform=\"translate(18.2 17.6) scale(.84)\"><path d=\"M-2.7 1.2 Q0 -3.2 2.7 1.2\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><path d=\"M-2.7 1.2 Q0 -3.2 2.7 1.2\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.8\" stroke-linecap=\"round\"/><\/g><g transform=\"translate(24 21.5) scale(.84)\"><path d=\"M-3.1 -0.9 Q0 4.2 3.1 -0.9 Z\" fill=\"%i\" stroke=\"%i\" stroke-width=\"1\" stroke-linejoin=\"round\"/><\/g>","curious":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"3\" ry=\"3.8\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"3\" ry=\"3.8\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(24 21.5) scale(.84)\"><ellipse rx=\"1.25\" ry=\"1.5\" fill=\"%i\"/><\/g>","listening":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"3\" ry=\"3.8\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"3\" ry=\"3.8\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.2\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(24 21.5) scale(.84)\"><ellipse rx=\"1.25\" ry=\"1.5\" fill=\"%i\"/><\/g>","thinking":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"2.9\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"2.9\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><path d=\"M28 12.9 q2 -1.3 3.8 0\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g transform=\"translate(24 21.5) scale(.84)\"><path d=\"M-1.6 0.3 L1.9 -0.2\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><\/g>","talk":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(24 21.5) scale(.84)\"><ellipse class=\"bn-talk\" rx=\"1.9\" ry=\"2.1\" fill=\"%i\"/><\/g>","worried":"<g transform=\"translate(18.2 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><g transform=\"translate(29.8 17.6) scale(.84)\"><g class=\"bn-eye\"><ellipse rx=\"2.6\" ry=\"3.4\" fill=\"%i\"/><circle cx=\".9\" cy=\"-1.4\" r=\"1.05\" fill=\"#fff\"/><circle cx=\"-.9\" cy=\"1.4\" r=\".5\" fill=\"#fff\"/><\/g><\/g><path d=\"M16.2 13.9 L19.8 12.1\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><path d=\"M31.8 13.9 L28.2 12.1\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.3\" stroke-linecap=\"round\"/><g transform=\"translate(24 21.5) scale(.84)\"><path d=\"M-2.4 1.2 Q0 -1.7 2.4 1.2\" fill=\"none\" stroke=\"%i\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><\/g>"},"pot":["<path d=\"M33 100 L38 113 Q39 116 42 116 L82 116 Q85 116 86 113 L91 100 Z\" fill=\"%p\" stroke=\"%i\" stroke-width=\"3.5\"%r/><path d=\"M78 102 L75 114.2 L82 114.2 Q84 114.2 85 111 L88 102 Z\" fill=\"#46222833\"/><rect x=\"28\" y=\"95\" width=\"68\" height=\"8.5\" rx=\"4\" fill=\"%p\" stroke=\"%i\" stroke-width=\"3.5\"%r/><rect x=\"30\" y=\"96.8\" width=\"64\" height=\"5\" rx=\"2.4\" fill=\"#ffffff40\"/>","<path d=\"M36 114 L46 114 L44.5 118 L37.5 118 Z M76 114 L86 114 L84.5 118 L77.5 118 Z\" fill=\"%p\" stroke=\"%i\" stroke-width=\"3.5\"%r/><path d=\"M24 100 L29 111 Q30 113.5 33 113.5 L89 113.5 Q92 113.5 93 111 L98 100 Z\" fill=\"%p\" stroke=\"%i\" stroke-width=\"3.5\"%r/><path d=\"M84 102 L81 111.8 L89 111.8 Q91 111.8 91.8 110 L95 102 Z\" fill=\"#46222833\"/><rect x=\"18\" y=\"95\" width=\"86\" height=\"8.5\" rx=\"4\" fill=\"%p\" stroke=\"%i\" stroke-width=\"3.5\"%r/><rect x=\"20\" y=\"96.8\" width=\"82\" height=\"5\" rx=\"2.4\" fill=\"#ffffff40\"/>"]};
+      var LIFT = { happy: [-26, -26], curious: [-8, 4], thinking: [6, -14], listening: [-14, -14], worried: [14, 14] }, n = 0;
+      return function (o) {
+        var v = o.level || 2, mood = o.mood || 'calm', id = 'bon' + (++n), lift = LIFT[mood] || [0, 0], fit = v === 8 ? .86 : v === 7 ? .92 : 1, look = o.look || [0, 0];
+        function arm(side) {
+          var on = o.point === side, a = (on ? ART.reach : ART.arm[v === 1 ? 0 : v === 8 ? 2 : 1]).replace('%a', on ? o.aim || 0 : lift[side < 0 ? 0 : 1]);
+          return side < 0 ? '<g transform="translate(120 0) scale(-1 1)">' + a + '<\/g>' : a;
+        }
+        var h = '<g transform="translate(24 46.4) scale(' + fit + ') translate(-24 -46.4)"><g transform="scale(.4)">' + arm(-1) + arm(1) + ART.trunk + '<\/g>' +
+          '<g class="bn-top' + (mood === 'thinking' ? ' think' : '') + '"><g transform="scale(.4)">' + ART.crown[v - 1].replace('%y', ART.young).replace('%c', ART.full) + '<\/g>' +
+          '<g class="bn-face" style="transform:translate(' + look[0] * 2.4 + 'px,' + look[1] * 1.1 + 'px)">' + ART.face[o.talk ? 'talk' : mood] + '<\/g><\/g>' +
+          '<g transform="scale(.4)">' + ART.pot[v === 8 ? 1 : 0] + '<\/g><\/g>';
+        if (o.still) h = h.replace(/ class="bn-eye"/g, '');
+        return h.replace(/%i/g, '#141414').replace(/%r/g, ' stroke-linejoin="round" stroke-linecap="round"').replace(/%p/g, o.pot || '#C2694A').replace(/%n/g, id);
+      };
+    })();
+  </script>
   <script>
     // Downloads (Nov 21, Adrian): "coming soon for public access", then a code field. A right code shows the download
     // button and is kept in this browser, so later visits skip the field; "join the waitlist" signs them up on Loops. The
@@ -3517,10 +3517,16 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       $('#src').innerHTML = CODE.map(function (l, i) { var me = l === '    @'; return '<div class="ln' + (me ? ' act" id="L7' : '') + '"><span class="n">' + (i + 1) + '</span><span class="cd">' + (me ? '' : hl(l)) + '</span></div>'; }).join('');
       var L7 = $('#L7 .cd');
 
-      /* the film's clock: 38 s, five scenes */
-      var T = 41, SC = [[0, 8], [8, 14], [14, 25], [25, 33.9], [33.9, 41]];
-      // 15-18 s is the ask beat: the lesson clock holds at 15 (the video pauses while miyagi answers), then runs on 3 s behind.
-      function W(t) { return t < 15 ? t : t < 18 ? 15 : t - 3; }
+      /* the film's clock: 57 s, five walls. The lesson itself (typing, runs, checks) has its own clock: AT pairs film seconds with lesson
+         seconds, so a moment can hold while bon talks and the lesson's own timings stay as they are. bon, the cursor and the camera run on film time. */
+      var T = 56.6, SC = [[0, 9.7], [9.7, 16.7], [16.7, 30.9], [30.9, 37], [37, 56.6]];
+      var AT = [[0, 0], [3, 2.1], [3.3, 2.4], [5.4, 4.3], [5.7, 4.5], [7.1, 5.8], [9, 6.45], [9.7, 7.2], [10.8, 8.3], [15, 12.3], [16.5, 13.4], [16.7, 13.6], [22, 17], [24.2, 17.3],
+        [30.9, 17.55], [31, 17.6], [33.2, 19.6], [34.6, 20.1], [35.2, 20.5], [35.7, 20.8], [36.4, 21.2], [37, 21.6], [39.5, 23.2], [39.75, 23.45], [42.8, 26.1], [43.05, 26.35], [44.9, 27],
+        [45.1, 27.2], [45.9, 28], [47.2, 29.1], [47.7, 29.35], [48.3, 29.7], [48.7, 29.9], [49.2, 30.5], [49.6, 30.9], [50.1, 31.4], [51.6, 32.2], [52.3, 32.9], [53.3, 33.6], [56, 37.5], [56.6, 38]];
+      function W(t) {
+        for (var i = 1; i < AT.length; i++) if (t < AT[i][0]) { var a = AT[i - 1], b = AT[i]; return a[1] + (b[1] - a[1]) * (t - a[0]) / (b[0] - a[0]); }
+        return AT[AT.length - 1][1];
+      }
       var OX = 80, OY = 50;
       function sceneAt(t) { for (var i = SC.length - 1; i >= 0; i--) if (t >= SC[i][0]) return i; return 0; }
       function typed(s, t0, t1, t) { return s.slice(0, Math.round(clamp((t - t0) / (t1 - t0)) * s.length)); }
@@ -3531,11 +3537,11 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         return [x + el.offsetWidth * fx, y + el.offsetHeight * fy];
       }
       var CUR = [
-        [0, [1010, 690]], [1.3, [1010, 690]], [2.1, '#askField', .16, .5, 1], [4.4, '#askField', .62, 1.6],
-        [6.0, '#r1', .42, .5], [6.5, '#r1', .42, .5, 1], [7.4, [780, 150]], [8.0, [980, 560]],
-        [16.2, [980, 560]], [17.2, '#L7', .14, .5, 1], [17.9, '#L7', .62, 3.2], [19.8, '#L7', .62, 3.2],
-        [22.7, '#chipShow', .5, .5], [23.2, '#chipShow', .5, .5, 1], [25.6, '#hintChip', .5, .5], [26.1, '#hintChip', .5, .5, 1],
-        [27.0, '#L7', .44, .5, 1], [27.6, '#L7', .8, 3.2], [29.4, '#L7', .8, 3.2], [32.0, [1020, 560]], [38, [1010, 690]]
+        [0, [1010, 690]], [2.2, [1010, 690]], [3, '#askField', .16, .5, 1], [5.6, '#askField', .42, 1.5],
+        [8.1, '#r1', .42, .6], [9, '#r1', .42, .6, 1], [9.8, [780, 150]], [10.5, [980, 560]],
+        [22.2, [760, 420]], [24.2, '#L7', .22, .5, 1], [25, '#L7', .42, 3.4], [33.2, '#L7', .42, 3.4], [34.4, '#wterm', .3, .72],
+        [37.4, '#wterm', .3, .72], [38.7, '#chipShow', .5, .6], [39.5, '#chipShow', .5, .6, 1], [42.1, '#hintChip', .5, .6], [42.8, '#hintChip', .5, .6, 1],
+        [44.9, '#L7', .44, .5, 1], [45.6, '#L7', .5, 3.4], [47.7, '#L7', .5, 3.4], [48.6, '#wterm', .3, .9], [51, '#wterm', .3, .9], [52.2, [900, 640]], [56.6, [1010, 690]]
       ];
       function cursorAt(t) {
         var P = CUR.map(function (k) { return { t: k[0], p: typeof k[1] === 'string' ? pos(k[1], k[2], k[3]) : [k[1][0] + OX, k[1][1] + OY], click: k[4] }; });
@@ -3543,30 +3549,164 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var a = P[i], b = P[Math.min(i + 1, P.length - 1)], p = a.p;
         if (b !== a) { var dur = Math.min(.8, b.t - a.t), s = clamp((t - (b.t - dur)) / dur), e = ease(s); p = [a.p[0] + (b.p[0] - a.p[0]) * e, a.p[1] + (b.p[1] - a.p[1]) * e]; }
         var clickT = null; P.forEach(function (k) { if (k.click && t >= k.t && t < k.t + .45) clickT = t - k.t; });
-        return { p: p, click: clickT };
+        return { p: p, click: clickT, soon: P.some(function (k) { return k.click && t >= k.t - .12 && t < k.t; }) };
       }
       var el = { pill: $('#pill'), pillTx: $('#pillTx'), pillKc: $('#pillKc'), home: $('#home'), field: $('#askField'), askTx: $('#askTx'), results: $('#results'),
         rtr: $('.rtr'), setup: $$('#setup .sc'), lesson: $('#lesson'), steps: $$('#steps li'), stepOf: $('#stepOf'), code: $('#wcode'), yt: $('#yt'), gate: $('#gate'),
-        vprog: $('#vprog'), term: $('#term'), ny: $('#ny'), hint: $('#hintTx'), hintChip: $('#hintChip'), chipShow: $('#chipShow'), spot: $('#spot'), spottag: $('#spottag'),
-        skill: $('#skill'), skrev: $('#skrev'), sbar: $('#sbar'), barCheck: $('#barCheck'), barShow: $('#barShow'), barHint: $('#barHint'),
-        cursor: $('#cursor'), ripple: $('#ripple'), chapters: $$('#chapters button'), capline: $('#capline'), frames: ['#f0', '#f1', '#f2', '#f3'].map(function (s) { return $(s); }) };
+        vprog: $('#vprog'), term: $('#term'), ny: $('#ny'), hint: $('#hintTx'), hintChip: $('#hintChip'), chipShow: $('#chipShow'),
+        skill: $('#skill'), skrev: $('#skrev'),
+        cursor: $('#cursor'), ripple: $('#ripple') };
       var lastScene = -1;
       var mbApp = $('#mbApp');
-      var guide = $('#guide'), gtx = $('#guideTx'), ghd = $('#guideHd'), gring = $('#gring'), barAsk = $('#barAsk'), barAskTx = $('#barAskTx');
       function rectOf(sel) { var a = pos(sel, 0, 0), e = $(sel); return [a[0], a[1], e.offsetWidth, e.offsetHeight]; }
-      function vidRing() { var r = rectOf('.vid'); return [r[0] - 4, r[1] - 4, r[2] + 8, r[3] + 8]; }
-      function under(g) { return [g[0] + 18, g[1] + g[3] + 14]; }
-      var GUIDES = [
-        { real: 1, a: 16.4, b: 17.9, hd: 'Why 784 inputs?', text: "Each digit is 28 × 28 pixels, flattened. That's 784.", ring: vidRing, side: 'down' },
-        { a: 16.5, b: 17.9, hd: 'Your turn', text: 'Set up W1, b1, W2 and b2. Start on this line.', ring: function () { var r = rectOf('#L7'); return [r[0] + 64, r[1] - 3, 250, r[3] + 6]; }, side: 'up' },
-        { a: 19.7, b: 20.9, hd: 'Run it', text: "Run python nn.py in the terminal. I'll check the result.", ring: function () { var r = rectOf('#wterm'); return [r[0] + 8, r[1] + 26, 300, 52]; }, side: 'right' },
-        { a: 33.6, b: 36.8, hd: 'Next up', text: 'Forward pass. Watch this part, then write forward().', ring: vidRing, side: 'down' }
+      // bon's beats, in film seconds: from a on it is at `at`; it loops `ring` until rb and says `say` until sb; `side` is where the bubble goes
+      // (t above, l left, r right); mood is its face
+      var fb = $('#fbon'), fbLoop = $('#fbLoop'), fbSay = $('#fbSay'), fbAsk = $('#fbAsk'), fbAskTx = $('#fbAskTx'), fkey = $('#fkey'), BN = 92, FLY = .7, BYE = 55.7;
+      function atField() { var r = rectOf('#askField'); return [r[0] + 415, r[1] - 27]; }
+      function atPick() { var r = rectOf('#r1'); return [r[0] + r[2] - 62, r[1] - 25]; }
+      function atSetup() { var r = rectOf('#setup .sc:last-child'); return [r[0] + r[2] + 56, r[1] + 30]; }
+      function atL7() { var r = rectOf('#L7'); return [r[0] + 392, r[1] + 11]; }
+      function atTerm() { var r = rectOf('#wterm'); return [r[0] + 330, r[1] + 62]; }
+      function atVid() { var r = rectOf('#yt'); return [r[0] + 40, r[1] + r[3] + 66]; }
+      function atNext() { var r = rectOf('#yt'); return [r[0] + r[2] - 48, r[1] + r[3] + 62]; }
+      function ringOf(sel, p) { return function () { var r = rectOf(sel); return [r[0] - p, r[1] - p, r[2] + 2 * p, r[3] + 2 * p]; }; }
+      function ringL7(w) { return function () { var r = rectOf('#L7'); return [r[0] + 70, r[1] - 1, w, r[3] + 3]; }; }
+      function ringTerm() { var r = rectOf('#wterm'); return [r[0] + 8, r[1] + 26, 250, 34]; }
+      // a digit the way the lesson's data holds it: 28 by 28 pixels
+      var DIGIT = (function () {
+        var c = document.createElement('canvas'), x = c.getContext('2d'); c.width = c.height = 28;
+        x.fillStyle = '#141414'; x.fillRect(0, 0, 28, 28); x.strokeStyle = '#fff'; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
+        x.beginPath(); x.moveTo(8, 8); x.lineTo(20, 7.5); x.lineTo(12.5, 21.5); x.stroke(); return c.toDataURL();
+      })();
+      var BB = [
+        { a: 0.9, at: atField, say: 'What do you want to learn?', sb: 5.5, side: 'l' },
+        { a: 6.2, at: atPick, ring: ringOf('#r1', 1), rb: 9.1, aim: 50, say: "This one fits. Let's build it.", sb: 9.1, side: 'l' },
+        { a: 9.8, at: atSetup, say: 'Getting your computer ready.', sb: 14.7 },
+        { a: 15, at: atSetup, mood: 'happy', hop: 1, say: 'Ready. The video is now 6 steps.', sb: 16.5 },
+        { a: 16.7, at: atVid, ring: ringOf('.vid', 5), rb: 21.6, aim: -52, say: 'Watch this part first.', sb: 21.6, side: 'r' },
+        { a: 21.9, at: atL7, ring: ringL7(290), rb: 25.6, say: 'Your turn. Make W1, 10 by 784.', sb: 25.5 },
+        { a: 25.6, at: atL7, mood: 'listening' },
+        { a: 27.6, at: atL7, mood: 'thinking' },
+        { a: 28.1, at: atL7, say: '<span class="px"><img alt="" src="' + DIGIT + '"><span>Each digit is 28 × 28 pixels.<br>That makes 784.</span></span>', sb: 30.9 },
+        { a: 31.1, at: atL7 },
+        { a: 33.2, at: atTerm, ring: ringTerm, rb: 35.5, say: "Now run it. I'll check.", sb: 35.5 },
+        { a: 35.6, at: atTerm, mood: 'thinking' },
+        { a: 37, at: atTerm, mood: 'worried', say: 'Not yet.', sb: 39.3 },
+        { a: 39.6, at: atL7, ring: ringL7(212), rb: 42.6, say: "W1 is all zeros, so it can't learn.", sb: 42.6 },
+        { a: 42.8, at: atL7 },
+        { a: 47.6, at: atTerm, mood: 'thinking' },
+        { a: 49.5, at: atTerm, mood: 'happy', hop: 1, say: 'That works. 84%.', sb: 51.2 },
+        { a: 51.5, at: atNext, ring: ringOf('#steps li:nth-child(3)', 3), rb: 55.5, right: 1, aim: -58, say: 'Step done. Next: the forward pass.', sb: 55.5, side: 'l' }
       ];
+      // keys, as they go down: from, press, until, label, where
+      var KEYS = [
+        [25.5, 25.95, 26.3, KC, function () { var p = atL7(); return [p[0] - 38, p[1] - 108]; }],
+        [34.95, 35.25, 35.6, 'enter ↵', function () { var r = rectOf('#wterm'); return [r[0] + 160, r[1] + 68]; }],
+        [48, 48.3, 48.6, 'enter ↵', function () { var r = rectOf('#wterm'); return [r[0] + 160, r[1] + 122]; }]
+      ];
+      function asking(tr) {
+        var p = atL7(), o = clamp((tr - 26.05) / .2) * (1 - clamp((tr - 27.6) / .2)), q = typed('why 784?', 26.5, 27.2, tr);
+        fbAsk.style.opacity = o.toFixed(3);
+        if (o > 0) { var h = q ? q + '<i class="caret"></i>' : '<span class="ph">ask bon anything</span>'; if (fbAskTx._h !== h) { fbAskTx._h = h; fbAskTx.innerHTML = h; } fbAsk.style.transform = 'translate(' + (p[0] - 38) + 'px,' + (p[1] - 112 + (1 - o) * 6).toFixed(1) + 'px)'; }
+        var k = null; KEYS.forEach(function (x) { if (tr >= x[0] && tr < x[2]) k = x; });
+        fkey.style.opacity = k ? Math.min(clamp((tr - k[0]) / .12), clamp((k[2] - tr) / .12)).toFixed(3) : 0;
+        if (k) { var at = k[4](), dn = tr >= k[1] - .06 && tr < k[1] + .14; if (fkey.textContent !== k[3]) fkey.textContent = k[3]; on(fkey, dn, 'dn'); fkey.style.transform = 'translate(' + at[0] + 'px,' + (at[1] + (dn ? 3 : 0)) + 'px)'; }
+      }
+      function loopPath(r) { var x = r[0], y = r[1], w = r[2], h = r[3], q = Math.min(h / 2, 16); return 'M' + (x + w * .5) + ' ' + y + ' H' + (x + w - q) + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + q) + ' V' + (y + h - q) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w - q) + ' ' + (y + h) + ' H' + (x + q) + ' Q' + x + ' ' + (y + h) + ' ' + x + ' ' + (y + h - q) + ' V' + (y + q) + ' Q' + x + ' ' + y + ' ' + (x + q) + ' ' + y + ' Z'; }
+      function bonAt(t) {
+        var i = -1; BB.forEach(function (b, k) { if (t >= b.a) i = k; });
+        var gone = clamp((t - BYE) / .5);
+        fb.style.opacity = i < 0 ? 0 : clamp((t - BB[0].a) / .25) * (1 - gone);
+        asking(t);
+        if (i < 0) { fbSay.style.opacity = 0; fbLoop.style.opacity = 0; return; }
+        var b = BB[i], p = b.at(), prev = i ? BB[i - 1].at() : p, move = Math.hypot(p[0] - prev[0], p[1] - prev[1]) > 2;
+        var k = move ? clamp((t - b.a) / FLY) : 1, e = ease(k), fly = k < 1, rest = move ? b.a + FLY : b.a, pop = i ? 1 : ease(clamp((t - b.a) / .4));
+        var x = prev[0] + (p[0] - prev[0]) * e, y = prev[1] + (p[1] - prev[1]) * e - Math.sin(Math.PI * k) * (move ? 46 : 0);
+        if (!fly) y += Math.sin(t * 1.95) * 1.6;
+        if (b.hop && t < b.a + 1.1) y -= Math.abs(Math.sin((t - b.a) / .55 * Math.PI)) * 22;
+        var shake = b.mood === 'worried' && t < b.a + .9 ? Math.sin((t - b.a) * 21) * 5 * (1 - (t - b.a) / .9) : 0;
+        var ringing = b.ring && !fly && t < b.rb, mood = b.mood || 'calm', say = !!b.say && t >= rest + .1 && t < b.sb;
+        var pt = ringing ? (b.right || b.side === 'r' ? 1 : -1) : 0, talk = say && t < rest + .8 && Math.floor(t * 8) % 2 === 0;
+        var blink = !fly && (t % 3.7) < .13, lean = fly ? (p[0] > prev[0] ? 7 : -7) * Math.sin(Math.PI * k) : shake;
+        var key = [mood, pt, talk, fly, blink].join();
+        if (fb._k !== key) {
+          fb._k = key;
+          fb.innerHTML = '<svg viewBox="0 0 48 48">' + window.bonArt({ level: 2, mood: talk ? 'calm' : mood, talk: talk, point: pt, aim: pt && b.aim || 0, look: fly ? [p[0] > prev[0] ? 1 : -1, .4] : pt ? [pt, b.aim ? (b.aim < 0 ? -1 : 1) : 0] : [0, 0], still: true }) + '</svg>';
+          $$('.bn-arm', fb).forEach(function (a) { var v = a.style.getPropertyValue('--arm'); a.setAttribute('transform', 'rotate(' + (fly ? -14 : parseFloat(v)) + ')'); a.removeAttribute('class'); });
+          if (blink && mood !== 'happy') $$('.bn-face ellipse', fb).slice(0, 2).forEach(function (o) { var g = o.parentNode; g.setAttribute('transform', 'scale(1 .12)'); });
+        }
+        fb.style.transform = 'translate(' + (x - BN / 2).toFixed(1) + 'px,' + (y - BN * .68).toFixed(1) + 'px) rotate(' + lean.toFixed(1) + 'deg) scale(' + (.5 + .5 * pop).toFixed(3) + ')';
+        var dr = b.ring ? ease(clamp((t - rest + .1) / .55)) : 0, off = b.ring ? clamp((t - b.rb) / .3) : 1;
+        fbLoop.style.opacity = dr > 0 ? (1 - off) * (1 - gone) : 0;
+        if (dr > 0 && off < 1) { var d = loopPath(b.ring()); $$('path', fbLoop).forEach(function (q) { if (q._d !== d) { q._d = d; q.setAttribute('d', d); } q.style.strokeDashoffset = (1 - dr).toFixed(4); }); }
+        if (b.say && fbSay._h !== b.say) { fbSay._h = b.say; fbSay.innerHTML = b.say; }
+        var so = b.say ? clamp((t - rest - .1) / .22) * (1 - clamp((t - b.sb) / .22)) * (1 - gone) : 0;
+        fbSay.style.opacity = so.toFixed(3);
+        if (so > 0) {
+          var w = fbSay.offsetWidth, h = fbSay.offsetHeight, side = b.side || 't', up = (1 - so) * 6;
+          var bx = side === 'l' ? x - BN * .58 - w : side === 'r' ? x + BN * .62 : x - BN * .42;
+          var by = side === 'l' || side === 'r' ? y - BN * .3 - h / 2 : y - BN * .66 - h;
+          fbSay.style.transform = 'translate(' + bx.toFixed(1) + 'px,' + (by + up).toFixed(1) + 'px)';
+        }
+      }
+      // the lesson playing in the video: drawn on a board, by v (video seconds). To 5 it builds the network, a digit's pixels going into 784 inputs and
+      // the weights W1 between them and the next layer; after 5 it runs one digit forward through both layers
+      var vcan = $('#vcan'), vtime = $('#vtime'), vpp = $('#vpp'), SEVEN = null;
+      // where YouTube's thumbnails can't load (many schools block it), a plain drawn one stands in
+      function standIn(im, i) {
+        var c = [['#24443a', '#F1EFE6'], ['#1d3557', '#8FCBF5'], ['#3b2f4a', '#D9C8FF']][i % 3], d = '', x, y, X = [40, 80, 120], N = [[18, 34, 50, 66], [26, 42, 58], [34, 50]];
+        for (x = 0; x < 2; x++) N[x].forEach(function (a) { N[x + 1].forEach(function (b) { d += '<path d="M' + X[x] + ' ' + a + 'L' + X[x + 1] + ' ' + b + '" stroke="' + c[1] + '" stroke-opacity=".35"/>'; }); });
+        for (x = 0; x < 3; x++) N[x].forEach(function (a) { d += '<circle cx="' + X[x] + '" cy="' + a + '" r="4.6" fill="' + c[1] + '"/>'; });
+        im.src = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 84" width="320" height="168"><path fill="' + c[0] + '" d="M0 0h160v84H0z"/>' + d + '</svg>');
+      }
+      $$('#results img, #lesson .lh img').forEach(function (im, i) {
+        var n = i === 3 ? 0 : i; function bad() { im.onerror = null; standIn(im, n); }
+        im.onerror = bad; if (im.complete && im.src && !im.naturalWidth && im.loading !== 'lazy') bad();
+      });
+      function sevenAt(x, y) {
+        if (!SEVEN) { var c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 28; g.strokeStyle = '#fff'; g.lineWidth = 3; g.lineCap = g.lineJoin = 'round'; g.beginPath(); g.moveTo(8, 8); g.lineTo(20, 7.5); g.lineTo(12.5, 21.5); g.stroke(); SEVEN = g.getImageData(0, 0, 28, 28).data; }
+        return SEVEN[(y * 28 + x) * 4 + 3] / 255;
+      }
+      function lecture(v) {
+        v = Math.round(v * 60) / 60; if (vcan._v === v) return; vcan._v = v;
+        var g = vcan.getContext('2d'), F = getComputedStyle(document.body).fontFamily, CHALK = '#F1EFE6', SKY = '#8FCBF5', GOLD = '#F6CF6B', i, j;
+        g.setTransform(3, 0, 0, 3, 0, 0);
+        var bg = g.createRadialGradient(224, 110, 40, 224, 126, 290); bg.addColorStop(0, '#24443a'); bg.addColorStop(1, '#142a24'); g.fillStyle = bg; g.fillRect(0, 0, 448, 252);
+        g.fillStyle = 'rgba(255,255,255,.022)'; for (i = 0; i < 9; i++) { g.beginPath(); g.ellipse(40 + i * 52, 40 + (i * 67) % 170, 70, 9, -.35, 0, 7); g.fill(); }
+        function p(a, d) { return ease(clamp((v - a) / d)); }
+        function txt(s, x, y, size, col, o, al, st) { g.globalAlpha = o; g.fillStyle = col; g.font = (st || '600') + ' ' + size + 'px ' + (st ? 'Georgia, "Times New Roman", serif' : F); g.textAlign = al || 'center'; g.fillText(s, x, y); g.globalAlpha = 1; }
+        var go = Math.max(0, v - 5), IN = [], H = [], O = [];
+        for (i = 0; i < 9; i++) IN.push([196, 46 + i * 18 + (i > 4 ? 8 : 0)]);
+        for (i = 0; i < 6; i++) H.push([300, 58 + i * 25]);
+        for (i = 0; i < 6; i++) O.push([392, 58 + i * 25]);
+        // the digit, pixel by pixel
+        var seen = clamp(v / .9) * 784, px = 3.6, X0 = 28, Y0 = 66;
+        g.fillStyle = 'rgba(0,0,0,.34)'; g.fillRect(X0 - 3, Y0 - 3, 28 * px + 6, 28 * px + 6);
+        for (j = 0; j < 28; j++) for (i = 0; i < 28; i++) if (j * 28 + i < seen) { var a = sevenAt(i, j); g.fillStyle = a > .05 ? 'rgba(241,239,230,' + a.toFixed(2) + ')' : 'rgba(241,239,230,.055)'; g.fillRect(X0 + i * px, Y0 + j * px, px - .5, px - .5); }
+        txt('28 × 28', X0 + 50, Y0 + 121, 12, CHALK, p(.5, .4));
+        // lines: W1, then the second layer
+        function web(A, B, a, d, col, w) { A.forEach(function (m, x) { B.forEach(function (n, y) { var k = p(a + (x * B.length + y) / (A.length * B.length) * d, .35); if (!k) return; g.strokeStyle = col; g.lineWidth = w; g.beginPath(); g.moveTo(m[0], m[1]); g.lineTo(m[0] + (n[0] - m[0]) * k, m[1] + (n[1] - m[1]) * k); g.stroke(); }); }); }
+        var hot = p(3.3, .5) * (1 - p(5, .5));
+        web(IN, H, 1.7, .9, 'rgba(' + (hot > .5 ? '246,207,107' : '241,239,230') + ',' + (.22 + .28 * hot).toFixed(2) + ')', .8 + .3 * hot); web(H, O, 2.5, .6, 'rgba(241,239,230,.24)', .8);
+        // pixels flying into the inputs
+        for (i = 0; i < 27; i++) { var t0 = .8 + i * .045, k = clamp((v - t0) / .6), n = IN[i % 9]; if (k > 0 && k < 1) { var e = ease(k), sx = X0 + 40 + (i * 13) % 34, sy = Y0 + 28 + (i * 29) % 50; g.fillStyle = CHALK; g.fillRect(sx + (n[0] - sx) * e - 2, sy + (n[1] - sy) * e - 2, 4, 4); } }
+        // forward: a wave of dots through each layer
+        function wave(A, B, a) { for (i = 0; i < 30; i++) { var k = clamp((go - a - (i % 6) * .05) / .8); if (k > 0 && k < 1) { var m = A[(i * 5) % A.length], n = B[(i * 7) % B.length]; g.fillStyle = GOLD; g.beginPath(); g.arc(m[0] + (n[0] - m[0]) * ease(k), m[1] + (n[1] - m[1]) * ease(k), 2.1, 0, 7); g.fill(); } } }
+        wave(IN, H, .5); wave(H, O, 1.7);
+        function nodes(A, a, col, lit) { A.forEach(function (n, x) { var k = p(a + x * .05, .3); if (!k) return; var l = lit(x); g.beginPath(); g.arc(n[0], n[1], 6.4 * k, 0, 7); g.fillStyle = '#1b352d'; g.fill(); if (l > 0) { g.globalAlpha = l; g.fillStyle = col; g.fill(); g.globalAlpha = 1; } g.strokeStyle = col; g.lineWidth = 1.6; g.stroke(); }); }
+        nodes(IN, 1, CHALK, function (x) { return go ? .85 * p(5.1, .4) * [.1, .9, .7, .2, .8, .3, .6, .1, .4][x] : .55 * p(1.5 + x * .05, .3) * [.1, .9, .7, .2, .8, .3, .6, .1, .4][x]; });
+        nodes(H, 1.6, SKY, function (x) { return p(6.2, .4) * [.9, .2, .7, .1, 1, .4][x]; });
+        nodes(O, 2.3, GOLD, function (x) { return p(7.4, .4) * [.08, .05, .12, .05, 1, .1][x]; });
+        for (i = 0; i < 3; i++) { g.globalAlpha = p(1.3, .3); g.fillStyle = CHALK; g.beginPath(); g.arc(196, 131 + i * 4.4, 1.1, 0, 7); g.fill(); g.globalAlpha = 1; }
+        txt('784', 196, 30, 15, CHALK, p(1.4, .4)); txt('10', 300, 38, 15, SKY, p(2, .4)); txt('10', 392, 38, 15, GOLD, p(2.6, .4)); txt('7', 408, 163, 15, GOLD, p(7.5, .3), 'left');
+        // what it is about: the size of W1, then the forward pass
+        var b = p(3.3, .5) * (1 - p(5, .3));
+        if (b) { g.globalAlpha = b; g.fillStyle = '#10221d'; g.strokeStyle = GOLD; g.lineWidth = 1.5; g.beginPath(); g.roundRect(181, 102, 134, 42, 8); g.fill(); g.stroke(); g.globalAlpha = 1; txt('W', 197, 130, 21, GOLD, b, 'left', 'italic'); txt('1', 217, 134, 12, GOLD, b, 'left', 'italic'); txt('10 × 784', 232, 129, 16, CHALK, b, 'left'); }
+        txt('Z = W · X + b', 346, 210, 15, CHALK, p(5.4, .5), 'center', 'italic');
+      }
       function render(tr) {
         var t = W(tr), sc = sceneAt(tr);
         if (sc !== lastScene) { canv.forEach(function (c, i) { on(c, i === sc); }); lastScene = sc; }
-        el.chapters.forEach(function (b, i) { on(b, i === sc); b.querySelector('i').style.width = (i < sc ? 100 : i === sc ? clamp((tr - SC[i][0]) / (SC[i][1] - SC[i][0])) * 100 : 0) + '%'; });
-
         var p = ['idle', 'ask miyagi'];
         if (t >= 7.2) p = ['spin', 'Writing the steps'];
         if (t >= 8.4) p = ['spin', 'Getting your computer ready'];
@@ -3577,7 +3717,6 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (t >= 29.35) p = ['spin', 'Checking'];
         if (t >= 30.9) p = ['pass', 'Step passed'];
         if (t >= 33.5) p = ['bars', 'Watching · step 3'];
-        if (tr >= 16.2 && tr < 16.5) p = ['spin', 'Answering'];
         if (el.pillTx.textContent !== p[1]) el.pillTx.textContent = p[1];
         el.pillKc.textContent = KC; el.pillKc.style.display = p[0] === 'idle' ? '' : 'none';
         $$('.st', el.pill).forEach(function (s) { on(s, s.getAttribute('data-st') === p[0]); });
@@ -3605,7 +3744,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var ofx = t < 11.9 ? '<i class="spin"></i>Writing the steps' : t < 13.4 ? '6 steps from the video' : 'Step ' + (stepN + 1) + ' of 6';
         if (el.stepOf.innerHTML !== ofx) el.stepOf.innerHTML = ofx;
 
-        on(el.code, t >= 13.6); on(el.yt, t >= 13.6); on(el.sbar, t >= 13.9);
+        on(el.code, t >= 13.6); on(el.yt, t >= 13.6);
         var front = t < 13.6 ? 'miyagi' : 'Code';
         if (mbApp.textContent !== front) mbApp.textContent = front;
         var line = '', A = 'W1 = np.zeros((10, 784))', B = 'W1 = np.random.rand(10, 784) - 0.5', P0 = 'W1 = ';
@@ -3624,17 +3763,17 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (t >= 30.2) term.push('iter 200    acc 0.76');
         if (t >= 30.5) term.push('<span class="ok">iter 300    acc 0.84</span>');
         var th = term.slice(-7).join('\n'); if (el.term.innerHTML !== th) el.term.innerHTML = th;
-        var vp = t < 14.2 ? 18 : t < 17 ? 18 + (t - 14.2) / 2.8 * 3 : t < 31.4 ? 21 : 21 + (t - 31.4) / 6.6 * 4;
-        el.vprog.style.width = vp + '%';
-        var fr = t < 15.6 ? 1 : t < 31.4 ? 2 : 3; el.frames.forEach(function (f, i) { f.style.opacity = i <= fr ? 1 : 0; });
+        // the video plays until your turn, holds, and runs on once the step passes
+        var vs = tr < 22 ? clamp((tr - 17) / 5) * 5 : 5 + Math.max(0, tr - 50.1), sec = 340 + Math.floor(vs * 3), vpl = (tr > 17 && tr < 22) || tr > 50.1;
+        el.vprog.style.width = (sec / 1888 * 100 + vs * .12).toFixed(2) + '%';
+        var vt = Math.floor(sec / 60) + ':' + ('0' + sec % 60).slice(-2) + ' / 31:28'; if (vtime.textContent !== vt) vtime.textContent = vt;
+        if (vpp._p !== vpl) { vpp._p = vpl; vpp.innerHTML = icon(vpl ? 'pause' : 'play'); }
+        if (tr > 16) lecture(vs);
         on(el.gate, t >= 17 && t < 31.0);
 
         on(el.ny, t >= 21.6 && t < 30.9);
-        on(el.chipShow, t >= 23.2 && t < 23.45, 'press'); on(el.barShow, t >= 23.2 && t < 25.8, 'hot');
-        var sp = t >= 23.4 && t < 25.8; on(el.spot, sp); on(el.spottag, sp);
-        if (sp) { var a7 = pos('#L7', 0, 0); el.spot.style.cssText = 'left:' + (a7[0] + 72) + 'px;top:' + (a7[1] - 3) + 'px;width:212px;height:28px'; el.spottag.style.left = (a7[0] + 300) + 'px'; el.spottag.style.top = (a7[1] - 3) + 'px'; }
-        on(el.hint, t >= 26.25); on(el.hintChip, t >= 26.1 && t < 26.35, 'press'); on(el.barHint, t >= 26.1 && t < 27, 'hot');
-        on(el.barCheck, t >= 29.35 && t < 30.9, 'hot');
+        on(el.chipShow, t >= 23.2 && t < 23.45, 'press');
+        on(el.hint, t >= 26.25); on(el.hintChip, t >= 26.1 && t < 26.35, 'press');
 
         on(el.skill, t >= 32.2 && t < 37.5);
         var lit = t >= 32.9, n1 = $('#skn1');
@@ -3642,48 +3781,29 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var l0 = $('#skl0'); l0.style.strokeDasharray = 120; l0.style.strokeDashoffset = 120 * (1 - clamp((t - 32.5) / .5));
         on(el.skrev, t >= 33.6);
 
-        // the ask beat: type a question in the bar, miyagi answers and rings the video
-        on(barAsk, tr >= 15.5 && tr < 16.4, 'typing');
-        var ask = tr >= 15.6 && tr < 16.4 ? typed('why 784 inputs?', 15.6, 16.15, tr) : 'ask miyagi';
-        if (barAskTx.textContent !== ask) barAskTx.textContent = ask;
-        var gact = null; GUIDES.forEach(function (g) { var tt = g.real ? tr : t; if (tt >= g.a && tt < g.b && (g.real || tr < 15 || tr >= 18)) gact = g; });
-        on(guide, gact); on(gring, gact);
-        if (gact) {
-          var rg = gact.ring();
-          gring.style.cssText = 'left:' + rg[0] + 'px;top:' + rg[1] + 'px;width:' + rg[2] + 'px;height:' + rg[3] + 'px';
-          var gside = small && gact.side === 'right' ? 'down' : gact.side; // phones: a callout to the right would leave the frame, so it sits under its spot
-          if (gtx.textContent !== gact.text || !guide.classList.contains(gside)) { gtx.textContent = gact.text; ghd.textContent = gact.hd; guide.className = 'guide ' + gside + (guide.classList.contains('on') ? ' on' : ''); }
-          var gx = gside === 'right' ? rg[0] + rg[2] + 16 : rg[0] + 6, gy = gside === 'up' ? rg[1] - 14 - guide.offsetHeight : gside === 'down' ? rg[1] + rg[3] + 14 : rg[1] - 2;
-          guide.style.left = gx + 'px'; guide.style.top = gy + 'px';
-        }
+        bonAt(tr);
 
-        var c = cursorAt(t), hide = tr >= 8.1 && tr < 14.6;
-        if (tr >= 15 && tr < 18) {
-          var ap = pos('#barAsk', .5, .5), rest = cursorAt(15).p, k1 = ease(clamp((tr - 15) / .5)), k2 = ease(clamp((tr - 17.3) / .7));
-          var mid = [rest[0] + (ap[0] - rest[0]) * k1, rest[1] + (ap[1] - rest[1]) * k1];
-          c = { p: [mid[0] + (rest[0] - mid[0]) * k2, mid[1] + (rest[1] - mid[1]) * k2], click: tr >= 15.5 && tr < 15.95 ? tr - 15.5 : null };
-        }
+        var c = cursorAt(tr), hide = tr >= 9.9 && tr < 22.4;
         el.cursor.style.opacity = hide ? 0 : 1;
-        var press = c.click != null && c.click < .18;
+        var press = c.soon || (c.click != null && c.click < .12);
         el.cursor.style.transform = 'translate(' + (c.p[0] - 4) + 'px,' + (c.p[1] - 3) + 'px) scale(' + (press ? .86 : 1) + ')';
         if (c.click != null && !hide) { var k = c.click / .45; el.ripple.style.opacity = (1 - k) * .9; el.ripple.style.transform = 'translate(' + c.p[0] + 'px,' + c.p[1] + 'px) scale(' + (.4 + k * .9) + ')'; }
         else el.ripple.style.opacity = 0;
       }
 
-      var film = $('#film'), frame = $('#wframe'), t = 0, playing = !reduce, last = 0, mode = 'auto', narrow = false, started = false, visible = false;
-      if (reduce) t = 22.9;
-      var FOCUS = [[0, 720, 450], [2, 780, 420], [4.5, 800, 520], [7.3, 720, 330], [8.3, 430, 500], [13.4, 980, 330], [14.4, 860, 300], [15, 640, 760], [16.4, 880, 360],
-        [18, 860, 300], [19.5, 380, 380], [22.7, 400, 640], [24.6, 860, 580], [26.3, 420, 380], [28.6, 860, 580], [30, 380, 380], [32.3, 400, 640], [33.9, 1180, 330],
-        [35.2, 1200, 640], [36.6, 880, 360], [39, 720, 450]];
+      var film = $('#film'), frame = $('#wframe'), t = 0, playing = !reduce, last = 0, mode = 'auto', started = false, visible = false;
+      if (reduce) t = 25.4;
+      // the camera leans in on whatever is being used: [film second, x, y of the middle (stage px), how close]
+      var CAM = [[0, 800, 500, 1], [1.7, 860, 400, 1.4], [5.8, 880, 560, 1.35], [9.6, 800, 500, 1], [10.6, 600, 560, 1.25], [16.5, 1000, 400, 1.25], [17.7, 985, 350, 1.62], [21.9, 480, 420, 1.5], [33.2, 480, 610, 1.5],
+        [36.9, 660, 640, 1.35], [39.6, 640, 480, 1.35], [44.7, 480, 420, 1.5], [47.5, 480, 610, 1.5], [51.3, 1180, 490, 1.35], [54, 800, 500, 1]];
       // Legibility floor: the stage's smallest text is 14px, so a stage scale under MINSC (0.78, about 11px text) is too small to read.
-      // Where the frame would need a smaller scale (laptops, short windows, phones) the camera zooms to MINSC and follows the focus points; above it the whole stage shows, menu bar and miyagi bar included.
+      // Where the frame would need a smaller scale (laptops, short windows, phones) the camera starts from MINSC instead of the whole stage.
       var MINSC = 0.78;
       // Phones (any frame under 600px wide, upright or sideways): at MINSC a 358px frame holds only ~460 stage px, less than one card or callout (the Not yet card is 572),
       // so the camera frames each beat's box instead [t, x, y, w, h] in stage px and zooms out just enough to fit it (never past 0.95 or under 0.5).
-      var SMALL = 600, PBOX = [[0, 588, 150, 470, 330], [2.1, 588, 400, 470, 110], [4.5, 590, 410, 630, 340], [7.4, 540, 0, 520, 640], [8.3, 140, 560, 320, 300],
-        [11.2, 540, 200, 520, 440], [13.4, 740, 110, 470, 410], [15, 420, 840, 290, 100], [16.4, 740, 140, 470, 370], [18, 740, 110, 470, 410], [19.5, 120, 240, 540, 130],
-        [22.7, 120, 640, 420, 210], [24.6, 618, 508, 592, 224], [26.3, 180, 300, 420, 80], [28.6, 618, 508, 592, 224], [30, 120, 300, 480, 80], [32.3, 120, 640, 420, 220],
-        [33.9, 1196, 0, 290, 420], [35.2, 1196, 630, 290, 240], [36.6, 740, 140, 470, 370], [39.8, 740, 110, 470, 410]];
+      var SMALL = 600, PBOX = [[0, 588, 150, 470, 330], [1.7, 598, 310, 480, 180], [5.8, 604, 420, 594, 330], [9.6, 540, 190, 520, 440], [11.6, 140, 560, 580, 330],
+        [16.5, 740, 110, 470, 490], [21.9, 180, 180, 600, 220], [25.5, 180, 170, 600, 230], [33.2, 120, 570, 520, 300], [37, 618, 500, 592, 234], [39.6, 180, 190, 610, 200], [41.9, 618, 500, 592, 234],
+        [44.8, 180, 190, 600, 200], [47.5, 120, 570, 520, 300], [51.3, 850, 150, 636, 480], [53.8, 1196, 630, 290, 250], [54, 740, 110, 470, 410]];
       var small = false;
       function boxCam(t) {
         var b = PBOX[0]; PBOX.forEach(function (k) { if (t >= k[0]) b = k; });
@@ -3692,17 +3812,15 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         wstage.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
       }
       function camera(t) {
-        if (!narrow) return;
         if (small) return boxCam(t);
-        var f = FOCUS[0]; FOCUS.forEach(function (k) { if (t >= k[0]) f = k; });
-        var w = frame.clientWidth, h = frame.clientHeight, sc = Math.max(w / 1600, h / 867, MINSC);
-        var tx = clamp(w / 2 - (f[1] + OX) * sc, w - 1600 * sc, 0), ty = clamp(h / 2 - (f[2] + OY) * sc, h - 1000 * sc, 0);
+        var f = CAM[0]; CAM.forEach(function (k) { if (t >= k[0]) f = k; });
+        var w = frame.clientWidth, h = frame.clientHeight, sc = Math.max(Math.max(w / 1600, h / 1000) * f[3], MINSC);
+        var tx = clamp(w / 2 - f[1] * sc, w - 1600 * sc, 0), ty = clamp(h / 2 - f[2] * sc, h - 1000 * sc, 0);
         wstage.style.transform = 'translate(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px) scale(' + sc.toFixed(4) + ')';
       }
       function fit() {
         // the CSS sizes the frame (width and height, see .film); this only reads that width, so the stage scale always matches the box
-        narrow = frame.clientWidth / 1600 < MINSC; small = frame.clientWidth < SMALL; wstage.classList.toggle('cam', narrow);
-        if (narrow) camera(t); else wstage.style.transform = 'scale(' + frame.clientWidth / 1600 + ')';
+        small = frame.clientWidth < SMALL; wstage.classList.add('cam'); camera(t);
         layoutConn(); layoutOrbit();
       }
       addEventListener('resize', fit);
@@ -3711,12 +3829,6 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function setPause(pz) { playing = !pz; pauseBtn.innerHTML = icon(playing ? 'pause' : 'play'); pauseBtn.setAttribute('aria-label', playing ? 'pause' : 'play'); }
       setPause(!playing);
       pauseBtn.onclick = function () { setPause(playing); };
-      el.chapters.forEach(function (b, i) {
-        b.onclick = function () {
-          if (mode === 'scroll') { var w = $('.wrap', film), r = w.getBoundingClientRect(), y = scrollY + r.top + (SC[i][0] + .05) / T * (w.offsetHeight - innerHeight); scrollTo({ top: y, behavior: 'smooth' }); }
-          else { t = SC[i][0] + .01; if (!reduce) setPause(false); render(t); }
-        };
-      });
       function scrollT() { var w = $('.wrap', film), r = w.getBoundingClientRect(); return clamp(-r.top / (w.offsetHeight - innerHeight)) * (T - .01); }
       new IntersectionObserver(function (es) { if (es[0].isIntersecting) paintWalls(); }, { rootMargin: '1200px 0px' }).observe(frame);
       new IntersectionObserver(function (es) { visible = es[es.length - 1].isIntersecting; if (visible && !started) { started = true; if (!reduce && mode === 'auto') t = 0; } }, { threshold: .35 }).observe(frame);
@@ -3926,7 +4038,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
 
       // each scene pushes a function that measures its pieces and sets its cursor path
       var PL = [];
-      /* ---------- the miyagi layer, copied from the real app (origin/main 4535ebc6, rendered from its own browser stage) ----------
+      /* ---------- the miyagi layer, redrawn for the web ----------
          Everything miyagi draws on the Mac screen: the notch island, the cards that grow out of it, the light lesson panel,
          the steps drawer, the chips, bon and the loops it draws, the ask launcher. Sizes are the app's own px times MS, so
          every piece keeps the app's proportions at the scale the scenes draw app windows at. Copy stays in the scenes.
@@ -3949,7 +4061,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
            myKey(t, dark)             a keycap ('Esc', '⌥Space', '⌃⌥←')
            myPanel(id, o)             the light lesson panel: { lesson, i, n, title, desc, label, code:[..], run, btn, done:{ next, title, btn } }
            myDrawer(id, o)            the steps drawer: { title, i, n, steps:[{ t, st:'ok'|'cur'|'', sub, checks:[[state, text, note]] }], chips }
-           myBon(id, look)            bon (sand skin, level 1 sprout), look -1 left / 1 right
+           myBon(id, look)            bon (the bonsai, level 2), look -1 left / 1 right
            myPoint(id)                bon + the loop it draws + a label; myPointAt(el, r, o, p): r = [x, y, w, h] on the stage,
                                       o = { label, key, side:'l'|'r', note:'Start here', btn:'Got it', out:0..1 (label fades back out) }, p 0..1 (fly in, draw, label)
            myToast(id) / myToastAt(el, x, y, text, p)   bon with a line beside it ("bon grew to level 4: Sapling.")
@@ -3960,9 +4072,9 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function mpx(n) { return Math.round(n * MS * 100) / 100; }
       // the notch is 200 x 32 on a MacBook; on this screen it is as tall as the menu bar (frame.css .fs-mb, 26)
       var NH = 26, NW = mpx(200), EAR = mpx(36);
-      // core/notchGeometry.ts NOTCH_RADII (real px)
+      // the island's corner radii, in real px
       var NR = { closed: [6, 14, 0], open: [19, 24, 18], peek: [10, 18, 5] };
-      // core/notchGeometry.ts notchPath: ears flare out of the top edge, the sides lean in by `taper`, round bottom corners
+      // the island's outline: ears flare out of the top edge, the sides lean in by `taper`, round bottom corners
       function myNotchPath(w, h, R) {
         var t = Math.min(mpx(R[0]), w / 2, h), k = Math.max(0, Math.min(mpx(R[2]), (w - 2 * t) / 2 - 1)), b = Math.max(0, Math.min(mpx(R[1]), (w - 2 * t - 2 * k) / 2, h - t));
         var lean = h - t > 0 ? k * (1 - b / (h - t)) : k, f = function (n) { return Math.round(n * 100) / 100; };
@@ -3992,7 +4104,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         download: '<path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/>', yt: '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>'
       };
       function lu(n, sw) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' + (sw || 2) + '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + LU[n] + '</svg>'; }
-      // status glyphs (core/ui/status.tsx): passed is a green disc with an ink tick; off track is a white ring
+      // status glyphs: passed is a green disc with an ink tick; off track is a white ring
       var MY_PASS = '<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#30D158"/><path d="M5.2 9.3 L7.8 11.8 L12.9 6.4" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var MY_PASSD = '<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="9" fill="#30D158"/><path d="M5.2 9.3 L7.8 11.8 L12.9 6.4" fill="none" stroke="rgb(30,30,29)" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>';
       var MY_RING = '<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
@@ -4044,14 +4156,14 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         return '<span class="my-chip c-' + kind + '"' + (id ? ' id="' + id + '"' : '') + '>' + lu(kind, 1.9) + '<b>' + C[0] + '</b><kbd>' + C[1] + '</kbd></span>';
       }
       function myKey(t, dark) { return '<kbd class="my-key' + (dark ? ' dk' : '') + '">' + t + '</kbd>'; }
-      // StepPassed.tsx (the island grown into a passed card while the lesson panel is folded)
+      // the island grown into a passed card (shown while the lesson panel is folded)
       function myStepDone(o) {
         var b = ''; for (var i = 0; i < o.n; i++) b += '<i class="' + (o.passed.indexOf(i) >= 0 ? 'ok' : i === Math.max.apply(null, o.passed) + 1 ? 'nx' : '') + '"></i>';
         return '<section class="my-sd"><header><span class="wm">' + logo(true) + '<b>miyagi</b></span><span class="sn">' + o.step + '</span></header>' +
           '<div class="hd">' + MY_PASS + '<span><b>' + (o.title || 'Step done.') + '</b><em>' + o.sum + '</em></span></div><div class="tr" style="grid-template-columns:repeat(' + o.n + ',1fr)">' + b + '</div>' +
           '<div class="ft"><span><em>Next</em><b>' + o.next + '</b></span><span class="my-btn wt">' + (o.btn || 'Continue') + '</span></div></section>';
       }
-      // features/cards: the Not yet card (left: what is wrong; right: the evidence; under both: the help chips)
+      // the Not yet card (left: what is wrong; right: the evidence; under both: the help chips)
       function myNotYet(o) {
         var e = o.ev || {}, rows = (e.rows || []).map(function (r) { return '<div class="r2"><span>' + r[0] + '</span><span>' + r[1] + '</span></div>'; }).join('');
         return '<section class="my-ny"><div class="cols"><div class="lc"><span class="lb">' + '<svg class="gl" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="4.2" fill="none" stroke="#F4F4F5" stroke-width="1.6"/></svg>' + 'Not yet</span>' +
@@ -4067,7 +4179,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         return '<section class="my-an"><header><span class="mtl' + (k[2] ? ' t-' + k[2] : '') + '">' + lu(k[1], 1.9) + '</span><span class="ey">' + k[0] + '</span><span class="xb">' + lu('x') + '</span></header>' +
           '<h3>' + o.title + '</h3><p>' + o.body + '</p>' + (o.jump ? '<span class="my-btn gh">' + lu('play', 1.9) + o.jump + '</span>' : '') + '</section>';
       }
-      // features/setup cards: the list with a white primary (pill-cards) and "Set up first" (setup-calm-install)
+      // the setup cards: the list with a white primary, and "Set up first"
       function mySetupList(o) {
         return '<section class="my-sl"><header><span class="wm">' + logo(true) + '<b>miyagi</b></span><span class="xb">' + lu('x') + '</span></header><h3>' + o.title + '</h3><p>' + o.sub + '</p>' +
           '<ul>' + o.rows.map(function (r) { return '<li>' + (r[0] === 'spin' ? MY_SPIN.replace('class="sp"', 'class="sp gl"') : r[0] ? '<svg class="gl" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.2" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="1.6"/><path d="M5.4 9.2 L7.8 11.5 L12.6 6.6" fill="none" stroke="#F4F4F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : MY_RING) + '<span><b>' + r[1] + '</b><em>' + r[2] + '</em></span></li>'; }).join('') + '</ul>' +
@@ -4079,7 +4191,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           '<div class="ft"><span>' + (o.skip || 'Skip') + '</span><span class="my-btn wt sm">' + lu('download', 1.9) + o.btn + '</span></div></section>';
       }
 
-      // (M1) features/building/Card.tsx: the island grown into the build card (w 560). o = { from, title, meta, thumb, phases:[label..] }.
+      // (M1) the island grown into the build card (w 560). o = { from, title, meta, thumb, phases:[label..] }.
       // Drive it with myBuildAt(el, states, details, progress, eta): states[i] 'done' | 'active' | 'next'.
       function myBuild(o) {
         var ck = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
@@ -4093,7 +4205,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         $$('.my-bd li', el).forEach(function (li, i) { var s = states[i] || 'next'; if (li.getAttribute('data-s') !== s) li.setAttribute('data-s', s); sT($('em', li), details[i] || ''); });
         sS($('.my-bd .tk i', el), 'transform:scaleX(' + clamp(prog).toFixed(3) + ')'); sT($('.my-bd .eta', el), eta || '');
       }
-      // (M1) features/progress/ReviewReminder.tsx: "Time to review <skill>" (w 432). o = { label, line, file, go } (go: the Start review button's id)
+      // (M1) "Time to review <skill>" (w 432). o = { label, line, file, go } (go: the Start review button's id)
       function myReview(o) {
         var fc = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12.5 8 15l2 2.5"/><path d="m14 12.5 2 2.5-2 2.5"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/></svg>';
         return '<section class="my-rv"><header><span class="wl">' + logo(true) + 'Spaced review</span>' + myKey('Esc', true) + '</header>' +
@@ -4128,22 +4240,16 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           '<span class="nv"><span>' + lu('back') + 'Back</span><span>' + lu('skip') + 'Skip step</span></span></div></section>';
       }
 
-      // ---------- bon (features/buddy/Character.tsx, sand skin, level 1) ----------
+      // ---------- bon (bonArt above: the bonsai, level 2, in its clay pot) ----------
       function myBon(id, look) {
-        var r = look < 0, fx = look ? (r ? -2.6 : 2.6) : 0;
-        return '<div class="my-bon"' + (id ? ' id="' + id + '"' : '') + '><svg viewBox="0 0 48 48" aria-hidden="true"><g>' + (look ? '<ellipse cx="' + (r ? 5 : 43) + '" cy="29.5" rx="5.4" ry="3" fill="#E9DFC6" stroke="#141414" stroke-width="1.7" transform="rotate(' + (r ? 20 : -20) + ' ' + (r ? 9 : 39) + ' 30)"/>' : '') +
-          '<path d="M24 14 L24 8.2" fill="none" stroke="#141414" stroke-width="4.9" stroke-linecap="round"/><path d="M24 14 L24 8.2" fill="none" stroke="#F6F6F3" stroke-width="1.5" stroke-linecap="round"/>' +
-          '<path d="M24 8.6 C28.4 9.6 32.6 7.4 33.8 3.2 C29.2 1.6 25 3.8 24 8.6 Z" fill="#F6F6F3" stroke="#141414" stroke-width="1.7" stroke-linejoin="round"/>' +
-          '<path d="M24 12.6 C33.6 12.6 40.4 19.6 40.4 29.4 C40.4 37.8 33.8 43.2 24 43.2 C14.2 43.2 7.6 37.8 7.6 29.4 C7.6 19.6 14.4 12.6 24 12.6 Z" fill="#E9DFC6" stroke="#141414" stroke-width="1.7" stroke-linejoin="round"/>' +
-          '<g transform="translate(' + fx + ' 0)"><ellipse cx="14.6" cy="31.8" rx="2.5" ry="1.5" fill="#F4A7BF"/><ellipse cx="33.4" cy="31.8" rx="2.5" ry="1.5" fill="#F4A7BF"/>' +
-          '<g transform="translate(18.4 27.2)"><ellipse rx="2.3" ry="3.1" fill="#141414"/><circle cx=".9" cy="-1.2" r=".8" fill="#fff"/></g><g transform="translate(29.6 27.2)"><ellipse rx="2.3" ry="3.1" fill="#141414"/><circle cx=".9" cy="-1.2" r=".8" fill="#fff"/></g>' +
-          '<path d="M21.6 32.8 Q24 35.4 26.4 32.8" fill="none" stroke="#141414" stroke-width="1.6" stroke-linecap="round"/></g></g></svg></div>';
+        look = look > 0 ? 1 : look < 0 ? -1 : 0;
+        return '<div class="my-bon"' + (id ? ' id="' + id + '"' : '') + '><svg viewBox="0 0 48 48" aria-hidden="true">' + window.bonArt({ level: 2, point: look, look: [look, 0], still: true }) + '</svg></div>';
       }
-      var BON = mpx(54);
-      // bon points: it sits beside the mark, draws one loop round it (its own sand on an ink keyline), and a dark label says what to do
+      var BON = mpx(62);
+      // bon points: it sits beside the mark, draws one loop round it (sand on an ink keyline) and says what to do in a white bubble over its head
       function myPoint(id) {
         return '<div class="my-pt" id="' + id + '"><svg class="lp" aria-hidden="true"><path class="k"/><path class="s"/></svg>' + myBon('', 1).replace('<div class="my-bon"', '<div class="my-bon"') +
-          '<div class="my-tip"><span class="tx"></span><kbd class="my-key dk"></kbd></div><div class="my-note"><b></b><span class="gi"></span></div></div>';
+          '<div class="my-tip"><span class="tx"></span><kbd class="my-key"></kbd></div><div class="my-note"><b></b><span class="gi"></span></div></div>';
       }
       // the loop bon draws round r (x, y, w, h): a stadium a few px off the mark, from bon's side, once round and a little past, like a pen
       function myLoopPath2(r, side) {
@@ -4153,33 +4259,37 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         return 'M' + f(x + w - e) + ' ' + f(y + h / 2 + q * .55) + ' A' + f(q) + ' ' + f(q) + ' 0 0 0 ' + f(x + w - q) + ' ' + f(y) + ' L' + f(x + q) + ' ' + f(y - e * .4) +
           ' A' + f(q) + ' ' + f(q + e * .4) + ' 0 0 0 ' + f(x + q) + ' ' + f(y + h) + ' L' + f(x + w - q) + ' ' + f(y + h + e * .3) + ' A' + f(q + e) + ' ' + f(q) + ' 0 0 0 ' + f(x + w + e * .3) + ' ' + f(y + h / 2 - q * .2) + ' Q' + f(x + w + e * .2) + ' ' + f(y + e) + ' ' + f(x + w - q * 1.1) + ' ' + f(y + e * .6);
       }
+      // its bubble: over its head, kept on the 600 px stage
+      function mySayAt(el, bx, by, t) {
+        var w = el.offsetWidth, h = el.offsetHeight;
+        sS(el, 'left:' + Math.max(mpx(6), Math.min(bx + BON / 2 - w / 2, 600 - w - mpx(6))).toFixed(1) + 'px;top:' + (by + BON * .06 - h).toFixed(1) + 'px;opacity:' + t.toFixed(3));
+      }
       // p 0..1: bon arrives (0-.3), draws its loop (.3-.75), the label comes up (.75-1). p back to 0 takes it all off.
       function myPointAt(el, r, o, p) {
         p = clamp(p); var side = o.side || 'l', bon = $('.my-bon', el), tip = $('.my-tip', el), note = $('.my-note', el), lp = $('.lp', el);
         on(el, p > 0, 'on');
-        var cy = r[1] + r[3] / 2, bx = side === 'l' ? r[0] - mpx(4) - mpx(24) - BON : r[0] + r[2] + mpx(4) + mpx(10), by = cy - BON / 2 - mpx(3);
+        var cy = r[1] + r[3] / 2, bx = side === 'l' ? r[0] - mpx(4) - mpx(12) - BON : r[0] + r[2] + mpx(4) + mpx(12), by = cy - BON * .68;
         var a = fsEase(clamp(p / .3));
         sS(bon, 'left:' + bx.toFixed(1) + 'px;top:' + (by - (1 - a) * mpx(18)).toFixed(1) + 'px;opacity:' + a.toFixed(3));
         if ((el._side || 'l') !== side) { el._side = side; bon.outerHTML = myBon('', side === 'l' ? 1 : -1); bon = $('.my-bon', el); sS(bon, 'left:' + bx.toFixed(1) + 'px;top:' + (by - (1 - a) * mpx(18)).toFixed(1) + 'px;opacity:' + a.toFixed(3)); }
-        var k = r.join(',') + side; if (lp._k !== k) { lp._k = k; var hx = bx + BON * (side === 'l' ? .92 : .08), hy = by + BON * .62, d = 'M' + hx.toFixed(1) + ' ' + hy.toFixed(1) + myLoopPath2(r, side).replace(/^M/, ' L'); $$('path', lp).forEach(function (pp) { pp.setAttribute('d', d); pp.setAttribute('pathLength', '1'); }); }
+        var k = r.join(',') + side; if (lp._k !== k) { lp._k = k; var d = myLoopPath2(r, side); $$('path', lp).forEach(function (pp) { pp.setAttribute('d', d); pp.setAttribute('pathLength', '1'); }); }
         var dr = clamp((p - .3) / .45); $$('path', lp).forEach(function (pp) { pp.style.strokeDasharray = '1 1'; pp.style.strokeDashoffset = (1 - fsEase(dr)).toFixed(4); });
         lp.style.opacity = dr > 0 ? 1 : 0;
         // o.out 0..1 fades the label (and note) back out while bon and its loop stay, e.g. once the spot is clicked
         var t = clamp((p - .75) / .25) * (1 - clamp(o.out || 0));
         if (o.note) {
           on(tip, false); on(note, true); sT($('b', note), o.note); sT($('.gi', note), o.btn || 'Got it');
-          sS(note, 'left:' + (side === 'l' ? r[0] + r[2] + mpx(10) : bx + BON + mpx(5)).toFixed(1) + 'px;top:' + (cy - mpx(9)).toFixed(1) + 'px;opacity:' + t.toFixed(3));
+          mySayAt(note, bx, by, t);
         } else {
           on(note, false); on(tip, true); sT($('.tx', tip), o.label || ''); var kb = $('kbd', tip); sT(kb, o.key || ''); on(kb, !!o.key, 'has');
-          var tx = side === 'l' ? r[0] + r[2] + mpx(7) : r[0] - mpx(7) - tip.offsetWidth;
-          sS(tip, 'left:' + tx.toFixed(1) + 'px;top:' + (cy - mpx(18)).toFixed(1) + 'px;opacity:' + t.toFixed(3));
+          mySayAt(tip, bx, by, t);
         }
       }
       // bon with a line beside it, the way the app says bon grew
       function myToast(id) { return '<div class="my-toast" id="' + id + '">' + myBon('', 0) + '<span class="bb"><i></i><b></b></span></div>'; }
       function myToastAt(el, x, y, text, p) { p = clamp(p); sT($('.bb b', el), text); var a = fsEase(clamp(p / .5)); sS(el, 'left:' + x + 'px;top:' + (y - (1 - a) * mpx(10)).toFixed(1) + 'px;opacity:' + a.toFixed(3)); on(el, p > 0, 'on'); }
 
-      // ---------- the ⌥Space launcher (features/launcher, 640 wide, a fifth of the way down) ----------
+      // ---------- the ⌥Space launcher (640 wide, a fifth of the way down) ----------
       function myLauncher(id, o) {
         return '<section class="my-ln" id="' + id + '"><div class="in">' + logo() + '<span class="q">' + (o.q || '') + '</span><span class="ph">' + (o.ph || 'ask miyagi anything') + '</span>' + myKey('Esc') + '</div>' +
           '<div class="bd">' + (o.head ? '<p class="hd">' + o.head + '</p>' : '') + (o.rows || []).map(function (r) { return '<div class="rw"><span>' + r + '</span></div>'; }).join('') + (o.body || '') + '</div>' +
@@ -4192,7 +4302,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function callout(id, t, x) { return '<div class="fs-call" id="' + id + '"><b><span>' + logo(true) + '</span><em class="ct">' + t + '</em></b><span class="cx">' + x + '</span></div>'; }
       function setCall(el, t, x) { var a = $('.ct', el), b = $('.cx', el); if (a._h !== t || b._h !== x) { a._h = t; b._h = x; a.innerHTML = t; b.innerHTML = x; } }
       var BAR_TILES = [['q', 'Explain', 'sky'], ['diagram', 'Diagram', 'mint'], ['eye', 'Show me', 'lilac'], ['bulb', 'Hint', 'pink'], ['check', 'Check my work', 'peach']];
-      // the real app has no bottom bar since Nov 21 (features/shortcut-bar draws nothing): this is the drawer's help row, as a stand-in
+      // the real app has no bottom bar since Nov 21: this is the drawer's help row, as a stand-in
       function fsBar() {
         // six items, in the order the round-3 scenes index them: ask, Explain, Diagram, Show me, Hint, Check my work
         return '<div class="fs-bar my-hrow"><span class="it my-ask">' + logo() + 'ask miyagi' + myKey('⌥Space') + '</span>' + ['explain', 'diagram', 'show_me', 'hint'].map(function (k) { return myChip(k).replace('class="my-chip', 'class="it my-chip'); }).join('') +
@@ -4712,10 +4822,10 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         // B10 sits low in the window, so its suggestions open above it, as Sheets does near the bottom
         var cel = $('#pCel'), pop = $('#pPop'); pop.style.left = (cel.offsetLeft - 1) + 'px'; pop.style.bottom = ($('#pGd').clientHeight - cel.offsetTop + 3) + 'px';
       });
-      /* 1. ask for anything: miyagi's real Home on main (features/library/home): the ask field, the Continue card, Plans, Up next.
+      /* 1. ask for anything: miyagi's real Home on main: the ask field, the Continue card, Plans, Up next.
          A pasted YouTube link swaps the keycap for "Build lesson"; Return sends it, the window steps aside (homeModel stepAside) and the
-         island grows into the real build card (features/building/Card.tsx): the video, four phases, the meter, Stop building / Keep working.
-         Everything in the window is drawn at about 0.62 of the app's own sizes (core/theme.ts layout + type2). */
+         island grows into the real build card: the video, four phases, the meter, Stop building / Keep working.
+         Everything in the window is drawn at about 0.62 of the app's own sizes. */
       // the sidebar's icons (lucide, as the app draws them, 24 x 24 stroked)
       var AIC = {
         search: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>', home: '<path d="M3 10l9-7 9 7v10a2 2 0 0 1-2 2h-4v-7H9v7H5a2 2 0 0 1-2-2z"/>',
@@ -4729,7 +4839,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', ring: '<path d="M12 3a9 9 0 1 1-9 9" />', search2: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'
       };
       function aI(n) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + AIC[n] + '</svg>'; }
-      // the sidebar on main (features/shell/Sidebar.tsx): the brand and New, Search, the four pages; Apps; Plans; Recent; Settings and the account
+      // the sidebar on main: the brand and New, Search, the four pages; Apps; Plans; Recent; Settings and the account
       function aSide(sel) {
         var nv = function (ic, t, k, extra) { return '<span class="ms-nv' + (k === sel ? ' sel' : '') + '">' + aI(ic) + '<b>' + t + '</b>' + (extra || '') + '</span>'; };
         return '<div class="ms-side"><div class="tl3"><i></i><i></i><i></i></div><div class="ms-br"><span class="lg">' + logo() + '</span><b>miyagi</b>' + aI('pen') + '</div>' +
@@ -4767,7 +4877,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         '<div class="ms-row up"><b>Design a login screen</b><span class="tg">Auto layout</span><small>Figma · 7 steps · 25 min</small>' + aI('chev') + '</div>' +
         '<div class="ms-row up"><b>Learn git</b><span class="tg">Commits</span><small>Terminal · 6 steps · 20 min</small>' + aI('chev') + '</div>' +
         '</div></div></div></div>' +
-        // the build card: the island grown (miyagi.js myCard + myBuild, features/building/Card.tsx)
+        // the build card: the island grown
         myCard('aCard', 560, myBuild({ from: 'From YouTube', title: BG_T, meta: 'Blender Guru · 4 h 19 min', thumb: BG + 'mqdefault.jpg', phases: A_PH.map(function (p) { return p[0]; }) })));
       function cardA(u) {
         var fld = $('#aFld'), tx = $('#aTx'), pasted = u > 1.05, sent = u > 2.05;
@@ -4874,7 +4984,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         ['Node packages (7)', 'package.json lists them; none installed yet · package.json', 'Installing Node packages…', '25 added', 2.3, 4.0],
         ['Dev server', 'npm run dev serves the site on port 5173', 'VITE v8.4.0 ready in 286 ms', 'localhost:5173', 4.2, 4.95]];
       // Terminal at its default 80 x 24, under the card: the newest lines (the bottom) stay clear of it
-      // the card is Cards.tsx SetupCard (SETUP_W 428): mark + "Set up this project", the project and "n of 4 ready", 46-tall rows (a hollow
+      // the setup card, 428 wide: mark + "Set up this project", the project and "n of 4 ready", 46-tall rows (a hollow
       // gray ring when missing, a quiet tick when ready; Fix, a spinner while it runs, Checking…, or what it found), the env line, Close + Fix all
       var SU_TICK = '<svg class="tk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
       var fzS = scene('bS', 'Terminal', fsTerm('left:8px;top:64px;width:426px;height:322px', 'sam — -zsh — 80×24') +
@@ -5007,9 +5117,9 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         fzG.K = [[0, 300, 300], [1.1].concat(ft, 1), [1.5, fx, fy, 1], [2.5, fx + GFW, fy + GFH], [3.6].concat(rt, 1), [4, fx + GEX, fy + GEY, 1], [4.7, fx + GEX + GEW, fy + GEY + GEH], [5.85].concat(rr, 1), [7.3].concat(ck, 1)]; fzG.K.end = 99;
       });
       /* 5. waits for you: Blender Guru's donut course (the real video: 4:19:10, eight chapters) plays in miyagi's player, docked to the
-         right 40% of the screen the way origin/main docks it (features/player: Player.tsx, dock.ts), beside Blender. It runs to the step's
-         check, the video holds behind the player's own "Waiting for your checks" (Player.tsx Waiting), bon shows Add > Mesh > Torus, and once
-         the torus passes the island grows into the Step done card (StepPassed.tsx) and the video moves on. Blender stays the key window:
+         right 40% of the screen, beside Blender. It runs to the step's
+         check, the video holds behind the player's own "Waiting for your checks", bon shows Add > Mesh > Torus, and once
+         the torus passes the island grows into the Step done card and the video moves on. Blender stays the key window:
          the player only takes focus while hovered. */
       var VLEN = 15550, WCH = [0, 1696, 3545, 5413, 7426, 9340, 11366, 13571];   // the video's chapter marks, in seconds
       var WCAM = blCam([5.4, -6.4, 4.6], [0, 0, 0], 50, 232, 229, .66, .38);
@@ -5157,8 +5267,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         $('#cDone')._h = $('#cDone .nci').offsetHeight;
         fzC.K = [[0, 300, 330], [.8, e2[0] + e2[2] - 16, e2[1] + e2[3] / 2 + 2, 1], [3.2, e2[0] + e2[2] + 60, e2[1] + 90]]; fzC.K.end = 99;
       });
-      /* 7. helps when you're stuck: a React page whose button won't center. The real Not yet card grows out of the notch (features/cards
-         Diagnosis: Explain, Show me, Hint; no "Do it for me" on a first miss, it only comes at level 3 of the hint ladder). Its chips take clicks:
+      /* 7. helps when you're stuck: a React page whose button won't center. The real Not yet card grows out of the notch
+         (Explain, Show me, Hint; no "Do it for me" on a first miss, it only comes at level 3 of the hint ladder). Its chips take clicks:
          Explain types the why, Show me sends bon to loop the line, Hint nudges. Left alone, the cursor presses Explain and then Show me */
       var CSSRC = ['<span class="cs">.login h1</span> {', '  <span class="hv">margin</span>: <span class="hm">0</span> <span class="hm">0</span> <span class="hm">8px</span>;', '  <span class="hv">font-size</span>: <span class="hm">28px</span>;', '}', '',
         '<span class="cs">.login input</span> {', '  <span class="hv">padding</span>: <span class="hm">8px</span> <span class="hm">10px</span>;', '  <span class="hv">border</span>: <span class="hm">1px</span> <span class="hs">solid</span> <i class="csw" style="background:#ccc"></i><span class="hs">#ccc</span>;', '  <span class="hv">border-radius</span>: <span class="hm">6px</span>;', '}', '',
@@ -5378,10 +5488,10 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var v = fzQ.vg; QPT = fsRect($('#qMask'), v); var m = fsMid($('#qMask'), v);
         fzQ.K = [[0, 330, 330], [3.6, 380, 300], [4.35].concat(m, 1), [5.85].concat(m, 1), [6.6, m[0] - 40, m[1] + 30]]; fzQ.K.end = 99;
       });
-      /* 9. grows your skills: miyagi's real Skills page on main (features/skills/flat, the Path view): the goal line, Path / Map / List,
+      /* 9. grows your skills: miyagi's real Skills page on main, the Path view: the goal line, Path / Map / List,
          the flat tree (one row per track, a folded base track, the project card) and "Still to go". The passed step lands on its card:
          Grid was passed yesterday too, so today's pass masters it (MASTERY_DAYS = 2). Then the real Spaced review card
-         (features/progress/ReviewReminder.tsx) grows out of the island; Start review sends the learner back to their own code */
+         grows out of the island; Start review sends the learner back to their own code */
       // the state mark, 14 px in the app: mastered (the only green), practicing (a ring filling in ink), ready (an open ring), locked
       function kMark(st, f) {
         if (st === 'm') return '<svg class="km" viewBox="0 0 14 14" aria-hidden="true"><circle cx="7" cy="7" r="7" fill="#30d158"/><path d="M4 7.3l2.1 2.1 4-4.4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -5591,13 +5701,14 @@ sam@mac homework % <i class="tm-cur"></i></pre>
   </script>
 
   <script>
-    /* bon:start (meet bon). The drawing, colors and levels mirror the app's features/buddy (Character.tsx, palette.ts, growth.ts).
+    /* bon:start (meet bon). The drawing is bonArt, above.
+       Dec 22: bon is the bonsai, it talks in a white bubble, and its color is on its pot.
        The scenes are what its Companion does: a tour of marks one at a time ("1 of 3", Next), push to talk (it follows the pointer,
        shows what it hears, thinks), an answer beside the spot it is about, Explain or Got it, and a passed step that grows it.
-       v3 (Nov 28) brings in Michael's bon from app main: tap it and it plays (Poke.tsx / tricks.ts: hop, wiggle, twirl, and a smile),
-       the notch home panel in black fading into a pastel of bon's color with bon by Library (theme.notchGradient, notch-home),
+       v3 (Nov 28) adds play: tap it and it plays (hop, wiggle, twirl, and a smile),
+       the notch home panel in black fading into a pastel of bon's color with bon by Library,
        the living bonsai in the island (it sways while miyagi thinks, swells on a pass), the on-screen coach in any app (the step's
-       words and keys beside the loop, bon on its left, no bubble: features/annotate app-onscreen-coach), and the Progress card's words. */
+       words and keys in bon's bubble), and the Progress card's words. */
     (function () {
       var root = document.getElementById('bnRoot'); if (!root) return;
       var $ = function (id) { return document.getElementById(id); };
@@ -5608,92 +5719,37 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       var win = $('bnWin'), title = $('bnTitle'), vpb = $('bnVpb'), addEl = $('bnAdd'), menu = $('bnMenu'), torEl = $('bnTor'), torus = $('bnTorus');
       var coachEl = $('bnCoach'), coachT = $('bnCoachT'), coachK = $('bnCoachK');
       var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var INK = '#141414', GLINT = '#fff', PAD = '#30D158', BARK = '#A07A5C', PINK = '#F9C5D5', PINKD = '#F4A7BF';
+      // its color: the pot, and what it draws. Sand, the one it comes in, keeps the logo's clay pot.
       var SKINS = [
-        { id: 'sand', body: '#E9DFC6', leaf: '#F6F6F3', blush: PINKD },
-        { id: 'butter', body: '#F6DE8E', leaf: '#FBEDBE', blush: PINKD },
-        { id: 'peach', body: '#FFC4A3', leaf: '#FBD5BE', blush: PINKD },
-        { id: 'pink', body: PINKD, leaf: PINK, blush: '#E98BA8' },
-        { id: 'lilac', body: '#D9D2FF', leaf: '#ECE8FF', blush: PINK },
-        { id: 'sky', body: '#9CCFF2', leaf: '#C5E4F9', blush: PINK },
-        { id: 'mint', body: '#96E4C8', leaf: '#BFE6DA', blush: PINK }
+        { id: 'clay', body: '#E9DFC6', pot: '#C2694A' },
+        { id: 'butter', body: '#F6DE8E' },
+        { id: 'peach', body: '#FFC4A3' },
+        { id: 'pink', body: '#F4A7BF' },
+        { id: 'lilac', body: '#D9D2FF' },
+        { id: 'sky', body: '#9CCFF2' },
+        { id: 'mint', body: '#96E4C8' }
       ];
       var LEVELS = [['Seed', 0], ['Sprout', 3], ['Shoot', 8], ['Sapling', 15], ['Budding', 25], ['In bloom', 40], ['Young tree', 60], ['Bonsai', 90]];
 
-      // ---- the drawing (Character.tsx, sprout)
-      var LEAVES = { calm: [0, 0], happy: [14, 14], curious: [-14, 6], thinking: [22, -6], listening: [-24, -24] };
-      var ROUND = 'M24 12.6 C33.6 12.6 40.4 19.6 40.4 29.4 C40.4 37.8 33.8 43.2 24 43.2 C14.2 43.2 7.6 37.8 7.6 29.4 C7.6 19.6 14.4 12.6 24 12.6 Z';
-      var TRUNK = 'M24 14 C21.6 10.4 26.8 7.4 24.4 3.4 C23.2 1 24.4 -1.4 24 -3.2';
-      var STEM_TOP = [8.2, 8.2, 4.4, 3.2, 3.2, 2.6, 3.8, -3.2];
-      function leafD(side, ax, ay, s) { return 'M' + ax + ' ' + ay + ' C' + (ax + 4.4 * s * side) + ' ' + (ay + s) + ' ' + (ax + 8.6 * s * side) + ' ' + (ay - 1.2 * s) + ' ' + (ax + 9.8 * s * side) + ' ' + (ay - 5.4 * s) + ' C' + (ax + 5.2 * s * side) + ' ' + (ay - 7 * s) + ' ' + (ax + s * side) + ' ' + (ay - 4.8 * s) + ' ' + ax + ' ' + ay + ' Z'; }
-      function upD(ax, ay, s) { return 'M' + ax + ' ' + ay + ' C' + (ax - 3.4 * s) + ' ' + (ay - 2.2 * s) + ' ' + (ax - 3.1 * s) + ' ' + (ay - 6.6 * s) + ' ' + ax + ' ' + (ay - 9.4 * s) + ' C' + (ax + 3.1 * s) + ' ' + (ay - 6.6 * s) + ' ' + (ax + 3.4 * s) + ' ' + (ay - 2.2 * s) + ' ' + ax + ' ' + ay + ' Z'; }
-      function padD(cx, by, w, h) { return 'M' + (cx - w / 2) + ' ' + by + ' a' + (w * .22) + ' ' + (h * .5) + ' 0 0 1 ' + (w * .2) + ' ' + (-h * .62) + ' a' + (w * .3) + ' ' + (h * .55) + ' 0 0 1 ' + (w * .6) + ' 0 a' + (w * .22) + ' ' + (h * .5) + ' 0 0 1 ' + (w * .2) + ' ' + (h * .62) + ' Z'; }
-      function line(d, col, w) { return '<path d="' + d + '" fill="none" stroke="' + col + '" stroke-width="' + w + '" stroke-linecap="round"/>'; }
-
-      function top(level, mood, sk) {
-        var t = LEAVES[mood] || LEAVES.calm, tree = level >= 7, leaf = tree ? PAD : sk.leaf, wood = tree ? BARK : sk.leaf;
-        var stem = level === 8 ? TRUNK : 'M24 14 L24 ' + STEM_TOP[level - 1], wide = tree ? 2.4 : 1.5;
-        function part(d, cls) { return '<path' + (cls || '') + ' d="' + d + '" fill="' + leaf + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>'; }
-        var low = level <= 2 ? { y: 8.6, s: 1 } : level === 3 ? { y: 9.4, s: 1 } : level <= 6 ? { y: 9.8, s: 1 } : { y: 10.4, s: .84 };
-        var flap = function (fl) { return ' class="bn-lf" style="transform-origin:24px ' + low.y + 'px;--fl:' + fl + 'deg"'; };
-        var h = line(stem, INK, 3.4 + wide) + line(stem, wood, wide);
-        if (level === 8) {
-          ['M23 10.8 L18.4 9', 'M25.8 6.4 L30.2 5'].forEach(function (d) { h += line(d, INK, 4.8) + line(d, wood, 1.4); });
-          h += part(padD(16.6, 9.2, 11, 5.6)) + part(padD(31.6, 5.2, 11, 5.6)) + part(padD(24.2, -2.4, 14, 7));
-        }
-        if (level >= 2 && level <= 7) h += '<g transform="rotate(' + (-t[0]) + ' 24 ' + low.y + ')">' + part(leafD(-1, 24, low.y, low.s), flap(18)) + '</g>';
-        if (level <= 7) h += '<g transform="rotate(' + t[1] + ' 24 ' + low.y + ')">' + part(leafD(1, 24, low.y, low.s), flap(-18)) + '</g>';
-        if (level === 3) h += part(upD(24, 4.8, .84));
-        if (level >= 4 && level <= 6) h += part(leafD(-1, 24, 3.8, .72)) + part(leafD(1, 24, 3.8, .72));
-        if (level === 5) h += '<circle cx="24" cy="0.6" r="2.8" fill="' + PINKD + '" stroke="' + INK + '" stroke-width="1.7"/>';
-        if (level === 6) {
-          for (var k = 0; k < 5; k++) { var a = (-90 + k * 72) * Math.PI / 180; h += '<circle cx="' + (24 + 3.1 * Math.cos(a)).toFixed(2) + '" cy="' + (-.8 + 3.1 * Math.sin(a)).toFixed(2) + '" r="2.4" fill="' + PINK + '" stroke="' + INK + '" stroke-width="1.3"/>'; }
-          h += '<circle cx="24" cy="-0.8" r="1.7" fill="' + PINKD + '" stroke="' + INK + '" stroke-width="1.1"/>';
-        }
-        if (level === 7) h += part(padD(24, 4.6, 17, 8.6));
-        return '<g class="bn-top">' + h + '</g>';
-      }
-      function eye(x, mood) {
-        var h;
-        if (mood === 'happy') h = '<path d="M-2.7 1.2 Q0 -3.2 2.7 1.2" fill="none" stroke="' + INK + '" stroke-width="1.8" stroke-linecap="round"/>';
-        else {
-          var wide = mood === 'curious' || mood === 'listening', rx = wide ? 2.7 : 2.3, ry = wide ? 3.6 : mood === 'thinking' ? 2.6 : 3.1;
-          h = '<g class="bn-eye"><ellipse rx="' + rx + '" ry="' + ry + '" fill="' + INK + '"/><circle cx=".9" cy="-1.2" r="' + (wide ? 1 : .8) + '" fill="' + GLINT + '"/></g>';
-        }
-        return '<g transform="translate(' + x + ' 27.2)">' + h + '</g>';
-      }
-      function mouth(mood, talking) {
-        var h;
-        if (talking) h = '<ellipse class="bn-talk" rx="1.9" ry="2.1" fill="' + INK + '"/>';
-        else if (mood === 'happy') h = '<path d="M-3.1 -0.9 Q0 4.2 3.1 -0.9 Z" fill="' + INK + '" stroke="' + INK + '" stroke-width="1" stroke-linejoin="round"/>';
-        else if (mood === 'curious' || mood === 'listening') h = '<ellipse rx="1.25" ry="1.5" fill="' + INK + '"/>';
-        else if (mood === 'thinking') h = '<path d="M-1.6 0.3 L1.9 -0.2" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>';
-        else h = '<path d="M-2.4 -0.4 Q0 2.2 2.4 -0.4" fill="none" stroke="' + INK + '" stroke-width="1.6" stroke-linecap="round"/>';
-        return '<g transform="translate(24 33.2)">' + h + '</g>';
-      }
-      function bonSVG(level, sk, mood, point, talking) {
-        mood = mood || 'calm';
-        var h = '';
-        if (point) h += '<ellipse cx="' + (24 + point * 19) + '" cy="29.5" rx="5.4" ry="3" fill="' + sk.body + '" stroke="' + INK + '" stroke-width="1.7" transform="rotate(' + (point * -20) + ' ' + (24 + point * 15) + ' 30)"/>';
-        h += top(level, mood, sk) + '<path d="' + ROUND + '" fill="' + sk.body + '" stroke="' + INK + '" stroke-width="1.7" stroke-linejoin="round"/>';
-        h += '<g class="bn-face"><ellipse cx="14.6" cy="31.8" rx="2.5" ry="1.5" fill="' + sk.blush + '"/><ellipse cx="33.4" cy="31.8" rx="2.5" ry="1.5" fill="' + sk.blush + '"/>' + eye(18.4, mood) + eye(29.6, mood) + mouth(mood, talking);
-        return '<svg viewBox="0 -8 48 56" xmlns="http://www.w3.org/2000/svg">' + h + '</g></svg>';
+      // ---- the drawing (window.bonArt, above "see it work")
+      function bonSVG(level, sk, mood, point, talking, still, aim) {
+        return '<svg viewBox="0 -8 48 56" xmlns="http://www.w3.org/2000/svg">' + window.bonArt({ level: level, pot: sk.pot || sk.body, mood: mood, point: point, talk: talking, still: still, aim: aim }) + '</svg>';
       }
 
       // ---- bon's state
-      var skin = SKINS[0], steps = 5, st = { mood: 'calm', point: 0, talk: false }, look = [0, 0], bigLook = [0, 0], pos = { x: 0, y: 0 };
+      var skin = SKINS[0], steps = 5, st = { mood: 'calm', point: 0, aim: 0, talk: false }, look = [0, 0], bigLook = [0, 0], pos = { x: 0, y: 0 };
       var bigMood = 'calm', miniMood = 'calm';
       var miniTr = document.createElement('span'); miniTr.className = 'bn-tr'; mini.appendChild(miniTr);
       function levelFor(n) { var l = 1; LEVELS.forEach(function (v, i) { if (n >= v[1]) l = i + 1; }); return l; }
-      function drawChar() { hop.innerHTML = bonSVG(levelFor(steps), skin, st.mood, st.point, st.talk); setLook(); }
+      function drawChar() { hop.innerHTML = bonSVG(levelFor(steps), skin, st.mood, st.point, st.talk, false, st.aim); setLook(); }
       function drawBig() { bigTr.innerHTML = bonSVG(levelFor(steps), skin, bigMood, 0, false); setLook(); }
       function drawMini() { miniTr.innerHTML = bonSVG(levelFor(steps), skin, miniMood, 0, false); }
       function drawAll() { drawChar(); drawBig(); drawMini(); }
       function set(o) { var ch = false; for (var k in o) if (st[k] !== o[k]) { st[k] = o[k]; ch = true; } if (ch) drawChar(); }
-      function faceTo(el, l) { var f = el.querySelector('.bn-face'); if (f) f.style.transform = 'translate(' + (l[0] * 2.6).toFixed(2) + 'px,' + (l[1] * 1.7).toFixed(2) + 'px)'; }
+      function faceTo(el, l) { var f = el.querySelector('.bn-face'); if (f) f.style.transform = 'translate(' + (l[0] * 2.4).toFixed(2) + 'px,' + (l[1] * 1.1).toFixed(2) + 'px)'; }
       function setLook() { faceTo(hop, st.mood === 'thinking' ? [-.55, -.85] : look); faceTo(bigTr, bigLook); }
 
-      // ---- tap bon and it plays (Michael's Poke.tsx: hop, wiggle, twirl in turn, 0.72 s from its feet, smiling)
+      // ---- tap bon and it plays (hop, wiggle, twirl in turn, 0.72 s from its feet, smiling)
       var TRICKS = ['hop', 'wiggle', 'twirl'], TRICK_MS = 720;
       function poke(el, n, mood) {
         el.removeAttribute('data-trick'); void el.offsetWidth; el.setAttribute('data-trick', TRICKS[n % TRICKS.length]);
@@ -5712,6 +5768,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       mini.addEventListener('mousedown', function (e) { e.preventDefault(); });
       mini.addEventListener('click', pokeMini);
       function S() { return chr.offsetWidth; }
+      var ARM = .73; // how far down its box its arms are: level with what it points at
+      function headTop() { return pos.y + S() * [.27, .23, .16, .16, .16, .16, .14, .05][levelFor(steps) - 1]; }
       function place(x, y) { pos = { x: x, y: y }; chr.style.transform = 'translate(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px)'; if (sayOff) { say.style.left = (x + sayOff[0]).toFixed(1) + 'px'; say.style.top = (y + sayOff[1]).toFixed(1) + 'px'; } }
       function bounce() { if (reduce) return; hop.classList.remove('hop'); void hop.offsetWidth; hop.classList.add('hop'); }
 
@@ -5739,7 +5797,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         [].forEach.call(root.querySelectorAll('.typing'), function (e) { e.classList.remove('typing'); });
       }
 
-      // ---- flying, on an arc that grows with the distance (trip.ts: 0.46 to 1.05 s)
+      // ---- flying, on an arc that grows with the distance (0.46 to 1.05 s)
       function fly(to, my) {
         return new Promise(function (res) {
           cancelAnimationFrame(flyRaf);
@@ -5803,9 +5861,14 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function hideSay() { say.classList.remove('on', 'act'); sayOff = null; }
       function putSay() {
         var s = S(), W = tile.clientWidth, H = tile.clientHeight, x, y;
-        say.style.width = ''; say.style.minHeight = ''; say.style.maxWidth = '';
-        var room = W - (pos.x + s + 6) - 8;
-        if (room >= 170) { say.style.maxWidth = Math.min(240, room) + 'px'; x = pos.x + s + 4; y = pos.y + s * .52 - say.offsetHeight / 2; }
+        say.style.width = ''; say.style.minHeight = ''; say.style.maxWidth = ''; say.style.left = '0px'; // measured from the left edge, so it isn't squeezed at the right one
+        var room = W - (pos.x + s + 6) - 8, over = Math.min(240, W - pos.x - 8);
+        if (over >= 170) say.style.maxWidth = over + 'px';
+        if (over >= 170 && pos.x > codeEnd() && headTop() - 5 - say.offsetHeight >= 36) {
+          // over its head, as in the app; it starts at bon's left edge, and only clear of the code
+          x = Math.max(pos.x, Math.min(pos.x + s / 2 - say.offsetWidth / 2, W - say.offsetWidth - 8)); y = headTop() - 5 - say.offsetHeight;
+        }
+        else if (room >= 170) { say.style.maxWidth = Math.min(240, room) + 'px'; x = pos.x + s + 4; y = pos.y + s * .52 - say.offsetHeight / 2; }
         else {
           x = Math.min(Math.max(8, pos.x + s / 2 - say.offsetWidth / 2), W - say.offsetWidth - 8); y = pos.y + s + 2;
           if (y + say.offsetHeight > H - 6) y = pos.y + s * .15 - say.offsetHeight;
@@ -5863,7 +5926,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       }
 
       // ---- the island opened: the notch home panel. Slanted sides, black at the top fading into a pastel of bon's color
-      // (theme.notchGradient: bon's color mixed 35% toward white, clear down to 35%, then eased up to 0.30 at the bottom edge).
+      // (bon's color mixed 35% toward white, clear down to 35%, then eased up to 0.30 at the bottom edge).
       function tint() {
         var n = parseInt(skin.body.slice(1), 16), c = [(n >> 16) & 255, (n >> 8) & 255, n & 255].map(function (v) { return Math.round(v + (255 - v) * .35); });
         var col = 'rgb(' + c.join(',') + ')';
@@ -5946,36 +6009,36 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var b = box(el), s = S(), W = tile.clientWidth;
         var end = kind === 'term' ? Math.max(box(tl[0]).r, box(tl[1]).r, box(dollar).r) : codeEnd();
         hideSay(); unring(); set({ point: 0 });
-        return fly({ x: Math.min(end + 16, W - s - 6), y: b.cy - s * .64 }, my).then(function (ok) {
+        return fly({ x: Math.min(end + 16, W - s - 6), y: b.cy - s * ARM }, my).then(function (ok) {
           if (!ok) return false;
-          set({ point: -1 });
+          set({ point: -1, aim: 0 });
           if (kind === 'tok') ring(b, 5, 3); else if (kind === 'term') ring(b, 8, -1); else ring(b, 7, -2);
           return sleep(380, my);
         });
       }
       function goHome(my) { hideSay(); unring(); coachOff(); set({ point: 0, mood: 'calm' }); var h = home(); return fly(h, my); }
 
-      // ---- in any app: the on-screen coach. bon sits on the LEFT of the mark and says nothing; the step's words and its keys
-      // sit right of the loop (Michael: the text box has the right, never over the target, the loop or bon).
+      // ---- in any app: the on-screen coach. bon sits on the LEFT of the mark; the step's words and its keys
+      // are in its white bubble (never over the target or the loop).
       function goLeft(el, my, under) {
         var b = box(el), s = S();
         hideSay(); unring(); coachOff(); set({ point: 0 });
         // in a menu bar the left is taken by the other menus: bon sits just under the mark, a little to its left
-        var to = under ? { x: Math.max(4, b.x - s * .62), y: b.b + 6 } : { x: Math.max(4, b.x - s - 14), y: b.cy - s * .64 };
+        var to = under ? { x: Math.max(4, b.x - s * .62), y: b.b + 6 } : { x: Math.max(4, b.x - s - 14), y: b.cy - s * ARM };
         return fly(to, my).then(function (ok) {
           if (!ok) return false;
-          set({ point: 1 }); ring(b, 6, 2);
+          set({ point: 1, aim: under ? -48 : 0 }); ring(b, 6, 2);
           return sleep(380, my);
         });
       }
-      function coachAt(el, text, key) {
+      function coachAt(el, text, key, under) {
         var b = box(el), W = tile.clientWidth;
         coachT.textContent = text; coachK.textContent = key || '';
-        var x = b.r + 18, y = b.cy - coachEl.offsetHeight / 2;
+        // over bon's head, as in the app; when bon is under the mark, beside its head instead, so the mark stays clear
+        var x = under ? pos.x + S() + 6 : Math.max(6, pos.x + S() / 2 - coachEl.offsetWidth / 2), y = under ? pos.y + S() * .3 : headTop() - 6 - coachEl.offsetHeight;
         if (x + coachEl.offsetWidth > W - 6) {
-          // no room on the right (a phone): under the mark, and under bon too when bon sits there
-          x = Math.max(6, Math.min(b.x, W - coachEl.offsetWidth - 6)); y = b.b + 10;
-          var s = S(); if (x < pos.x + s && x + coachEl.offsetWidth > pos.x && y < pos.y + s) y = pos.y + s + 6;
+          // no room beside it (a phone): under bon
+          x = Math.max(6, W - coachEl.offsetWidth - 6); y = pos.y + S() + 6;
         }
         coachEl.style.left = x.toFixed(1) + 'px'; coachEl.style.top = y.toFixed(1) + 'px'; coachEl.classList.add('on');
       }
@@ -6026,7 +6089,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           .then(function (ok) {
             if (!ok) return false;
             follow(my);
-            content('', '<span class="bars" style="color:' + skin.body + '"><i></i><i></i><i></i><i></i></span><span class="heard"></span>');
+            content('', '<span class="bars"><i></i><i></i><i></i><i></i></span><span class="heard"></span>');
             sayT.querySelector('.heard').textContent = 'why 784?'; putSay(); sayT.querySelector('.heard').textContent = ''; say.classList.add('on');
             return Promise.all([moveCur({ x: t.x + t.w * .6, y: t.b - 2 }, 1500, my), sleep(350, my).then(function (ok) { return ok && typeInto(sayT.querySelector('.heard'), 'why 784?', 70, my); })]);
           })
@@ -6091,7 +6154,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var v = box(vpb); curAt(v.r - 60, v.b - 40); cur.classList.add('on');
         return sleep(500, my)
           .then(function (ok) { return ok && goLeft(addEl, my, true); })
-          .then(function (ok) { if (!ok) return false; coachAt(addEl, 'add a torus from the Add menu', '⇧A'); return sleep(1300, my); })
+          .then(function (ok) { if (!ok) return false; coachAt(addEl, 'add a torus from the Add menu', '⇧A', true); return sleep(1300, my); })
           .then(function (ok) { return ok && moveCur(mid(addEl), 1100, my); })
           .then(function (ok) {
             if (!ok) return false;
@@ -6150,14 +6213,14 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       // ---- its color
       var picks = $('bnPicks');
       SKINS.forEach(function (s, i) {
-        var b = document.createElement('button'); b.type = 'button'; b.className = 'bn-pick'; b.style.background = s.body;
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'bn-pick'; b.style.background = s.pot || s.body;
         b.setAttribute('role', 'radio'); b.setAttribute('aria-label', s.id); b.setAttribute('aria-checked', i === 0 ? 'true' : 'false');
         b.addEventListener('click', function () {
           skin = s;
           [].forEach.call(picks.children, function (c) { c.setAttribute('aria-checked', c === b ? 'true' : 'false'); });
           paths[1].style.stroke = s.body;
           [].forEach.call(root.querySelectorAll('.bn-num'), function (n) { n.style.background = s.body; });
-          [].forEach.call(root.querySelectorAll('.bars'), function (n) { n.style.color = s.body; });
+
           if (islI.className === 'on' && islI.querySelector('.bars')) islI.style.color = s.body;
           drawAll(); drawLad(); tint(); bounce(); openHome(1800);
         });
@@ -6175,7 +6238,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function drawLad() {
         var L = levelFor(steps);
         [].forEach.call(lad.children, function (b, i) {
-          b.innerHTML = bonSVG(i + 1, skin, 'calm', 0).replace('class="bn-eye"', '').replace(/ class="bn-lf"/g, '') + (i + 1);
+          b.innerHTML = bonSVG(i + 1, skin, 'calm', 0, false, true) + (i + 1);
           b.className = 'bn-lv' + (i + 1 === L ? ' on' : i + 1 > L ? ' off' : '');
         });
         var here = LEVELS[L - 1], next = LEVELS[L];
