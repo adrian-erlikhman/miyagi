@@ -1,6 +1,6 @@
 # miyagi privacy policy
 
-**beta** · last updated Nov 29, 2026
+**beta** · last updated Dec 24, 2026
 
 This policy covers the beta of miyagi. It may change before our public launch, and when it does, the date above will change too.
 
@@ -124,10 +124,11 @@ Your sign-in session and your install token, which are encrypted. Your settings 
 | Loops | Your email address and the page you joined from, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
 | YouTube (Google) | Your IP address, your searches and the videos you watch | Plays videos and finds tutorials | Under Google's Privacy Policy |
 | GitHub | Your IP address, and your searches when miyagi looks for tutorials | Update checks, downloads and finding tutorials | Under GitHub's Privacy Statement |
+| Amazon Web Services | Your IP address, when you download miyagi from this website | Hosts the Mac download | Under AWS's Privacy Notice |
 | DuckDuckGo and arXiv | Your IP address and your searches | Finding tutorials | Under their own privacy policies |
 | Microsoft | Your IP address | VS Code extensions during setup | Under Microsoft's privacy terms |
 
-Anthropic, Supabase, Render and Loops handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
+Anthropic, Supabase, Render, Loops and Amazon Web Services handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
 
 ## What we don't do
 
@@ -196,7 +197,7 @@ The website sets no cookies and has no analytics, ads or trackers. If you enter 
 
 **The waitlist.** If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
 
-The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. This page and the terms page load nothing from other servers.
+The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). The Mac download comes from Amazon Web Services. This page and the terms page load nothing from other servers.
 
 ## Changes
 
