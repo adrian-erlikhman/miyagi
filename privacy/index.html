@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://us-assets.i.posthog.com; connect-src https://us.i.posthog.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>miyagi privacy policy</title>
   <meta name="description" content="What the miyagi beta sees, where it goes, and how to delete it.">
@@ -86,16 +86,17 @@
       body { background: #fff; }
     }
   </style>
+  <script src="/count.js" defer></script>
 </head>
 <body>
-  <!-- Built from /privacy.md (the review copy, same text). No scripts, and nothing loads from another host. -->
+  <!-- Built from /privacy.md (the review copy, same text). The only script is /count.js, which counts the visit. -->
   <header class="top">
     <a class="lg" href="/" aria-label="miyagi home"><svg viewBox="0 0 100 100" aria-hidden="true"><g fill="#b5603f"><rect x="18" y="73" width="64" height="6" rx="2"/><path d="M22 79H78L74 89H26Z"/></g><g fill="#5a4433"><path d="M47 72C45 60 52 52 50 40C49 34 46 30 44 27L50 24C54 30 57 36 57 43C58 54 51 61 54 72Z"/></g><g fill="#1f9b45"><circle cx="48" cy="22" r="11"/><circle cx="30" cy="40" r="9"/><circle cx="70" cy="34" r="10"/></g></svg>miyagi</a>
     <a class="back" href="/">back to miyagi.study</a>
   </header>
   <main class="doc">
     <h1>miyagi privacy policy</h1>
-    <p class="meta"><span class="beta">beta</span><span>last updated Nov 29, 2026</span></p>
+    <p class="meta"><span class="beta">beta</span><span>last updated Dec 24, 2026</span></p>
     <p>This policy covers the beta of miyagi. It may change before our public launch, and when it does, the date above will change too.</p>
     <h2 id="who-we-are">Who we are</h2>
     <p>miyagi is made by the miyagi team. Write to us at <a href="mailto:support@miyagi.study">support@miyagi.study</a> about anything in this policy.</p>
@@ -199,13 +200,14 @@
         <tr><td data-label="Who">Supabase</td><td data-label="What they get">Your Google name, email address and basic profile, and a record of your sign-ins</td><td data-label="Why">Sign-in</td><td data-label="How long">Until you delete your account</td></tr>
         <tr><td data-label="Who">Render</td><td data-label="What they get">What passes through our server, while it passes, and our server's stored counts and logs</td><td data-label="Why">Hosts our server</td><td data-label="How long">Stored data until it's deleted; logs under Render's log retention</td></tr>
         <tr><td data-label="Who">Loops</td><td data-label="What they get">Your email address and the page you joined from, if you join the waitlist on this website</td><td data-label="Why">Our mailing list</td><td data-label="How long">Until you ask us to delete it</td></tr>
+        <tr><td data-label="Who">PostHog</td><td data-label="What they get">The pages you open on this website, the site you came from, your browser, system and device type, clicks on the download button, and your IP address</td><td data-label="Why">To count visits and downloads on this website</td><td data-label="How long">1 year</td></tr>
         <tr><td data-label="Who">YouTube (Google)</td><td data-label="What they get">Your IP address, your searches and the videos you watch</td><td data-label="Why">Plays videos and finds tutorials</td><td data-label="How long">Under Google's Privacy Policy</td></tr>
         <tr><td data-label="Who">GitHub</td><td data-label="What they get">Your IP address, and your searches when miyagi looks for tutorials</td><td data-label="Why">Update checks, downloads and finding tutorials</td><td data-label="How long">Under GitHub's Privacy Statement</td></tr>
         <tr><td data-label="Who">DuckDuckGo and arXiv</td><td data-label="What they get">Your IP address and your searches</td><td data-label="Why">Finding tutorials</td><td data-label="How long">Under their own privacy policies</td></tr>
         <tr><td data-label="Who">Microsoft</td><td data-label="What they get">Your IP address</td><td data-label="Why">VS Code extensions during setup</td><td data-label="How long">Under Microsoft's privacy terms</td></tr>
       </tbody>
     </table>
-    <p>Anthropic, Supabase, Render and Loops handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.</p>
+    <p>Anthropic, Supabase, Render, Loops and PostHog handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.</p>
     <h2 id="what-we-don-t-do">What we don't do</h2>
     <ul>
       <li>We don't sell your data or share it for advertising. Nothing in miyagi tracks you across other sites or apps. Because we don't track you, we don't change anything when your browser or system sends a Do Not Track or Global Privacy Control signal.</li>
@@ -255,9 +257,10 @@
     <h2 id="security">Security</h2>
     <p>Secrets on your Mac (your sign-in session and your install token) are encrypted with macOS's secure storage. The app talks to our server over HTTPS. Our server stores only a fingerprint of your install token, not the token itself, and it doesn't store your screenshots, code or answers. No system is perfectly secure. If a breach affects your personal information, we'll tell you as the law requires.</p>
     <h2 id="the-miyagi-study-website">The miyagi.study website</h2>
-    <p>The website sets no cookies and has no analytics, ads or trackers. If you enter a download code, your browser remembers it for this site until you clear the site's data.</p>
+    <p>The website sets no cookies and has no ads. If you enter a download code, your browser remembers it for this site until you clear the site's data.</p>
+    <p><strong>Counting visits.</strong> We count visits and clicks on the download button with PostHog, an analytics service. For each page you open, PostHog gets the page's address, the site you came from, any campaign name in the link, and your browser, system and device type. It also sees your IP address, as any server you connect to does. We never send it anything you type, such as your email address or a download code. It keeps nothing in your browser, so it can't recognize you when you come back. If you block PostHog, the site works the same.</p>
     <p><strong>The waitlist.</strong> If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email <a href="mailto:support@miyagi.study">support@miyagi.study</a>.</p>
-    <p>The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. This page and the terms page load nothing from other servers.</p>
+    <p>The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. Every page also loads PostHog's counting code from PostHog's servers.</p>
     <h2 id="changes">Changes</h2>
     <p>If this policy changes, we'll update the date at the top. If a change would let us use your data in a new way, we'll ask you first, and it won't apply to data we collected before.</p>
     <h2 id="contact">Contact</h2>

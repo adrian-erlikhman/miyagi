@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' https://us-assets.i.posthog.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://us.i.posthog.com; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>install miyagi on your mac · help</title>
   <meta name="description" content="how to install miyagi on a mac, step by step: open the dmg, drag to applications, allow screen recording and accessibility, add the vs code companion, and what to do when something is off.">
@@ -25,6 +25,7 @@
   <link rel="preload" href="/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className='js'</script>
   <script src="/help/help.js" defer></script>
+  <script src="/count.js" defer></script>
   <style>
     @font-face {
       font-family: "Google Sans Flex";

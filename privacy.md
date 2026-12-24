@@ -1,6 +1,6 @@
 # miyagi privacy policy
 
-**beta** · last updated Nov 29, 2026
+**beta** · last updated Dec 24, 2026
 
 This policy covers the beta of miyagi. It may change before our public launch, and when it does, the date above will change too.
 
@@ -122,12 +122,13 @@ Your sign-in session and your install token, which are encrypted. Your settings 
 | Supabase | Your Google name, email address and basic profile, and a record of your sign-ins | Sign-in | Until you delete your account |
 | Render | What passes through our server, while it passes, and our server's stored counts and logs | Hosts our server | Stored data until it's deleted; logs under Render's log retention |
 | Loops | Your email address and the page you joined from, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
+| PostHog | The pages you open on this website, the site you came from, your browser, system and device type, clicks on the download button, and your IP address | To count visits and downloads on this website | 1 year |
 | YouTube (Google) | Your IP address, your searches and the videos you watch | Plays videos and finds tutorials | Under Google's Privacy Policy |
 | GitHub | Your IP address, and your searches when miyagi looks for tutorials | Update checks, downloads and finding tutorials | Under GitHub's Privacy Statement |
 | DuckDuckGo and arXiv | Your IP address and your searches | Finding tutorials | Under their own privacy policies |
 | Microsoft | Your IP address | VS Code extensions during setup | Under Microsoft's privacy terms |
 
-Anthropic, Supabase, Render and Loops handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
+Anthropic, Supabase, Render, Loops and PostHog handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
 
 ## What we don't do
 
@@ -192,11 +193,13 @@ Secrets on your Mac (your sign-in session and your install token) are encrypted 
 
 ## The miyagi.study website
 
-The website sets no cookies and has no analytics, ads or trackers. If you enter a download code, your browser remembers it for this site until you clear the site's data.
+The website sets no cookies and has no ads. If you enter a download code, your browser remembers it for this site until you clear the site's data.
+
+**Counting visits.** We count visits and clicks on the download button with PostHog, an analytics service. For each page you open, PostHog gets the page's address, the site you came from, any campaign name in the link, and your browser, system and device type. It also sees your IP address, as any server you connect to does. We never send it anything you type, such as your email address or a download code. It keeps nothing in your browser, so it can't recognize you when you come back. If you block PostHog, the site works the same.
 
 **The waitlist.** If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
 
-The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. This page and the terms page load nothing from other servers.
+The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. Every page also loads PostHog's counting code from PostHog's servers.
 
 ## Changes
 
