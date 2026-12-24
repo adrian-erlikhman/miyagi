@@ -16,8 +16,13 @@
   /* ---------- the waitlist: same Loops form as the home page, with this page as the source ---------- */
   var LOOPS = 'https://app.loops.so/api/newsletter-form/cmwrg5woo0x9d0jz5hchpdqwl';
   var SOURCE = 'miyagi.study' + location.pathname.replace(/\/$/, '');
+  // miyagi is Mac-only for now, so a Windows PC joins the Windows waitlist, as on the home page.
+  var WIN = /Windows NT/.test(navigator.userAgent);
+  if (WIN) $$('[data-join], .jl span, form.join button').forEach(function (el) {
+    if (el.tagName === 'BUTTON') el.setAttribute('aria-label', 'join the windows waitlist'); else el.textContent = 'join the windows waitlist';
+  });
   $$('form.join').forEach(function (f) {
-    var em = $('input', f), bt = $('button', f), sub = d.getElementById(f.getAttribute('data-sub')), rest = sub.innerHTML, busy = false, joined = false;
+    var em = $('input', f), bt = $('button', f), sub = d.getElementById(f.getAttribute('data-sub')), rest = sub.innerHTML = WIN ? 'miyagi starts on the mac. windows comes later.' : sub.innerHTML, busy = false, joined = false;
     function say(msg, bad) {
       sub.innerHTML = msg ? '<b>' + msg + '</b>' : rest;
       if (bad) { f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad'); }
@@ -29,10 +34,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { say('that email looks off', true); em.focus(); return; }
       busy = true; bt.disabled = true;
       fetch(LOOPS, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: 'userGroup=waitlist&source=' + encodeURIComponent(SOURCE) + '&email=' + encodeURIComponent(v) })
+        body: 'userGroup=' + (WIN ? 'windows%20waitlist' : 'waitlist') + '&source=' + encodeURIComponent(SOURCE) + '&email=' + encodeURIComponent(v) })
         .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }).then(function (j) { j.status = r.status; return j; }); })
         .then(function (j) {
-          if (j.success) { em.value = ''; joined = true; say("you're on the waitlist. we'll email you when it opens."); return; }
+          if (j.success) { em.value = ''; joined = true; say(WIN ? "you're on the windows waitlist. we'll email you when it's ready." : "you're on the waitlist. we'll email you when it opens."); return; }
           say(j.status === 429 ? 'too many tries, wait a minute' : /already/i.test(j.message || '') ? "you're already on it" : "couldn't add you, try again", true);
         }, function () { say("couldn't reach the waitlist, try again", true); })
         .then(function () { busy = false; bt.disabled = false; });

@@ -121,14 +121,15 @@ Your sign-in session and your install token, which are encrypted. Your settings 
 | Anthropic | Screenshots, screen text, code, files, questions, video captions and what you want to learn, through our server | To check your work, coach you, and build and find lessons | Under Anthropic's commercial terms, which don't let it train its models on this data |
 | Supabase | Your Google name, email address and basic profile, and a record of your sign-ins | Sign-in | Until you delete your account |
 | Render | What passes through our server, while it passes, and our server's stored counts and logs | Hosts our server | Stored data until it's deleted; logs under Render's log retention |
-| Loops | Your email address and the page you joined from, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
+| Loops | Your email address, the page you joined from and whether you want the Mac or Windows version, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
 | PostHog | The pages you open on this website, the site you came from, your browser, system and device type, clicks on the download button, and your IP address | To count visits and downloads on this website | 1 year |
 | YouTube (Google) | Your IP address, your searches and the videos you watch | Plays videos and finds tutorials | Under Google's Privacy Policy |
 | GitHub | Your IP address, and your searches when miyagi looks for tutorials | Update checks, downloads and finding tutorials | Under GitHub's Privacy Statement |
+| Amazon Web Services | Your IP address, when you download miyagi from this website | Hosts the Mac download | Under AWS's Privacy Notice |
 | DuckDuckGo and arXiv | Your IP address and your searches | Finding tutorials | Under their own privacy policies |
 | Microsoft | Your IP address | VS Code extensions during setup | Under Microsoft's privacy terms |
 
-Anthropic, Supabase, Render, Loops and PostHog handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
+Anthropic, Supabase, Render, Loops, PostHog and Amazon Web Services handle this data to run miyagi for us. YouTube, GitHub, DuckDuckGo, arXiv and Microsoft act on their own.
 
 ## What we don't do
 
@@ -197,9 +198,9 @@ The website sets no cookies and has no ads. If you enter a download code, your b
 
 **Counting visits.** We count visits and clicks on the download button with PostHog, an analytics service. For each page you open, PostHog gets the page's address, the site you came from, any campaign name in the link, and your browser, system and device type. It also sees your IP address, as any server you connect to does. We never send it anything you type, such as your email address or a download code. It keeps nothing in your browser, so it can't recognize you when you come back. If you block PostHog, the site works the same.
 
-**The waitlist.** If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
+**The waitlist.** If you join the waitlist, the site sends your email address, the page you joined from and whether you want the Mac or Windows version to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
 
-The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). Downloads come from GitHub. Every page also loads PostHog's counting code from PostHog's servers.
+The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). The Mac download comes from Amazon Web Services. Every page also loads PostHog's counting code from PostHog's servers.
 
 ## Changes
 
