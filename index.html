@@ -81,7 +81,7 @@
           {
             "@type": "Question",
             "name": "what do i need?",
-            "acceptedAnswer": { "@type": "Answer", "text": "a mac with apple silicon on macos 13 or later, for now. windows comes later, and it has its own waitlist." }
+            "acceptedAnswer": { "@type": "Answer", "text": "a mac with apple silicon on macos 13 or later, for now. windows comes later." }
           },
           {
             "@type": "Question",
@@ -3191,7 +3191,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       <details><summary>what is miyagi?<i></i></summary><p>an app that turns any tutorial into a lesson you do. the video waits until you've done each step, and miyagi checks it.</p></details>
       <details><summary>which apps does it work with?<i></i></summary><p>anything on your screen. vs code, jupyter and your terminal get deeper checks, since miyagi can run your code.</p></details>
       <details><summary>is it watching my screen all the time?<i></i></summary><p>no. it only looks during a lesson, to check your step. those screenshots go to anthropic's claude, the ai that checks your work, so close private apps first.</p></details>
-      <details><summary>what do i need?<i></i></summary><p>a mac with apple silicon on macos 13 or later, for now. windows comes later, and <a href="#get" data-want-link="win">it has its own waitlist</a>.</p></details>
+      <details><summary>what do i need?<i></i></summary><p>a mac with apple silicon on macos 13 or later, for now. windows comes later.</p></details>
       <details><summary>how do i get it?<i></i></summary><p>it's coming soon for public access. <a href="#get" data-want-link>join the waitlist</a> and we'll email you when it opens. have a code? enter it at the top of the page.</p></details>
     </div>
   </div>
@@ -3258,20 +3258,17 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           .then(function (url) { return os === 'mac' ? unsealSet(url, os, MOVED).catch(function () { return url; }) : url; });
       }
       var L = function (act, t) { return '<a href="#get" data-act="' + act + '">' + t + '</a>'; };
+      // One waitlist for everyone (Adrian, Dec 25). A Windows PC only gets one line saying the mac comes first, and its signup is
+      // kept in the Loops group "windows waitlist", so we know who to email when Windows is ready.
+      var WINPC = /Windows NT/.test(navigator.userAgent);
       var LINES = {
         start: 'coming soon for public access · ' + L('code', 'have a code?'),
         code: 'coming soon for public access.',
-        ask: 'coming soon for public access · ' + L('win', 'on windows?'),
-        askwin: 'miyagi starts on the mac. windows comes later · ' + L('mac', 'on a mac?'),
-        joined: "you're on the waitlist. we'll email you when it opens.",
-        joinedwin: "you're on the windows waitlist. we'll email you when it's ready.",
+        ask: WINPC ? 'miyagi starts on the mac. windows comes later.' : 'coming soon for public access.',
+        joined: "you're on the waitlist. we'll email you when " + (WINPC ? "it's ready for windows." : 'it opens.'),
         dl: 'apple silicon · macos 13 or later · <a href="/help/">install help</a>',
         mac: 'miyagi runs on a mac for now. open this page on your mac to download.'
       };
-      // One waitlist, two groups: a Windows PC (or "on windows?", or a link to /?for=windows) signs up for Windows, so we know who
-      // to email when it's ready. Loops keeps the group as userGroup, the one field its form can change on someone already there.
-      var WINPC = /Windows NT/.test(navigator.userAgent), forWin = WINPC || /[?&]for=windows(&|$)/.test(location.search);
-      if (WINPC) LINES.mac += ' · ' + L('win', 'join the windows waitlist');
       // Tablets, phones and Windows (html.nodl, set in the head) can't run miyagi yet: after a right code they get the mac note
       // and a way to send the page to their mac, never a download they can't open.
       var NODL = document.documentElement.classList.contains('nodl'), dlBtn = dlrow.querySelector('[data-dl]'), sendBtn = dlrow.querySelector('[data-send]');
@@ -3282,9 +3279,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (start0) start0.hidden = which !== 'start';
         form.hidden = which !== 'code'; join.hidden = which !== 'ask' && which !== 'joined'; dlrow.hidden = which !== 'dl'; tabs.hidden = which === 'dl';
         [].forEach.call(tabs.children, function (b) { var on = b.getAttribute('data-act') === (which === 'code' ? 'code' : 'ask'); b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
-        var name = 'join the ' + (forWin ? 'windows ' : '') + 'waitlist';
-        tabs.querySelector('[data-act="ask"]').textContent = name; document.querySelector('a.go[data-go]').textContent = name; join.querySelector('button').setAttribute('aria-label', name);
-        sub.innerHTML = (msg ? '<b>' + msg + '</b> · ' : '') + LINES[which === 'dl' && NODL ? 'mac' : forWin && LINES[which + 'win'] ? which + 'win' : which];
+        sub.innerHTML = (msg ? '<b>' + msg + '</b> · ' : '') + LINES[which === 'dl' && NODL ? 'mac' : which];
       }
       function nope(f, msg) { show(f === form ? 'code' : 'ask', msg); f.classList.remove('bad'); void f.offsetWidth; f.classList.add('bad'); }
       function focus(f) { f.querySelector('input').focus({ preventScroll: true }); }
@@ -3294,8 +3289,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         var a = e.target.closest('[data-act]'); if (!a) return;
         e.preventDefault();
         var act = a.getAttribute('data-act');
-        if (act === 'win' || act === 'mac') forWin = act === 'win';
-        if (act !== 'code') ask();
+        if (act === 'ask') ask();
         if (act === 'code') { show('code'); focus(form); }
       });
       function start(os, url) { location.href = url; sub.innerHTML = tips[os]; }
@@ -3328,7 +3322,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       input.addEventListener('input', function () { if (sub.querySelector('b')) show('code'); });
 
       [].forEach.call(document.querySelectorAll('[data-want-link]'), function (a) {
-        a.addEventListener('click', function (e) { if (a.getAttribute('data-want-link') === 'win') forWin = true; ask(e); var y = window.miyagiHeroY ? window.miyagiHeroY() : 0; if (window.miyagiLenis) window.miyagiLenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' }); });
+        a.addEventListener('click', function (e) { ask(e); var y = window.miyagiHeroY ? window.miyagiHeroY() : 0; if (window.miyagiLenis) window.miyagiLenis.scrollTo(y); else scrollTo({ top: y, behavior: 'smooth' }); });
       });
       // The waitlist lives on Loops (Adrian's account; signups show up under Audience). Its form endpoint takes a
       // plain urlencoded post and answers JSON; it rate-limits repeat posts from one address.
@@ -3340,7 +3334,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { nope(join, 'that email looks off'); focus(join); return; }
         jbusy = true; jb.disabled = true;
         fetch(LOOPS, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: 'userGroup=' + (forWin ? 'windows%20waitlist' : 'waitlist') + '&source=miyagi.study&email=' + encodeURIComponent(v) })
+          body: 'userGroup=' + (WINPC ? 'windows%20waitlist' : 'waitlist') + '&source=miyagi.study&email=' + encodeURIComponent(v) })
           .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }).then(function (j) { j.status = r.status; return j; }); })
           .then(function (j) {
             if (j.success) { em.value = ''; show('joined'); return; }
