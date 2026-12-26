@@ -35,7 +35,7 @@ Since Nov 20 the downloads are behind a code. The first click opens a code field
 
 The code keeps casual visitors out. It doesn't lock the files themselves: the releases on this public repo can still be reached from GitHub.
 
-- Mac: release `mac`, asset `Miyagi-Mac.dmg` (Apple silicon, macOS 13+). Since Nov 25 the sealed Mac link points at the .dmg, not `Miyagi-Mac.zip`; the release has no zip. `var MAC_READY = true` keeps the button on; set it to `false` only to pull the Mac build.
+- Mac: `Miyagi-Mac.dmg` on our own host since Dec 23 (`MOVED` in `index.html` opens it from the link in `SEALED`; MIC-277). The same file stays on release `mac` here (Apple silicon, macOS 13+): installed copies update from it, so don't delete it. Since Nov 25 the sealed Mac link points at the .dmg, not `Miyagi-Mac.zip`; the release has no zip. `var MAC_READY = true` keeps the button on; set it to `false` only to pull the Mac build.
 - Windows: release `windows`, asset `Miyagi-Windows-Setup.exe` (Windows 10 and 11), rebuilt and re-uploaded by the Windows sync agent when the app changes.
 
 ## Install help (/help/)

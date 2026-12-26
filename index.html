@@ -3227,6 +3227,13 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         mac: 'Bw2m9+AH/Fygg9BKPJ2MrtbEfK2v0otgKBVzGMd20PDzIKOEjHDlKnF847SFCRLtkKFdrA+ivTLl2BoU48G+NuQKw667CVys5+jfwN2m4TMNq8P8LC+WbTlJHUxGNcRvPiciI5ak1q9kI+s=',
         win: 'dRXpOmX4GOin8Dy5ISf6GFomrNMGzFiC5DEKxmREIfvXsz+YXYKb9BjCQkfB9T+zEV3/1seM+pzr9vhcC4MhrCUB5HHUDfHuICQfhobQhn45Ihu6McChDDxcTuT5er0O78tRieATiLTHtNtvnGrkCYzctPjUKb+sgA=='
       }];
+      // The Mac file moved to our own host (Dec 23, MIC-277: downloads from GitHub stalled for a tester). MOVED is the new link, sealed the
+      // same way but with the GitHub Mac link as its code, so whatever opens the old link opens the new one and no code had to be typed again
+      // to re-seal. If it can't be opened, the GitHub link is used as before. Once SEALED is next re-sealed with the new link, drop MOVED.
+      var MOVED = {
+        salt: 'RdPqajIF/LAj541cTUPI1g==', iter: 150000,
+        mac: 'vpczKUqC80WWBqfWG0/oQbm5NnOvy+3TjtBMDtcObtzN1OHMF2E3eqDzF9BkMhna60FVjcTnuKV2Tu9WjMFtNIGAXqM9yImu67Dg/3U='
+      };
       var tips = {
         mac: 'open the .dmg, drag miyagi to applications and open it from there · <a href="/help/">install steps</a>',
         win: 'download stuck? press ctrl+j and choose keep. if windows warns you, click more info › run anyway.'
@@ -3250,7 +3257,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       }
       function unseal(code, os) {
         if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no webcrypto'));
-        return SEALED.reduce(function (p, set) { return p.catch(function () { return unsealSet(code, os, set); }); }, Promise.reject(new Error('wrong code')));
+        return SEALED.reduce(function (p, set) { return p.catch(function () { return unsealSet(code, os, set); }); }, Promise.reject(new Error('wrong code')))
+          .then(function (url) { return os === 'mac' ? unsealSet(url, os, MOVED).catch(function () { return url; }) : url; });
       }
       var L = function (act, t) { return '<a href="#get" data-act="' + act + '">' + t + '</a>'; };
       var LINES = {
