@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs='; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://app.loops.so; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-PtdI6/36DhPdMEgjNWV5ExIEqFovVcjUHPeOyApfBhs=' https://us-assets.i.posthog.com; style-src 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src https://app.loops.so https://us.i.posthog.com; base-uri 'none'; form-action 'none'">
   <title>learn python by doing, ten checked lessons · miyagi</title>
   <meta name="description" content="ten python lessons you type yourself in vs code, from hello.py to a number guessing game. miyagi runs your code and opens the next step when it passes.">
   <meta name="theme-color" content="#f6f6f3">
@@ -24,6 +24,7 @@
   <link rel="preload" href="/fonts/GoogleSansFlex.woff2" as="font" type="font/woff2" crossorigin>
   <script>document.documentElement.className='js'</script>
   <script src="/learn/lab.js" defer></script>
+  <script src="/count.js" defer></script>
   <style>
     @font-face {
       font-family: "Google Sans Flex";
