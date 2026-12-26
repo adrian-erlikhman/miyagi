@@ -3261,11 +3261,14 @@ sam@mac homework % <i class="tm-cur"></i></pre>
           .then(function (url) { return os === 'mac' ? unsealSet(url, os, MOVED).catch(function () { return url; }) : url; });
       }
       var L = function (act, t) { return '<a href="#get" data-act="' + act + '">' + t + '</a>'; };
+      // One waitlist for everyone (Adrian, Dec 25). A Windows PC only gets one line saying the mac comes first, and its signup is
+      // kept in the Loops group "windows waitlist", so we know who to email when Windows is ready.
+      var WINPC = /Windows NT/.test(navigator.userAgent);
       var LINES = {
         start: 'coming soon for public access · ' + L('code', 'have a code?'),
         code: 'coming soon for public access.',
-        ask: 'coming soon for public access.',
-        joined: "you're on the waitlist. we'll email you when it opens.",
+        ask: WINPC ? 'miyagi starts on the mac. windows comes later.' : 'coming soon for public access.',
+        joined: "you're on the waitlist. we'll email you when " + (WINPC ? "it's ready for windows." : 'it opens.'),
         dl: 'apple silicon · macos 13 or later · <a href="/help/">install help</a>',
         mac: 'miyagi runs on a mac for now. open this page on your mac to download.'
       };
@@ -3334,7 +3337,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) { nope(join, 'that email looks off'); focus(join); return; }
         jbusy = true; jb.disabled = true;
         fetch(LOOPS, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: 'userGroup=waitlist&source=miyagi.study&email=' + encodeURIComponent(v) })
+          body: 'userGroup=' + (WINPC ? 'windows%20waitlist' : 'waitlist') + '&source=miyagi.study&email=' + encodeURIComponent(v) })
           .then(function (r) { return r.json().catch(function () { return { success: r.ok }; }).then(function (j) { j.status = r.status; return j; }); })
           .then(function (j) {
             if (j.success) { em.value = ''; show('joined'); return; }

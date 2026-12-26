@@ -121,7 +121,7 @@ Your sign-in session and your install token, which are encrypted. Your settings 
 | Anthropic | Screenshots, screen text, code, files, questions, video captions and what you want to learn, through our server | To check your work, coach you, and build and find lessons | Under Anthropic's commercial terms, which don't let it train its models on this data |
 | Supabase | Your Google name, email address and basic profile, and a record of your sign-ins | Sign-in | Until you delete your account |
 | Render | What passes through our server, while it passes, and our server's stored counts and logs | Hosts our server | Stored data until it's deleted; logs under Render's log retention |
-| Loops | Your email address and the page you joined from, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
+| Loops | Your email address, the page you joined from and whether you joined on a Windows PC, if you join the waitlist on this website | Our mailing list | Until you ask us to delete it |
 | YouTube (Google) | Your IP address, your searches and the videos you watch | Plays videos and finds tutorials | Under Google's Privacy Policy |
 | GitHub | Your IP address, and your searches when miyagi looks for tutorials | Update checks, downloads and finding tutorials | Under GitHub's Privacy Statement |
 | Amazon Web Services | Your IP address, when you download miyagi from this website | Hosts the Mac download | Under AWS's Privacy Notice |
@@ -195,7 +195,7 @@ Secrets on your Mac (your sign-in session and your install token) are encrypted 
 
 The website sets no cookies and has no analytics, ads or trackers. If you enter a download code, your browser remembers it for this site until you clear the site's data.
 
-**The waitlist.** If you join the waitlist, the site sends your email address and the page you joined from to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
+**The waitlist.** If you join the waitlist, the site sends your email address, the page you joined from and whether you joined on a Windows PC to Loops, the service we use for our mailing list. Loops sends you a welcome email from support@miyagi.study, and we'll use your address to tell you when miyagi opens. Every email has an unsubscribe link. To be taken off the list completely, email [support@miyagi.study](mailto:support@miyagi.study).
 
 The site is hosted on GitHub Pages, so GitHub sees your IP address when you visit. Parts of the home page load from other servers, which also see your IP address: jsDelivr (code for the 3D bonsai and smooth scrolling) and YouTube's image server (video thumbnails). The Mac download comes from Amazon Web Services. This page and the terms page load nothing from other servers.
 
