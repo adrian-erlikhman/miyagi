@@ -3203,6 +3203,8 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       // The Mac file moved to our own host (Dec 23, MIC-277: downloads from GitHub stalled for a tester). MOVED is the new link, sealed the
       // same way but with the GitHub Mac link as its code, so whatever opens the old link opens the new one and no code had to be typed again
       // to re-seal. If it can't be opened, the GitHub link is used as before. Once SEALED is next re-sealed with the new link, drop MOVED.
+      // Off since Dec 26: that host still has miyagi 0.1.3367, and GitHub has 0.1.6081. Turn it back on once the host has the same file as GitHub.
+      var MOVED_ON = false;
       var MOVED = {
         salt: 'RdPqajIF/LAj541cTUPI1g==', iter: 150000,
         mac: 'vpczKUqC80WWBqfWG0/oQbm5NnOvy+3TjtBMDtcObtzN1OHMF2E3eqDzF9BkMhna60FVjcTnuKV2Tu9WjMFtNIGAXqM9yImu67Dg/3U='
@@ -3231,7 +3233,7 @@ sam@mac homework % <i class="tm-cur"></i></pre>
       function unseal(code, os) {
         if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no webcrypto'));
         return SEALED.reduce(function (p, set) { return p.catch(function () { return unsealSet(code, os, set); }); }, Promise.reject(new Error('wrong code')))
-          .then(function (url) { return os === 'mac' ? unsealSet(url, os, MOVED).catch(function () { return url; }) : url; });
+          .then(function (url) { return MOVED_ON && os === 'mac' ? unsealSet(url, os, MOVED).catch(function () { return url; }) : url; });
       }
       var L = function (act, t) { return '<a href="#get" data-act="' + act + '">' + t + '</a>'; };
       // One waitlist for everyone (Adrian, Dec 25). A Windows PC only gets one line saying the mac comes first, and its signup is
