@@ -226,7 +226,7 @@
     .p5 .wo { margin-top: 14px; font-size: 13px; color: var(--m-ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(20, 20, 20, .35); }
     .p5 .fine { position: absolute; bottom: 16px; font-size: 11px; color: var(--m-ink-muted); }
 
-    /* 6-7 System Settings with miyagi's switch, and miyagi's own setup row below */
+    /* 6-7 System Settings (6: miyagi's switch; 7: macOS 27.3's list, where + adds miyagi), and miyagi's own setup row below */
     .ss .win { left: 14px; top: 14px; width: 532px; height: 232px; }
     .ss .side { position: absolute; left: 0; top: 0; bottom: 0; width: 150px; padding: 40px 8px 0; background: #ecebea; border-right: 1px solid #dcdbd9; font-size: 11.5px; }
     .ss .side i { display: block; height: 22px; padding: 0 8px; border-radius: 6px; line-height: 22px; font-style: normal; color: #333; }
@@ -239,6 +239,9 @@
     .ss .ar { display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px; font-size: 12px; }
     .ss .ar + .ar { border-top: 1px solid #efeeec; }
     .ss .ar .appic { width: 24px; height: 24px; }
+    .p7 .grp { margin-top: 16px; }
+    .p7 .add { opacity: 0; transition: opacity .25s; }
+    .p7 .add.on { opacity: 1; }
     .ss .ar .gen { width: 24px; height: 24px; border-radius: 6px; background: #d9d9d6; }
     .ss .ar > span:not(.gen) { flex: 1; }
     .sw { width: 32px; height: 19px; border-radius: 10px; background: #e1e0dd; position: relative; transition: background-color .25s; }
@@ -282,7 +285,7 @@
     .p8 .ed .k { color: #c586c0; }
     .p8 .ed .c { color: #6a9955; }
 
-    /* 9 first lesson: Home's Start here card */
+    /* 9 first lesson: Home's Start here card. The lesson depends on the setup answers; this is what a beginner who skips them gets. */
     .p9 .win { left: 26px; top: 18px; width: 508px; height: 344px; background: #f6f6f3; }
     .p9 .home { position: absolute; inset: 30px 0 0; padding: 22px 30px; font-family: var(--m-font-brand); color: var(--m-ink); }
     .p9 .askf { height: 38px; border-radius: 11px; background: #fff; box-shadow: inset 0 0 0 1px #d9d8d2; padding: 0 12px; line-height: 38px; font-size: 13px; color: var(--m-ink-faint); }
@@ -420,7 +423,7 @@
             <div>
               <button class="sb" type="button" data-sel="3"><b>Open it from Applications</b></button>
               <p>Open your Applications folder and double-click miyagi, not the copy in the disk image. macOS asks once about an app from the internet: click <b>Open</b>.</p>
-              <p>miyagi has no Dock icon. It lives in the menu bar, as a small bonsai.</p>
+              <p>miyagi lives in the menu bar, as a small bonsai. It's in the Dock only while one of its windows is open.</p>
             </div>
             <div class="slot"></div>
           </li>
@@ -458,7 +461,10 @@
             <div>
               <button class="sb" type="button" data-sel="7"><b>Allow Accessibility</b></button>
               <p class="why">Lets miyagi point at the real button.</p>
-              <p>Press <b>Open System Settings</b>, switch miyagi on under Accessibility, and come back.</p>
+              <p>Press <b>Open System Settings</b>. What you do there depends on your macOS (Apple menu › About This Mac).</p>
+              <p><b>macOS 27.3 or later:</b> there's no switch to turn on. In <b>System &amp; App Protection Override</b>, press <b>+</b> and pick miyagi. Choose <b>Override System Protections</b>, click <b>OK</b> on all five items, then press <b>Allow</b> and type your Mac's password. Skipping one item takes miyagi off the list.</p>
+              <p><b>Before 27.3:</b> switch miyagi on under <b>Accessibility</b>. Some early versions of macOS 27 call that list <b>Device Control and Data Access</b>.</p>
+              <p>Then come back. The row turns green by itself.</p>
             </div>
             <div class="slot"></div>
           </li>
@@ -480,7 +486,7 @@
             <button class="tick" type="button" aria-pressed="false" aria-label="first lesson: done"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg></button>
             <div>
               <button class="sb" type="button" data-sel="9"><b>Start your first lesson</b></button>
-              <p>On Home, under <b>Start here</b>, press <b>Start lesson</b> on A neural net from scratch. It takes about 15 minutes in VS Code.</p>
+              <p>On Home, under <b>Start here</b>, press <b>Start lesson</b>. miyagi picks the lesson from your answers during setup, and the card says which app it uses and how long it takes.</p>
               <p>Later, press <kbd>⌥Space</kbd> anywhere to start a lesson.</p>
             </div>
             <div class="slot"></div>
@@ -553,13 +559,13 @@
                 <div class="pic ss p7" data-p="7">
                   <div class="win"><div class="tb"><span class="tl"><i></i><i></i><i></i></span></div>
                     <div class="side"><i>Notifications</i><i>Sound</i><i>Focus</i><i>Control Center</i><i class="on">Privacy &amp; Security</i><i>Desktop &amp; Dock</i></div>
-                    <div class="main"><div class="hd"><s>‹</s>Accessibility</div><p class="note">Allow the applications below to control your computer.</p>
-                      <div class="grp"><div class="ar"><span class="gen"></span><span>Raycast</span><i class="sw on"></i></div><div class="ar"><img class="appic" src="/help/app-icon.png" alt="" width="24" height="24"><span>miyagi</span><i class="sw" data-sw data-ring></i></div></div>
-                      <div class="pm"><i>+</i><i>−</i></div>
+                    <div class="main"><div class="hd"><s>‹</s>System &amp; App Protection Override</div>
+                      <div class="grp"><div class="ar"><span class="gen"></span><span>Raycast</span></div><div class="ar add" data-sw><img class="appic" src="/help/app-icon.png" alt="" width="24" height="24"><span>miyagi</span></div></div>
+                      <div class="pm"><i data-ring>+</i><i>−</i></div>
                     </div>
                   </div>
                   <span class="ring"></span>
-                  <div class="mrow" data-row><span class="gl"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg></span><div class="wrap"><b>Accessibility</b><span class="s1">Watching. Switch miyagi on, then come back.</span><span class="s2">So miyagi can point at real buttons.</span></div><span class="w"><span class="s1">Watching</span><span class="s2">On</span></span></div>
+                  <div class="mrow" data-row><span class="gl"><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.4l2.6 2.5L11 4.4"/></svg></span><div class="wrap"><b>Accessibility</b><span class="s1">Watching. Press +, then add miyagi.</span><span class="s2">So miyagi can point at real buttons.</span></div><span class="w"><span class="s1">Watching</span><span class="s2">On</span></span></div>
                 </div>
 
                 <div class="pic p8" data-p="8">
@@ -577,8 +583,8 @@
                 <div class="pic p9" data-p="9">
                   <div class="win"><div class="tb"><span class="tl"><i></i><i></i><i></i></span>Home</div>
                     <div class="home"><div class="askf">What do you want to learn?</div>
-                      <div class="card"><div class="cover"><svg viewBox="0 0 150 112" aria-hidden="true"><g stroke="#6b6b66" stroke-width="1"><path d="M30 56 70 26M30 56 70 46M30 56 70 66M30 56 70 86M70 26 118 56M70 46 118 56M70 66 118 56M70 86 118 56"/></g><g fill="#f6f6f3"><circle cx="30" cy="56" r="7"/><circle cx="70" cy="26" r="6"/><circle cx="70" cy="46" r="6"/><circle cx="70" cy="66" r="6"/><circle cx="70" cy="86" r="6"/><circle cx="118" cy="56" r="7"/></g></svg></div>
-                        <div><span class="k">Start here</span><h5>A neural net from scratch</h5><span class="sub">VS Code · 6 steps · 15 min</span><br><span class="sl" data-ring>Start lesson</span></div></div>
+                      <div class="card"><div class="cover"><svg viewBox="0 0 150 112" aria-hidden="true"><path d="M44 40 60 56 44 72" fill="none" stroke="#f6f6f3" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="M70 74H104" stroke="#6b6b66" stroke-width="7" stroke-linecap="round"/></svg></div>
+                        <div><span class="k">Start here</span><h5>Run your first Python file</h5><span class="sub">VS Code · 4 steps · 10 min</span><br><span class="sl" data-ring>Start lesson</span></div></div>
                       <p class="keyl">Start a lesson from anywhere: ⌥Space</p>
                     </div>
                   </div>
@@ -619,7 +625,7 @@
             <summary>A permission is on, but miyagi still says Not yet.<i></i></summary>
             <div class="ans">
               <span class="says">Already on? Switch miyagi off and on again.</span>
-              <ol><li>In System Settings › Privacy &amp; Security, switch miyagi off and on again.</li><li>Still stuck? Select miyagi, press <b>−</b>, add it back with <b>+</b> from Applications, then quit and reopen miyagi.</li></ol>
+              <ol><li>In System Settings › Privacy &amp; Security, switch miyagi off and on again.</li><li>Still stuck? Select miyagi, press <b>−</b>, add it back with <b>+</b> from Applications, then quit and reopen miyagi.</li><li>Accessibility on macOS 27.3 or later has no switch. Take miyagi off the list, add it again with <b>+</b>, and choose <b>Override System Protections</b>, not Choose Apps.</li></ol>
               <p>If setup shows <b>Reset miyagi in the list</b>, press it, then switch miyagi on again.</p>
             </div>
           </details>

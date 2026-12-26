@@ -33,7 +33,7 @@
     isl.classList.toggle('fin', c === REQ.length);
   }
 
-  // The pictures that move: System Settings' switch flips, then miyagi's row turns green.
+  // The pictures that move: System Settings' switch flips (step 7: miyagi joins the list), then miyagi's row turns green.
   function play(n) {
     timers.forEach(clearTimeout); timers = [];
     var pic = $('.pic[data-p="' + n + '"]'); if (!pic) return;
@@ -74,7 +74,7 @@
     cur = n;
     $$('.st').forEach(function (el) { el.classList.toggle('sel', +el.getAttribute('data-s') === n); });
     $$('.pic').forEach(function (p) { p.classList.toggle('on', +p.getAttribute('data-p') === n); });
-    cap.innerHTML = '<b>step ' + n + ' of ' + N + '</b> · ' + NAMES[n] + ' · drawn, not a screenshot';
+    cap.innerHTML = '<b>step ' + n + ' of ' + N + '</b> · ' + NAMES[n] + (n === 7 ? ', macOS 27.3' : '') + ' · drawn, not a screenshot';
     prev.disabled = n === 1;
     next.textContent = n === N ? 'done' : 'done, next step';
     place(); play(n);
