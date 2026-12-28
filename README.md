@@ -38,6 +38,14 @@ The code keeps casual visitors out. It doesn't lock the files themselves: the re
 - Mac: `Miyagi-Mac.dmg` on our own host since Dec 23 (`MOVED` in `index.html` opens it from the link in `SEALED`; MIC-277). The same file stays on release `mac` here (Apple silicon, macOS 13+): installed copies update from it, so don't delete it. Since Nov 25 the sealed Mac link points at the .dmg, not `Miyagi-Mac.zip`; the release has no zip. `var MAC_READY = true` keeps the button on; set it to `false` only to pull the Mac build.
 - Windows: release `windows`, asset `Miyagi-Windows-Setup.exe` (Windows 10 and 11), rebuilt and re-uploaded by the Windows sync agent when the app changes.
 
+## Invite links (/join/)
+
+One link for a whole group (MIC-418): `miyagi.study/join/#<download code>.<plan code>`. On a Mac the download starts by itself, and "turn on my free access" opens `miyagi://join`, which hands the plan code to the app. A phone or a PC gets a way to send the link to a Mac.
+
+- The plan code is made on the server for each group. The server counts the seats, ends it on its date and can turn it off; this page can't tell how many are left. Making a new group needs no change here.
+- The download code opens `SEALED` in `join/join.js`, sealed like the ones in `index.html`. If the Mac file ever moves, re-seal both.
+- Neither code goes in this repo. Both come after the `#`, which browsers don't send to a server.
+
 ## Install help (/help/)
 
 `help/index.html` is the install and troubleshooting page (MIC-114): nine steps in three parts (get it on your mac, set it up, start learning), each with a drawing of what's on screen, then a list of problems by the words miyagi or macOS shows. Ticking steps grows the bonsai, one pad per finished part; ticks stay in that browser (localStorage `miyagi-help`). A link like `/help/#t-keychain` opens that problem.
